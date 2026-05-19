@@ -1,7 +1,6 @@
 import React from "react";
 
 import {
-  ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
@@ -14,6 +13,10 @@ import {
 } from "@expo/vector-icons";
 
 import {
+  LinearGradient,
+} from "expo-linear-gradient";
+
+import {
   useRouter,
 } from "expo-router";
 
@@ -21,164 +24,263 @@ export default function MenuScreen() {
 
   const router = useRouter();
 
-  const menuItems = [
+  const MENU_ITEMS = [
 
     {
-      title: "Farm Analysis",
-      icon: "analytics",
-      route: "/analysis",
-      color: "#16A34A",
+      title:
+        "Carbon Guide",
+
+      subtitle:
+        "Learn carbon credit ecosystem and sustainability concepts.",
+
+      icon:
+        "book",
+
+      color:
+        "#0ea5e9",
+
+      route:
+        "/carbon-guide",
     },
 
     {
-      title: "AI Assistant",
-      icon: "sparkles",
-      route: "/assistant",
-      color: "#9333EA",
+      title:
+        "Carbon Calculator",
+
+      subtitle:
+        "Estimate carbon sequestration and ESG impact.",
+
+      icon:
+        "calculator",
+
+      color:
+        "#16a34a",
+
+      route:
+        "/carbon-calculator",
     },
 
     {
-      title: "Satellite Intelligence",
-      icon: "earth",
+      title:
+        "Certificates",
+
+      subtitle:
+        "View sustainability and carbon verification certificates.",
+
+      icon:
+        "ribbon",
+
+      color:
+        "#f59e0b",
+
+      route:
+        "/carbon-certificate",
+    },
+
+    {
+      title:
+        "Community Feedback",
+
+      subtitle:
+        "Explore trust reviews and sustainability feedback.",
+
+      icon:
+        "chatbubbles",
+
+      color:
+        "#8b5cf6",
+
+      route:
+        "/community-feedback",
+    },
+
+    {
+      title:
+        "Government Schemes",
+
+      subtitle:
+        "Discover climate and agriculture support programs.",
+
+      icon:
+        "document-text",
+
+      color:
+        "#ef4444",
+
+      route:
+        "/schemes",
+    },
+
+    {
+      title:
+        "Reports",
+
+      subtitle:
+        "Open sustainability reports and analytics history.",
+
+      icon:
+        "folder-open",
+
+      color:
+        "#14b8a6",
+
+      route:
+        "/reports",
+    },
+
+    {
+      title:
+        "Satellite Intelligence",
+
+      subtitle:
+        "NDVI monitoring and vegetation intelligence system.",
+
+      icon:
+        "globe",
+
+      color:
+        "#22c55e",
+
       route:
         "/satellite-intelligence",
-      color: "#0EA5E9",
     },
-
-    {
-      title: "Carbon Marketplace",
-      icon: "cart",
-      route: "/marketplace",
-      color: "#F59E0B",
-    },
-
-    {
-      title: "Reports",
-      icon: "document-text",
-      route: "/reports",
-      color: "#F97316",
-    },
-
-    {
-      title: "Government Schemes",
-      icon: "library",
-      route: "/schemes",
-      color: "#14B8A6",
-    },
-
   ];
 
   return (
 
     <ScrollView
       style={styles.container}
-      showsVerticalScrollIndicator={
-        false
-      }
+      showsVerticalScrollIndicator={false}
     >
 
-      <ImageBackground
-        source={{
-          uri:
-            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
-        }}
+      {/* HERO */}
+
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
         style={styles.hero}
       >
 
-        <View
-          style={styles.overlay}
-        >
+        <Text style={styles.brand}>
+          ARKASHINE MENU
+        </Text>
 
-          <Text
-            style={styles.title}
-          >
-            ARKASHINE
-          </Text>
+        <Text style={styles.title}>
+          Sustainability Ecosystem
+        </Text>
 
-          <Text
-            style={styles.subtitle}
-          >
-            Climate Intelligence
-            Navigation
+        <Text style={styles.subtitle}>
+          Climate-tech tools, educational resources and sustainability systems.
+        </Text>
+
+      </LinearGradient>
+
+      {/* MENU */}
+
+      <View style={styles.section}>
+
+        {
+
+          MENU_ITEMS.map(
+            (
+              item,
+              index
+            ) => (
+
+              <TouchableOpacity
+                key={index}
+
+                style={styles.card}
+
+                onPress={() =>
+                  router.push(
+                    item.route as any
+                  )
+                }
+              >
+
+                {/* ICON */}
+
+                <View
+                  style={[
+                    styles.iconBox,
+
+                    {
+                      backgroundColor:
+                        item.color,
+                    },
+                  ]}
+                >
+
+                  <Ionicons
+                    name={
+                      item.icon as any
+                    }
+                    size={28}
+                    color="#fff"
+                  />
+
+                </View>
+
+                {/* CONTENT */}
+
+                <View style={styles.content}>
+
+                  <Text style={styles.cardTitle}>
+                    {item.title}
+                  </Text>
+
+                  <Text style={styles.cardText}>
+                    {item.subtitle}
+                  </Text>
+
+                </View>
+
+                {/* ARROW */}
+
+                <Ionicons
+                  name="chevron-forward"
+                  size={24}
+                  color="#94a3b8"
+                />
+
+              </TouchableOpacity>
+            ))
+        }
+
+      </View>
+
+      {/* AI */}
+
+      <View style={styles.aiCard}>
+
+        <View style={styles.aiTop}>
+
+          <Ionicons
+            name="sparkles"
+            size={24}
+            color="#fff"
+          />
+
+          <Text style={styles.aiTitle}>
+            AI Sustainability Engine
           </Text>
 
         </View>
 
-      </ImageBackground>
+        <Text style={styles.aiText}>
+          ARKASHINE integrates AI analysis, NDVI satellite validation,
+          ESG intelligence and regenerative agriculture workflows
+          into one climate-tech ecosystem.
+        </Text>
 
-      <Text style={styles.section}>
-        Platform Navigation
-      </Text>
+      </View>
 
-      {menuItems.map(
-        (item, index) => (
-
-          <TouchableOpacity
-            key={index}
-            style={styles.card}
-            onPress={() =>
-              router.push(
-                item.route as any
-              )
-            }
-          >
-
-            <View
-              style={[
-                styles.iconBox,
-                {
-                  backgroundColor:
-                    item.color,
-                },
-              ]}
-            >
-
-              <Ionicons
-                name={
-                  item.icon as any
-                }
-                size={28}
-                color="#ffffff"
-              />
-
-            </View>
-
-            <View
-              style={{
-                flex: 1,
-              }}
-            >
-
-              <Text
-                style={
-                  styles.cardTitle
-                }
-              >
-                {item.title}
-              </Text>
-
-              <Text
-                style={
-                  styles.cardText
-                }
-              >
-                Climate-tech
-                intelligence and
-                sustainability
-                platform access
-              </Text>
-
-            </View>
-
-            <Ionicons
-              name="chevron-forward"
-              size={24}
-              color="#9CA3AF"
-            />
-
-          </TouchableOpacity>
-        )
-      )}
+      <View style={{
+        height: 140,
+      }} />
 
     </ScrollView>
   );
@@ -187,74 +289,163 @@ export default function MenuScreen() {
 const styles = StyleSheet.create({
 
   container: {
+
     flex: 1,
-    backgroundColor:
-      "#F3FDF6",
+
+    backgroundColor: "#f0fdf4",
   },
 
   hero: {
-    height: 260,
+
+    paddingTop: 70,
+
+    paddingHorizontal: 22,
+
+    paddingBottom: 40,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
   },
 
-  overlay: {
-    flex: 1,
-    backgroundColor:
-      "rgba(0,0,0,0.45)",
-    justifyContent:
-      "center",
-    padding: 24,
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
   },
 
   title: {
-    color: "#ffffff",
-    fontSize: 42,
+
+    color: "#fff",
+
+    fontSize: 34,
+
     fontWeight: "900",
+
+    lineHeight: 42,
   },
 
   subtitle: {
-    color: "#D1FAE5",
-    marginTop: 12,
-    fontSize: 18,
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
   },
 
   section: {
-    fontSize: 30,
-    fontWeight: "900",
-    color: "#063B3B",
-    margin: 20,
+
+    marginTop: 30,
+
+    paddingHorizontal: 20,
   },
 
   card: {
-    backgroundColor:
-      "#ffffff",
-    marginHorizontal: 18,
-    marginBottom: 18,
+
+    backgroundColor: "#fff",
+
     borderRadius: 28,
-    padding: 20,
+
+    padding: 22,
+
+    marginBottom: 20,
+
     flexDirection: "row",
+
     alignItems: "center",
+
     elevation: 4,
   },
 
   iconBox: {
-    width: 64,
-    height: 64,
-    borderRadius: 22,
-    justifyContent:
-      "center",
+
+    width: 60,
+
+    height: 60,
+
+    borderRadius: 18,
+
+    justifyContent: "center",
+
     alignItems: "center",
-    marginRight: 18,
+  },
+
+  content: {
+
+    flex: 1,
+
+    marginLeft: 18,
   },
 
   cardTitle: {
-    fontSize: 20,
+
+    fontSize: 18,
+
     fontWeight: "900",
-    color: "#063B3B",
+
+    color: "#052e2e",
   },
 
   cardText: {
-    color: "#6B7280",
-    marginTop: 6,
+
+    marginTop: 8,
+
+    color: "#64748b",
+
     lineHeight: 22,
+
+    fontSize: 14,
+  },
+
+  aiCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 12,
+
+    backgroundColor: "#065f46",
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 20,
+
+    fontWeight: "900",
+
+    marginLeft: 12,
+  },
+
+  aiText: {
+
+    marginTop: 18,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
   },
 });

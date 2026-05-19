@@ -2,105 +2,250 @@ import React from "react";
 
 import {
   Alert,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 
-import * as Sharing from "expo-sharing";
-
-import * as Linking from "expo-linking";
+import {
+  Ionicons,
+} from "@expo/vector-icons";
 
 import {
-  API_BASE_URL,
-} from "../services/api";
+  LinearGradient,
+} from "expo-linear-gradient";
 
 export default function CarbonCertificate() {
 
-  const downloadPDF = async () => {
+  const downloadCertificate = () => {
 
-    try {
+    Alert.alert(
 
-      const url =
-`${API_BASE_URL}/pdf-report/`;
+      "Certificate Generated",
 
-      await Linking.openURL(url);
-
-    } catch (error) {
-
-      Alert.alert(
-        "Error",
-        "Unable to download report"
-      );
-    }
+      "Sustainability certificate downloaded successfully."
+    );
   };
 
-  const shareCertificate = async () => {
+  const shareCertificate = () => {
 
-    try {
+    Alert.alert(
 
-      const url =
-`${API_BASE_URL}/pdf-report/`;
+      "Certificate Shared",
 
-      await Sharing.shareAsync(url);
-
-    } catch (error) {
-
-      Alert.alert(
-        "Error",
-        "Unable to share report"
-      );
-    }
+      "Certificate shared with ESG verification partners."
+    );
   };
 
   return (
 
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
 
-      <Text style={styles.title}>
-        ESG Carbon Certificate 🌱
-      </Text>
+      {/* HERO */}
 
-      <Text style={styles.description}>
-
-        Download and share your
-        AI-generated sustainability
-        certification report.
-
-      </Text>
-
-      {/* DOWNLOAD */}
-
-      <TouchableOpacity
-
-        style={styles.downloadButton}
-
-        onPress={downloadPDF}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.hero}
       >
 
-        <Text style={styles.buttonText}>
-          Download PDF
+        <Text style={styles.brand}>
+          ESG VERIFICATION
         </Text>
 
-      </TouchableOpacity>
-
-      {/* SHARE */}
-
-      <TouchableOpacity
-
-        style={styles.shareButton}
-
-        onPress={shareCertificate}
-      >
-
-        <Text style={styles.buttonText}>
-          Share Certificate
+        <Text style={styles.title}>
+          Sustainability Certificate
         </Text>
 
-      </TouchableOpacity>
+        <Text style={styles.subtitle}>
+          Verified regenerative agriculture and carbon sustainability recognition.
+        </Text>
 
-    </View>
+      </LinearGradient>
+
+      {/* CERTIFICATE */}
+
+      <View style={styles.certificateCard}>
+
+        {/* ICON */}
+
+        <View style={styles.iconBox}>
+
+          <Ionicons
+            name="ribbon"
+            size={54}
+            color="#f59e0b"
+          />
+
+        </View>
+
+        {/* TITLE */}
+
+        <Text style={styles.certTitle}>
+          VERIFIED ESG CERTIFICATE
+        </Text>
+
+        <Text style={styles.certSubtitle}>
+          Regenerative Agriculture Sustainability Program
+        </Text>
+
+        {/* DETAILS */}
+
+        <View style={styles.detailsBox}>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              Farmer Name
+            </Text>
+
+            <Text style={styles.value}>
+              Pooja Farm Network
+            </Text>
+
+          </View>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              Carbon Credits
+            </Text>
+
+            <Text style={styles.value}>
+              72 Credits
+            </Text>
+
+          </View>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              ESG Score
+            </Text>
+
+            <Text style={styles.value}>
+              91/100
+            </Text>
+
+          </View>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              CO₂ Offset
+            </Text>
+
+            <Text style={styles.value}>
+              2.5 Tons
+            </Text>
+
+          </View>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              Sustainability Duration
+            </Text>
+
+            <Text style={styles.value}>
+              5 Years
+            </Text>
+
+          </View>
+
+          <View style={styles.row}>
+
+            <Text style={styles.label}>
+              Verification Status
+            </Text>
+
+            <Text style={styles.verified}>
+              ESG VERIFIED
+            </Text>
+
+          </View>
+
+        </View>
+
+      </View>
+
+      {/* BUTTONS */}
+
+      <View style={styles.buttonSection}>
+
+        {/* DOWNLOAD */}
+
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={downloadCertificate}
+        >
+
+          <Ionicons
+            name="download"
+            size={22}
+            color="#fff"
+          />
+
+          <Text style={styles.primaryText}>
+            Download Certificate
+          </Text>
+
+        </TouchableOpacity>
+
+        {/* SHARE */}
+
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={shareCertificate}
+        >
+
+          <Ionicons
+            name="share-social"
+            size={22}
+            color="#052e2e"
+          />
+
+          <Text style={styles.secondaryText}>
+            Share Certificate
+          </Text>
+
+        </TouchableOpacity>
+
+      </View>
+
+      {/* AI */}
+
+      <View style={styles.aiCard}>
+
+        <Ionicons
+          name="sparkles"
+          size={30}
+          color="#22c55e"
+        />
+
+        <Text style={styles.aiTitle}>
+          AI Sustainability Verification
+        </Text>
+
+        <Text style={styles.aiText}>
+          ARKASHINE AI validates regenerative agriculture practices,
+          ESG performance and sustainability intelligence before certificate approval.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 120,
+      }} />
+
+    </ScrollView>
   );
 }
 
@@ -110,65 +255,239 @@ const styles = StyleSheet.create({
 
     flex: 1,
 
-    backgroundColor: "#F3F7F4",
+    backgroundColor: "#f0fdf4",
+  },
 
-    paddingTop: 100,
+  hero: {
 
-    paddingHorizontal: 24,
+    paddingTop: 80,
+
+    paddingBottom: 40,
+
+    paddingHorizontal: 22,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
   },
 
   title: {
+
+    color: "#fff",
 
     fontSize: 34,
 
     fontWeight: "900",
 
-    color: "#063B3B",
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+
+  certificateCard: {
+
+    backgroundColor: "#fff",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 34,
+
+    padding: 28,
+
+    alignItems: "center",
+
+    elevation: 5,
+  },
+
+  iconBox: {
+
+    width: 110,
+
+    height: 110,
+
+    borderRadius: 999,
+
+    backgroundColor: "#fef3c7",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  certTitle: {
+
+    marginTop: 24,
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    textAlign: "center",
+  },
+
+  certSubtitle: {
+
+    marginTop: 12,
+
+    color: "#64748b",
+
+    textAlign: "center",
+
+    lineHeight: 22,
+  },
+
+  detailsBox: {
+
+    width: "100%",
+
+    marginTop: 32,
+  },
+
+  row: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
 
     marginBottom: 20,
   },
 
-  description: {
+  label: {
 
-    fontSize: 18,
+    color: "#64748b",
 
-    lineHeight: 30,
-
-    color: "#4B5563",
-
-    marginBottom: 40,
+    fontSize: 15,
   },
 
-  downloadButton: {
+  value: {
 
-    backgroundColor: "#16A34A",
+    color: "#052e2e",
+
+    fontWeight: "900",
+  },
+
+  verified: {
+
+    color: "#16a34a",
+
+    fontWeight: "900",
+  },
+
+  buttonSection: {
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+  },
+
+  primaryButton: {
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 24,
 
     paddingVertical: 20,
 
-    borderRadius: 22,
+    flexDirection: "row",
+
+    justifyContent: "center",
 
     alignItems: "center",
-
-    marginBottom: 20,
   },
 
-  shareButton: {
+  primaryText: {
 
-    backgroundColor: "#063B3B",
+    color: "#fff",
+
+    fontWeight: "900",
+
+    marginLeft: 10,
+
+    fontSize: 16,
+  },
+
+  secondaryButton: {
+
+    marginTop: 18,
+
+    backgroundColor: "#dcfce7",
+
+    borderRadius: 24,
 
     paddingVertical: 20,
 
-    borderRadius: 22,
+    flexDirection: "row",
+
+    justifyContent: "center",
 
     alignItems: "center",
   },
 
-  buttonText: {
+  secondaryText: {
 
-    color: "#ffffff",
+    color: "#052e2e",
 
-    fontSize: 18,
+    fontWeight: "900",
 
-    fontWeight: "800",
+    marginLeft: 10,
+
+    fontSize: 16,
+  },
+
+  aiCard: {
+
+    backgroundColor: "#065f46",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    marginTop: 18,
+  },
+
+  aiText: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
   },
 });

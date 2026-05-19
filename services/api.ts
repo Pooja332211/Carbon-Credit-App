@@ -1,49 +1,108 @@
-import axios from 'axios';
-
-export const api = axios.create({
-
-  baseURL:
-    'http://10.221.242.163:8000/api/v1',
-});
-
-export const API_BASE_URL =
+const BASE_URL =
   "http://10.129.122.163:8000";
-  
-/* DEBUG LOGS */
 
-api.interceptors.request.use(
-  (request) => {
+// ==============================
+// ANALYSIS
+// ==============================
 
-    console.log(
-      'API Request:',
-      request.method,
-      request.url,
-      request.data
+export async function analyzeFarm(
+  data: any
+) {
+
+  const response =
+    await fetch(
+
+      `${BASE_URL}/recommendations/`,
+
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body:
+          JSON.stringify(data),
+      }
     );
 
-    return request;
-  }
-);
+  return response.json();
+}
 
-api.interceptors.response.use(
+// ==============================
+// MARKETPLACE
+// ==============================
 
-  (response) => {
+export async function getMarketplace() {
 
-    console.log(
-      'API Response:',
-      response.data
+  const response =
+    await fetch(
+
+      `${BASE_URL}/marketplace/`
     );
 
-    return response;
-  },
+  return response.json();
+}
 
-  (error) => {
+// ==============================
+// ANALYTICS HISTORY
+// ==============================
 
-    console.log(
-      'API Response Error:',
-      error.message
+export async function getAnalyticsHistory() {
+
+  const response =
+    await fetch(
+
+      `${BASE_URL}/analytics-history/`
     );
 
-    return Promise.reject(error);
-  }
-);
+  return response.json();
+}
+
+// ==============================
+// CARBON HISTORY
+// ==============================
+
+export async function getCarbonHistory() {
+
+  const response =
+    await fetch(
+
+      `${BASE_URL}/carbon-history/`
+    );
+
+  return response.json();
+}
+
+// ==============================
+// ANALYTICS SUMMARY
+// ==============================
+
+export async function getAnalyticsSummary() {
+
+  const response =
+    await fetch(
+
+      `${BASE_URL}/analytics-summary/`
+    );
+
+  return response.json();
+}
+
+// ==============================
+// LIVE WEATHER
+// ==============================
+
+export async function getWeather(
+  city = "Bangalore"
+) {
+
+  const response =
+    await fetch(
+
+      `${BASE_URL}/live-weather/${city}`
+    );
+
+  return response.json();
+}

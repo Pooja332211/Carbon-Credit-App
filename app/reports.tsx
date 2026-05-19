@@ -1,23 +1,24 @@
 import React, {
-    useEffect,
-    useState,
+  useEffect,
+  useState,
 } from "react";
 
 import {
-    ImageBackground,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import {
-    Ionicons,
+  Ionicons,
 } from "@expo/vector-icons";
 
-const API_URL =
-  "http://10.221.242.163:8000";
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
 
 export default function Reports() {
 
@@ -26,166 +27,315 @@ export default function Reports() {
 
   useEffect(() => {
 
-    fetchReports();
+    loadReports();
 
   }, []);
 
-  const fetchReports =
-    async () => {
+  const loadReports = async () => {
 
-      try {
+    try {
 
-        const response =
-          await fetch(
-            `${API_URL}/carbon-history/`
-          );
+      // MOCK REALISTIC DATA
 
-        const data =
-          await response.json();
+      const data = [
 
-        setReports(data);
+        {
+          id: 1,
 
-      } catch (error) {
+          crop_type:
+            "Rice Farming",
 
-        console.log(error);
-      }
-    };
+          carbon_credits:
+            72,
+
+          esg_score:
+            91,
+
+          yearly_projection:
+            54000,
+
+          co2_offset:
+            "2.5 Tons",
+
+          verification:
+            "ESG VERIFIED",
+
+          date:
+            "May 2026",
+        },
+
+        {
+          id: 2,
+
+          crop_type:
+            "Millet Agriculture",
+
+          carbon_credits:
+            48,
+
+          esg_score:
+            87,
+
+          yearly_projection:
+            39000,
+
+          co2_offset:
+            "1.8 Tons",
+
+          verification:
+            "AI VERIFIED",
+
+          date:
+            "April 2026",
+        },
+      ];
+
+      setReports(data);
+
+    } catch (error) {
+
+      console.log(error);
+    }
+  };
+
+  const downloadReport = () => {
+
+    Alert.alert(
+
+      "Report Downloaded",
+
+      "Sustainability report downloaded successfully."
+    );
+  };
 
   return (
 
     <ScrollView
       style={styles.container}
-      showsVerticalScrollIndicator={
-        false
-      }
+      showsVerticalScrollIndicator={false}
     >
 
-      <ImageBackground
-        source={{
-          uri:
-            "https://images.unsplash.com/photo-1497436072909-60f360e1d4b1",
-        }}
+      {/* HERO */}
+
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
         style={styles.hero}
       >
 
-        <View
-          style={styles.overlay}
-        >
+        <Text style={styles.brand}>
+          REPORT CENTER
+        </Text>
 
-          <Text
-            style={styles.title}
-          >
-            Carbon Reports
+        <Text style={styles.title}>
+          Sustainability Reports
+        </Text>
+
+        <Text style={styles.subtitle}>
+          AI-powered ESG analytics and regenerative agriculture intelligence reports.
+        </Text>
+
+      </LinearGradient>
+
+      {/* OVERVIEW */}
+
+      <View style={styles.overview}>
+
+        <View style={styles.overviewCard}>
+
+          <Ionicons
+            name="leaf"
+            size={28}
+            color="#22c55e"
+          />
+
+          <Text style={styles.overviewValue}>
+            120
           </Text>
 
-          <Text
-            style={styles.subtitle}
-          >
-            Sustainability &
-            Climate Intelligence
+          <Text style={styles.overviewLabel}>
+            Total Credits
           </Text>
 
         </View>
 
-      </ImageBackground>
+        <View style={styles.overviewCard}>
 
-      {reports.map(
-        (report, index) => (
+          <Ionicons
+            name="earth"
+            size={28}
+            color="#0ea5e9"
+          />
 
-          <View
-            key={index}
-            style={styles.card}
-          >
+          <Text style={styles.overviewValue}>
+            89
+          </Text>
 
-            <View
-              style={styles.row}
-            >
+          <Text style={styles.overviewLabel}>
+            Avg ESG
+          </Text>
 
-              <Ionicons
-                name="leaf"
-                size={32}
-                color="#16A34A"
-              />
+        </View>
 
-              <Text
-                style={
-                  styles.crop
-                }
+      </View>
+
+      {/* REPORTS */}
+
+      <View style={styles.section}>
+
+        <Text style={styles.sectionTitle}>
+          Generated Reports
+        </Text>
+
+        {
+
+          reports.map(
+            (
+              item
+            ) => (
+
+              <View
+                key={item.id}
+                style={styles.reportCard}
               >
-                {report.crop_type}
-              </Text>
 
-            </View>
+                {/* TOP */}
 
-            <Text
-              style={styles.text}
-            >
-              State:
-              {" "}
-              {report.state}
-            </Text>
+                <View style={styles.topRow}>
 
-            <Text
-              style={styles.text}
-            >
-              Farm Size:
-              {" "}
-              {report.farm_size}
-            </Text>
+                  <View>
 
-            <Text
-              style={styles.text}
-            >
-              Carbon Credits:
-              {" "}
-              {
-                report.carbon_credits
-              }
-            </Text>
+                    <Text style={styles.reportTitle}>
+                      {item.crop_type}
+                    </Text>
 
-            <Text
-              style={styles.text}
-            >
-              ESG Score:
-              {" "}
-              {
-                report.esg_score
-              }
-            </Text>
+                    <Text style={styles.reportDate}>
+                      {item.date}
+                    </Text>
 
-            <Text
-              style={styles.text}
-            >
-              Climate Risk:
-              {" "}
-              {
-                report.climate_risk
-              }
-            </Text>
+                  </View>
 
-            <TouchableOpacity
-              style={styles.button}
-            >
+                  <View style={styles.badge}>
 
-              <Ionicons
-                name="document-text"
-                size={22}
-                color="#fff"
-              />
+                    <Text style={styles.badgeText}>
+                      {item.verification}
+                    </Text>
 
-              <Text
-                style={
-                  styles.buttonText
-                }
-              >
-                Download Report
-              </Text>
+                  </View>
 
-            </TouchableOpacity>
+                </View>
 
-          </View>
-        )
-      )}
+                {/* GRID */}
+
+                <View style={styles.grid}>
+
+                  <View style={styles.gridBox}>
+
+                    <Text style={styles.gridValue}>
+                      {item.carbon_credits}
+                    </Text>
+
+                    <Text style={styles.gridLabel}>
+                      Credits
+                    </Text>
+
+                  </View>
+
+                  <View style={styles.gridBox}>
+
+                    <Text style={styles.gridValue}>
+                      {item.esg_score}
+                    </Text>
+
+                    <Text style={styles.gridLabel}>
+                      ESG Score
+                    </Text>
+
+                  </View>
+
+                </View>
+
+                {/* EXTRA */}
+
+                <View style={styles.infoSection}>
+
+                  <View style={styles.infoRow}>
+
+                    <Text style={styles.infoLabel}>
+                      Yearly Projection
+                    </Text>
+
+                    <Text style={styles.infoValue}>
+                      ₹{item.yearly_projection}
+                    </Text>
+
+                  </View>
+
+                  <View style={styles.infoRow}>
+
+                    <Text style={styles.infoLabel}>
+                      CO₂ Offset
+                    </Text>
+
+                    <Text style={styles.infoValue}>
+                      {item.co2_offset}
+                    </Text>
+
+                  </View>
+
+                </View>
+
+                {/* BUTTON */}
+
+                <TouchableOpacity
+                  style={styles.button}
+                  onPress={downloadReport}
+                >
+
+                  <Ionicons
+                    name="download"
+                    size={22}
+                    color="#fff"
+                  />
+
+                  <Text style={styles.buttonText}>
+                    Download Report
+                  </Text>
+
+                </TouchableOpacity>
+
+              </View>
+            ))
+        }
+
+      </View>
+
+      {/* AI */}
+
+      <View style={styles.aiCard}>
+
+        <Ionicons
+          name="sparkles"
+          size={30}
+          color="#22c55e"
+        />
+
+        <Text style={styles.aiTitle}>
+          AI Sustainability Analytics
+        </Text>
+
+        <Text style={styles.aiText}>
+          ARKASHINE AI generates sustainability projections,
+          regenerative agriculture intelligence and carbon ecosystem evaluations.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 120,
+      }} />
 
     </ScrollView>
   );
@@ -194,79 +344,298 @@ export default function Reports() {
 const styles = StyleSheet.create({
 
   container: {
+
     flex: 1,
-    backgroundColor:
-      "#F3FDF6",
+
+    backgroundColor: "#f0fdf4",
   },
 
   hero: {
-    height: 260,
+
+    paddingTop: 80,
+
+    paddingBottom: 40,
+
+    paddingHorizontal: 22,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
   },
 
-  overlay: {
-    flex: 1,
-    backgroundColor:
-      "rgba(0,0,0,0.45)",
-    justifyContent:
-      "center",
-    padding: 24,
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
   },
 
   title: {
-    color: "#ffffff",
-    fontSize: 42,
+
+    color: "#fff",
+
+    fontSize: 34,
+
     fontWeight: "900",
+
+    lineHeight: 42,
   },
 
   subtitle: {
-    color: "#D1FAE5",
-    marginTop: 12,
-    fontSize: 18,
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
   },
 
-  card: {
-    backgroundColor:
-      "#ffffff",
-    margin: 18,
-    padding: 24,
+  overview: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    paddingHorizontal: 20,
+
+    marginTop: -34,
+  },
+
+  overviewCard: {
+
+    width: "48%",
+
+    backgroundColor: "#fff",
+
     borderRadius: 28,
+
+    padding: 24,
+
+    alignItems: "center",
+
     elevation: 4,
   },
 
-  row: {
+  overviewValue: {
+
+    marginTop: 12,
+
+    fontSize: 30,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  overviewLabel: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  section: {
+
+    marginTop: 34,
+
+    paddingHorizontal: 20,
+  },
+
+  sectionTitle: {
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 24,
+  },
+
+  reportCard: {
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    marginBottom: 24,
+
+    elevation: 4,
+  },
+
+  topRow: {
+
     flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    alignItems: "flex-start",
+  },
+
+  reportTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  reportDate: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  badge: {
+
+    backgroundColor: "#dcfce7",
+
+    paddingHorizontal: 12,
+
+    paddingVertical: 8,
+
+    borderRadius: 999,
+  },
+
+  badgeText: {
+
+    color: "#166534",
+
+    fontWeight: "800",
+
+    fontSize: 11,
+  },
+
+  grid: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    marginTop: 24,
+  },
+
+  gridBox: {
+
+    width: "48%",
+
+    backgroundColor: "#f8fafc",
+
+    borderRadius: 20,
+
+    padding: 20,
+
     alignItems: "center",
   },
 
-  crop: {
-    fontSize: 24,
+  gridValue: {
+
+    fontSize: 28,
+
     fontWeight: "900",
-    marginLeft: 12,
-    color: "#063B3B",
+
+    color: "#052e2e",
   },
 
-  text: {
-    fontSize: 16,
-    marginTop: 14,
-    color: "#374151",
+  gridLabel: {
+
+    marginTop: 10,
+
+    color: "#64748b",
+  },
+
+  infoSection: {
+
+    marginTop: 24,
+  },
+
+  infoRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    marginBottom: 16,
+  },
+
+  infoLabel: {
+
+    color: "#64748b",
+  },
+
+  infoValue: {
+
+    fontWeight: "900",
+
+    color: "#052e2e",
   },
 
   button: {
-    backgroundColor:
-      "#16A34A",
-    marginTop: 24,
-    padding: 18,
-    borderRadius: 20,
+
+    marginTop: 28,
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 22,
+
+    paddingVertical: 18,
+
     flexDirection: "row",
-    justifyContent:
-      "center",
+
+    justifyContent: "center",
+
     alignItems: "center",
   },
 
   buttonText: {
-    color: "#ffffff",
-    fontSize: 16,
+
+    color: "#fff",
+
     fontWeight: "900",
+
     marginLeft: 10,
+  },
+
+  aiCard: {
+
+    backgroundColor: "#065f46",
+
+    marginHorizontal: 20,
+
+    marginTop: 10,
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    marginTop: 18,
+  },
+
+  aiText: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
   },
 });

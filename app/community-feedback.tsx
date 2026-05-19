@@ -1,383 +1,128 @@
-import {
-    Image,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import React, {
+  useState,
+} from "react";
 
 import {
-    useState,
-} from 'react';
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-const stories = [
+import {
+  Ionicons,
+} from "@expo/vector-icons";
 
-  {
-    name:
-      'Ramesh Gowda',
-
-    place:
-      'Mandya, Karnataka',
-
-    crop:
-      'Rice Farming',
-
-    earning:
-      '₹18,000 earned',
-
-    feedback:
-      'Water-saving irrigation and regenerative farming improved my soil quality and carbon earnings.',
-
-    image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e',
-  },
-
-  {
-    name:
-      'Savitri Devi',
-
-    place:
-      'Nashik, Maharashtra',
-
-    crop:
-      'Organic Millet Farming',
-
-    earning:
-      '₹12,500 earned',
-
-    feedback:
-      'The AI recommendations helped reduce fertilizer usage and improve sustainability score.',
-
-    image:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330',
-  },
-];
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
 
 export default function CommunityFeedback() {
 
-  const [message, setMessage] =
-    useState('');
+  const [feedback, setFeedback] =
+    useState("");
+
+  const [feedbacks, setFeedbacks] =
+    useState<any[]>([
+
+      {
+        id: 1,
+
+        text:
+          "Great sustainability platform for regenerative agriculture.",
+      },
+
+      {
+        id: 2,
+
+        text:
+          "Carbon marketplace and AI analysis are very useful.",
+      },
+    ]);
+
+  const submitFeedback = () => {
+
+    if (!feedback.trim()) return;
+
+    const newFeedback = {
+
+      id: Date.now(),
+
+      text: feedback,
+    };
+
+    setFeedbacks([
+      newFeedback,
+      ...feedbacks,
+    ]);
+
+    setFeedback("");
+  };
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
       {/* HERO */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
-        }}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.hero}
       >
 
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '800',
-
-            marginBottom: 18,
-          }}
-        >
-          FARMER COMMUNITY
+        <Text style={styles.brand}>
+          COMMUNITY TRUST
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 46,
-
-            fontWeight: '900',
-
-            lineHeight: 56,
-
-            marginBottom: 20,
-          }}
-        >
-          Community Feedback 👨‍🌾
+        <Text style={styles.title}>
+          Sustainability Feedback
         </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 18,
-
-            lineHeight: 30,
-          }}
-        >
-          Learn from farmer experiences,
-          sustainability journeys,
-          and regenerative farming success stories.
+        <Text style={styles.subtitle}>
+          Explore regenerative agriculture experiences and climate-tech trust reviews.
         </Text>
 
-      </View>
+      </LinearGradient>
 
-      {/* STORIES */}
+      {/* INPUT */}
 
-      <View
-        style={{
-          paddingHorizontal: 20,
+      <View style={styles.card}>
 
-          marginTop: 24,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#063b3b',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          Farmer Success Stories 🌱
-        </Text>
-
-        {stories.map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              backgroundColor: '#ffffff',
-
-              borderRadius: 34,
-
-              padding: 24,
-
-              marginBottom: 24,
-            }}
-          >
-
-            {/* TOP */}
-
-            <View
-              style={{
-                flexDirection: 'row',
-
-                marginBottom: 20,
-              }}
-            >
-
-              <Image
-                source={{
-                  uri: item.image,
-                }}
-
-                style={{
-                  width: 70,
-                  height: 70,
-
-                  borderRadius: 35,
-
-                  marginRight: 16,
-                }}
-              />
-
-              <View
-                style={{
-                  flex: 1,
-                }}
-              >
-
-                <Text
-                  style={{
-                    color: '#063b3b',
-
-                    fontSize: 24,
-
-                    fontWeight: '900',
-
-                    marginBottom: 6,
-                  }}
-                >
-                  {item.name}
-                </Text>
-
-                <Text
-                  style={{
-                    color: '#6b7280',
-
-                    fontSize: 16,
-
-                    marginBottom: 6,
-                  }}
-                >
-                  {item.place}
-                </Text>
-
-                <Text
-                  style={{
-                    color: '#16a34a',
-
-                    fontWeight: '800',
-                  }}
-                >
-                  {item.crop}
-                </Text>
-
-              </View>
-
-            </View>
-
-            {/* FEEDBACK */}
-
-            <Text
-              style={{
-                color: '#4b5563',
-
-                fontSize: 16,
-
-                lineHeight: 28,
-
-                marginBottom: 20,
-              }}
-            >
-              “{item.feedback}”
-            </Text>
-
-            {/* EARNINGS */}
-
-            <View
-              style={{
-                backgroundColor: '#f4fff7',
-
-                borderRadius: 22,
-
-                padding: 18,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#16a34a',
-
-                  fontWeight: '800',
-
-                  marginBottom: 8,
-                }}
-              >
-                Carbon Earnings
-              </Text>
-
-              <Text
-                style={{
-                  color: '#063b3b',
-
-                  fontSize: 22,
-
-                  fontWeight: '900',
-                }}
-              >
-                {item.earning}
-              </Text>
-
-            </View>
-
-          </View>
-        ))}
-
-      </View>
-
-      {/* SHARE EXPERIENCE */}
-
-      <View
-        style={{
-          margin: 20,
-
-          backgroundColor: '#ffffff',
-
-          borderRadius: 34,
-
-          padding: 24,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#063b3b',
-
-            fontSize: 32,
-
-            fontWeight: '900',
-
-            marginBottom: 20,
-          }}
-        >
-          Share Your Experience ✍️
+        <Text style={styles.label}>
+          Share Your Feedback
         </Text>
 
         <TextInput
-          value={message}
-          onChangeText={setMessage}
-
+          style={styles.input}
+          placeholder="Write your sustainability feedback..."
+          placeholderTextColor="#94a3b8"
           multiline
-
-          placeholder="Share your farming and carbon journey..."
-
-          placeholderTextColor="#9ca3af"
-
-          style={{
-            backgroundColor: '#f4fff7',
-
-            minHeight: 140,
-
-            borderRadius: 24,
-
-            padding: 20,
-
-            textAlignVertical: 'top',
-
-            fontSize: 16,
-
-            marginBottom: 24,
-          }}
+          value={feedback}
+          onChangeText={setFeedback}
         />
 
+        {/* BUTTON */}
+
         <TouchableOpacity
-          style={{
-            backgroundColor: '#16a34a',
-
-            height: 68,
-
-            borderRadius: 24,
-
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
+          style={styles.button}
+          onPress={submitFeedback}
         >
 
-          <Text
-            style={{
-              color: '#ffffff',
+          <Ionicons
+            name="chatbubble"
+            size={22}
+            color="#fff"
+          />
 
-              fontSize: 22,
-
-              fontWeight: '900',
-            }}
-          >
+          <Text style={styles.buttonText}>
             Submit Feedback
           </Text>
 
@@ -385,101 +130,307 @@ export default function CommunityFeedback() {
 
       </View>
 
-      {/* IMPACT */}
+      {/* FEEDBACK LIST */}
 
-      <View
-        style={{
-          marginHorizontal: 20,
+      <View style={styles.section}>
 
-          backgroundColor: '#063b3b',
-
-          borderRadius: 34,
-
-          padding: 28,
-
-          marginBottom: 60,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            marginBottom: 12,
-          }}
-        >
-          COMMUNITY IMPACT
+        <Text style={styles.sectionTitle}>
+          Community Reviews
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
+        {
 
-            fontSize: 34,
+          feedbacks.map(
+            (
+              item
+            ) => (
 
-            fontWeight: '900',
+              <View
+                key={item.id}
+                style={styles.feedbackCard}
+              >
 
-            lineHeight: 44,
+                <View style={styles.feedbackTop}>
 
-            marginBottom: 20,
-          }}
-        >
-          Growing Sustainable Agriculture 🌍
-        </Text>
+                  <Ionicons
+                    name="person-circle"
+                    size={42}
+                    color="#16a34a"
+                  />
 
-        {[
-          '1,800+ farmers connected',
+                  <View style={{
+                    marginLeft: 14,
+                    flex: 1,
+                  }}>
 
-          '₹28L+ estimated carbon income',
+                    <Text style={styles.userName}>
+                      Sustainability User
+                    </Text>
 
-          'Water savings across multiple districts',
+                    <Text style={styles.userRole}>
+                      Regenerative Agriculture Community
+                    </Text>
 
-          'Improved soil and biodiversity practices',
-        ].map((item, index) => (
+                  </View>
 
-          <View
-            key={index}
+                </View>
 
-            style={{
-              flexDirection: 'row',
+                <Text style={styles.feedbackText}>
+                  {item.text}
+                </Text>
 
-              marginBottom: 16,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#9acd32',
-
-                fontSize: 20,
-
-                marginRight: 10,
-              }}
-            >
-              ✓
-            </Text>
-
-            <Text
-              style={{
-                color: '#dcfce7',
-
-                flex: 1,
-
-                fontSize: 16,
-
-                lineHeight: 28,
-              }}
-            >
-              {item}
-            </Text>
-
-          </View>
-        ))}
+              </View>
+            ))
+        }
 
       </View>
+
+      {/* FINAL */}
+
+      <View style={styles.aiCard}>
+
+        <Ionicons
+          name="sparkles"
+          size={30}
+          color="#22c55e"
+        />
+
+        <Text style={styles.aiTitle}>
+          AI Community Intelligence
+        </Text>
+
+        <Text style={styles.aiText}>
+          ARKASHINE community feedback systems improve trust,
+          ESG transparency and regenerative agriculture ecosystem collaboration.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 120,
+      }} />
 
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
+
+    paddingTop: 80,
+
+    paddingBottom: 40,
+
+    paddingHorizontal: 22,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
+
+    fontSize: 34,
+
+    fontWeight: "900",
+
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+
+  card: {
+
+    backgroundColor: "#fff",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    elevation: 4,
+  },
+
+  label: {
+
+    fontWeight: "800",
+
+    color: "#052e2e",
+
+    marginBottom: 16,
+
+    fontSize: 18,
+  },
+
+  input: {
+
+    backgroundColor: "#f8fafc",
+
+    borderRadius: 20,
+
+    padding: 18,
+
+    minHeight: 120,
+
+    textAlignVertical: "top",
+
+    color: "#052e2e",
+  },
+
+  button: {
+
+    marginTop: 24,
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 20,
+
+    paddingVertical: 18,
+
+    flexDirection: "row",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  buttonText: {
+
+    color: "#fff",
+
+    fontWeight: "900",
+
+    marginLeft: 10,
+  },
+
+  section: {
+
+    marginTop: 34,
+
+    paddingHorizontal: 20,
+  },
+
+  sectionTitle: {
+
+    fontSize: 26,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 24,
+  },
+
+  feedbackCard: {
+
+    backgroundColor: "#fff",
+
+    borderRadius: 28,
+
+    padding: 22,
+
+    marginBottom: 20,
+
+    elevation: 4,
+  },
+
+  feedbackTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  userName: {
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    fontSize: 16,
+  },
+
+  userRole: {
+
+    color: "#64748b",
+
+    marginTop: 4,
+  },
+
+  feedbackText: {
+
+    marginTop: 20,
+
+    color: "#475569",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  aiCard: {
+
+    backgroundColor: "#065f46",
+
+    marginHorizontal: 20,
+
+    marginTop: 20,
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    marginTop: 18,
+  },
+
+  aiText: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+});

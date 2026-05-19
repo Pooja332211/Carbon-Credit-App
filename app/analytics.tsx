@@ -1,11 +1,6 @@
-import React, {
-  useEffect,
-
-  useState,
-} from "react";
+import React from "react";
 
 import {
-  Dimensions,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,58 +8,14 @@ import {
 } from "react-native";
 
 import {
-  LineChart,
-} from "react-native-chart-kit";
+  Ionicons,
+} from "@expo/vector-icons";
 
 import {
-  API_BASE_URL,
-} from "../services/api";
-
-const screenWidth =
-  Dimensions.get("window").width;
+  LinearGradient,
+} from "expo-linear-gradient";
 
 export default function Analytics() {
-
-  const [
-
-    analytics,
-
-    setAnalytics,
-
-  ] = useState<any[]>([]);
-
-  useEffect(() => {
-
-    fetchAnalytics();
-
-  }, []);
-
-  const fetchAnalytics =
-    async () => {
-
-    try {
-
-      const response = await fetch(
-
-`${API_BASE_URL}/analytics-history/`
-
-      );
-
-      const data =
-        await response.json();
-
-      setAnalytics(data);
-
-    } catch (error) {
-
-      console.log(error);
-    }
-  };
-
-  const earningsData =
-    analytics.map(
-      (item) => item.earnings
-    );
 
   return (
 
@@ -73,165 +24,278 @@ export default function Analytics() {
       showsVerticalScrollIndicator={false}
     >
 
-      <Text style={styles.heading}>
-        Analytics Dashboard 📊
-      </Text>
+      {/* HERO */}
 
-      {/* LIVE STATS */}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.hero}
+      >
 
-      <View style={styles.statsGrid}>
+        <Text style={styles.brand}>
+          AI ANALYTICS
+        </Text>
 
-        <View style={styles.card}>
+        <Text style={styles.title}>
+          Sustainability Intelligence Dashboard
+        </Text>
 
-          <Text style={styles.cardNumber}>
-            {analytics.length}
+        <Text style={styles.subtitle}>
+          AI-driven regenerative agriculture and carbon intelligence analytics.
+        </Text>
+
+      </LinearGradient>
+
+      {/* OVERVIEW */}
+
+      <View style={styles.overviewRow}>
+
+        {/* ESG */}
+
+        <View style={styles.overviewCard}>
+
+          <Ionicons
+            name="earth"
+            size={28}
+            color="#0ea5e9"
+          />
+
+          <Text style={styles.overviewValue}>
+            91
           </Text>
 
-          <Text style={styles.cardLabel}>
-            Reports
+          <Text style={styles.overviewLabel}>
+            ESG Score
           </Text>
 
         </View>
 
-        <View style={styles.card}>
+        {/* NDVI */}
 
-          <Text style={styles.cardNumber}>
-            ₹38K+
+        <View style={styles.overviewCard}>
+
+          <Ionicons
+            name="leaf"
+            size={28}
+            color="#22c55e"
+          />
+
+          <Text style={styles.overviewValue}>
+            0.82
           </Text>
 
-          <Text style={styles.cardLabel}>
-            Earnings
+          <Text style={styles.overviewLabel}>
+            NDVI Health
           </Text>
 
         </View>
 
       </View>
 
-      {/* CHART */}
+      {/* CARBON ANALYTICS */}
 
-      {
+      <View style={styles.card}>
 
-        earningsData.length > 0 && (
+        <Text style={styles.cardTitle}>
+          Carbon Intelligence
+        </Text>
 
-          <LineChart
+        <View style={styles.metricRow}>
 
-            data={{
+          <Text style={styles.metricLabel}>
+            Carbon Credits Generated
+          </Text>
 
-              labels:
-                earningsData.map(
-                  (_, index) =>
-                    `#${index + 1}`
-                ),
+          <Text style={styles.metricValue}>
+            72
+          </Text>
 
-              datasets: [
-                {
-                  data:
-                    earningsData,
-                },
-              ],
-            }}
+        </View>
 
-            width={
-              screenWidth - 30
-            }
+        <View style={styles.metricRow}>
 
-            height={240}
+          <Text style={styles.metricLabel}>
+            Carbon Sequestration
+          </Text>
 
-            yAxisSuffix="₹"
+          <Text style={styles.metricValue}>
+            630kg CO₂
+          </Text>
 
-            chartConfig={{
+        </View>
 
-              backgroundGradientFrom:
-                "#063B3B",
+        <View style={styles.metricRow}>
 
-              backgroundGradientTo:
-                "#0B4F4F",
+          <Text style={styles.metricLabel}>
+            Sustainability Rating
+          </Text>
 
-              decimalPlaces: 0,
+          <Text style={styles.metricValue}>
+            Excellent
+          </Text>
 
-              color: (
-                opacity = 1
-              ) =>
+        </View>
 
-                `rgba(255,255,255,${opacity})`,
+      </View>
 
-              labelColor: (
-                opacity = 1
-              ) =>
+      {/* AI INSIGHTS */}
 
-                `rgba(255,255,255,${opacity})`,
+      <View style={styles.aiCard}>
 
-              style: {
+        <View style={styles.aiTop}>
 
-                borderRadius: 24,
-              },
-
-              propsForDots: {
-
-                r: "6",
-
-                strokeWidth: "2",
-
-                stroke: "#A3E635",
-              },
-            }}
-
-            bezier
-
-            style={styles.chart}
+          <Ionicons
+            name="sparkles"
+            size={24}
+            color="#fff"
           />
-        )
-      }
 
-      {/* HISTORY */}
+          <Text style={styles.aiTitle}>
+            AI Sustainability Insights
+          </Text>
 
-      <Text style={styles.sectionTitle}>
-        Carbon History 🌱
-      </Text>
+        </View>
 
-      {
+        <Text style={styles.aiText}>
+          AI analysis indicates strong regenerative agriculture performance,
+          improved vegetation density and positive long-term sustainability trends.
+        </Text>
 
-        analytics.map(
-          (item, index) => (
+      </View>
 
-            <View
-              key={index}
-              style={styles.historyCard}
-            >
+      {/* MONITORING */}
 
-              <Text
-                style={styles.historyTitle}
-              >
-                {item.farmer_name}
+      <View style={styles.section}>
+
+        <Text style={styles.sectionTitle}>
+          Climate Monitoring
+        </Text>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="water"
+              size={24}
+              color="#0ea5e9"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Water Efficiency
               </Text>
 
-              <Text
-                style={styles.historyText}
-              >
-                Earnings:
-                ₹{item.earnings}
-              </Text>
-
-              <Text
-                style={styles.historyText}
-              >
-                ESG:
-                {item.esg_status}
-              </Text>
-
-              <Text
-                style={styles.historyText}
-              >
-                Climate Score:
-                {item.climate_score}
+              <Text style={styles.monitorSub}>
+                Smart irrigation performance stable
               </Text>
 
             </View>
-          )
-        )
-      }
 
-      <View style={{ height: 120 }} />
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            GOOD
+          </Text>
+
+        </View>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="leaf"
+              size={24}
+              color="#22c55e"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Soil Fertility
+              </Text>
+
+              <Text style={styles.monitorSub}>
+                Organic carbon improving steadily
+              </Text>
+
+            </View>
+
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            HIGH
+          </Text>
+
+        </View>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="trending-up"
+              size={24}
+              color="#f59e0b"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Carbon Growth
+              </Text>
+
+              <Text style={styles.monitorSub}>
+                Positive carbon credit trend detected
+              </Text>
+
+            </View>
+
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            ACTIVE
+          </Text>
+
+        </View>
+
+      </View>
+
+      {/* FINAL */}
+
+      <View style={styles.finalCard}>
+
+        <Text style={styles.finalTitle}>
+          Sustainability Summary
+        </Text>
+
+        <Text style={styles.finalText}>
+          ARKASHINE AI analytics combines NDVI monitoring,
+          climate intelligence, carbon analysis and regenerative
+          agriculture insights into one unified sustainability platform.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 140,
+      }} />
 
     </ScrollView>
   );
@@ -243,130 +307,325 @@ const styles = StyleSheet.create({
 
     flex: 1,
 
-    backgroundColor: "#F3F7F4",
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
 
     paddingTop: 70,
 
-    paddingHorizontal: 16,
+    paddingHorizontal: 22,
+
+    paddingBottom: 42,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
   },
 
-  heading: {
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
 
     fontSize: 34,
 
     fontWeight: "900",
 
-    color: "#063B3B",
-
-    marginBottom: 30,
+    lineHeight: 42,
   },
 
-  statsGrid: {
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  overviewRow: {
 
     flexDirection: "row",
 
     justifyContent: "space-between",
 
-    marginBottom: 24,
+    paddingHorizontal: 20,
+
+    marginTop: -34,
   },
 
-  card: {
+  overviewCard: {
 
     width: "48%",
 
-    backgroundColor: "#ffffff",
+    backgroundColor: "#fff",
 
-    borderRadius: 24,
+    borderRadius: 28,
 
-    paddingVertical: 30,
+    padding: 24,
 
     alignItems: "center",
 
     shadowColor: "#000",
 
-    shadowOpacity: 0.06,
+    shadowOpacity: 0.05,
 
-    shadowRadius: 8,
+    shadowRadius: 12,
 
-    elevation: 3,
+    elevation: 4,
   },
 
-  cardNumber: {
+  overviewValue: {
 
-    fontSize: 34,
+    marginTop: 12,
+
+    fontSize: 30,
 
     fontWeight: "900",
 
-    color: "#16A34A",
+    color: "#052e2e",
   },
 
-  cardLabel: {
+  overviewLabel: {
 
-    marginTop: 10,
+    marginTop: 8,
 
-    fontSize: 16,
+    color: "#64748b",
 
-    fontWeight: "700",
-
-    color: "#6B7280",
+    textAlign: "center",
   },
 
-  chart: {
+  card: {
 
-    marginVertical: 20,
+    marginHorizontal: 20,
 
-    borderRadius: 24,
+    marginTop: 30,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 26,
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
   },
 
-  sectionTitle: {
+  cardTitle: {
 
-    fontSize: 28,
+    fontSize: 24,
 
-    fontWeight: "800",
+    fontWeight: "900",
 
-    color: "#063B3B",
+    color: "#052e2e",
 
-    marginTop: 20,
+    marginBottom: 24,
+  },
+
+  metricRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
 
     marginBottom: 20,
   },
 
-  historyCard: {
+  metricLabel: {
 
-    backgroundColor: "#ffffff",
+    color: "#64748b",
 
-    borderRadius: 24,
+    fontSize: 15,
+  },
+
+  metricValue: {
+
+    color: "#052e2e",
+
+    fontWeight: "900",
+
+    fontSize: 16,
+  },
+
+  aiCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 24,
+
+    backgroundColor: "#065f46",
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 20,
+
+    fontWeight: "900",
+
+    marginLeft: 12,
+  },
+
+  aiText: {
+
+    marginTop: 18,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  section: {
+
+    marginTop: 34,
+
+    paddingHorizontal: 20,
+  },
+
+  sectionTitle: {
+
+    fontSize: 26,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 22,
+  },
+
+  monitorCard: {
+
+    backgroundColor: "#fff",
+
+    borderRadius: 28,
 
     padding: 22,
 
     marginBottom: 18,
 
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    alignItems: "center",
+
     shadowColor: "#000",
 
-    shadowOpacity: 0.06,
+    shadowOpacity: 0.05,
 
-    shadowRadius: 8,
+    shadowRadius: 12,
 
-    elevation: 3,
+    elevation: 4,
   },
 
-  historyTitle: {
+  monitorLeft: {
 
-    fontSize: 22,
+    flexDirection: "row",
 
-    fontWeight: "800",
+    alignItems: "center",
 
-    color: "#16A34A",
-
-    marginBottom: 10,
+    flex: 1,
   },
 
-  historyText: {
+  monitorTitle: {
+
+    color: "#052e2e",
 
     fontSize: 16,
 
-    color: "#374151",
+    fontWeight: "800",
+  },
 
-    marginBottom: 6,
+  monitorSub: {
+
+    marginTop: 6,
+
+    color: "#64748b",
+
+    fontSize: 13,
+  },
+
+  monitorStatus: {
+
+    color: "#16a34a",
+
+    fontWeight: "900",
+
+    fontSize: 13,
+  },
+
+  finalCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 28,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 26,
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  finalTitle: {
+
+    fontSize: 24,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  finalText: {
+
+    marginTop: 16,
+
+    lineHeight: 24,
+
+    color: "#475569",
+
+    fontSize: 15,
   },
 });

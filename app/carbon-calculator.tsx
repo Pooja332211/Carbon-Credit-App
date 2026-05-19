@@ -1,421 +1,154 @@
+import React, {
+  useState,
+} from "react";
+
 import {
   ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
 import {
-  useState,
-} from 'react';
+  Ionicons,
+} from "@expo/vector-icons";
 
-export const API_BASE_URL =
-  "http://10.129.122.163:8000";
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
+
 export default function CarbonCalculator() {
 
-  const [acre, setAcre] =
-    useState('');
+  const [farmSize, setFarmSize] =
+    useState("10");
 
-  const [crop, setCrop] =
-    useState('Rice');
-
-  const [farmingType, setFarmingType] =
-    useState('Organic');
+  const [soilScore, setSoilScore] =
+    useState("78");
 
   const [result, setResult] =
     useState<any>(null);
 
-  const calculate = () => {
+  const calculateImpact = () => {
 
     const acres =
-      Number(acre);
+      Number(farmSize);
 
-    let credits = 0;
+    const soil =
+      Number(soilScore);
 
-    let income = 0;
+    const credits =
+      Math.round(
+        (acres * soil) / 10
+      );
 
-    // RICE
+    const co2 =
+      (
+        credits * 0.35
+      ).toFixed(2);
 
-    if (
-      crop === 'Rice'
-    ) {
+    const esg =
+      Math.min(
+        100,
+        soil + 12
+      );
 
-      credits =
-        acres * 3;
-
-      income =
-        credits * 850;
-    }
-
-    // MILLETS
-
-    if (
-      crop === 'Millets'
-    ) {
-
-      credits =
-        acres * 2.5;
-
-      income =
-        credits * 900;
-    }
-
-    // WHEAT
-
-    if (
-      crop === 'Wheat'
-    ) {
-
-      credits =
-        acres * 1.8;
-
-      income =
-        credits * 750;
-    }
-
-    // AGROFORESTRY
-
-    if (
-      crop === 'Agroforestry'
-    ) {
-
-      credits =
-        acres * 6;
-
-      income =
-        credits * 1200;
-    }
-
-    // BONUS
-
-    if (
-      farmingType ===
-      'Regenerative'
-    ) {
-
-      income =
-        income * 1.25;
-    }
+    const income =
+      credits * 75;
 
     setResult({
 
-      credits:
-        credits.toFixed(1),
+      credits,
 
-      income:
-        Math.round(income),
+      co2,
 
-      sustainability:
-        92,
+      esg,
 
-      waterSaving:
-        28,
+      income,
     });
   };
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
-
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
       {/* HERO */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
-        }}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.hero}
       >
 
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '800',
-
-            marginBottom: 18,
-          }}
-        >
-          AI CARBON ESTIMATION
+        <Text style={styles.brand}>
+          CARBON ENGINE
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 46,
-
-            fontWeight: '900',
-
-            lineHeight: 56,
-
-            marginBottom: 20,
-          }}
-        >
-          Carbon Income Calculator 💰
+        <Text style={styles.title}>
+          Real-Time Carbon Calculator
         </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 18,
-
-            lineHeight: 30,
-          }}
-        >
-          Estimate carbon credits,
-          sustainability score,
-          and projected farmer income
-          for 2026–2027.
+        <Text style={styles.subtitle}>
+          Estimate sustainability performance and regenerative agriculture impact.
         </Text>
 
-      </View>
+      </LinearGradient>
 
       {/* FORM */}
 
-      <View
-        style={{
-          margin: 20,
+      <View style={styles.card}>
 
-          backgroundColor: '#ffffff',
+        {/* FARM */}
 
-          borderRadius: 34,
-
-          padding: 24,
-        }}
-      >
-
-        {/* ACRES */}
-
-        <Text
-          style={{
-            color: '#4b5563',
-
-            fontSize: 16,
-
-            fontWeight: '700',
-
-            marginBottom: 12,
-          }}
-        >
+        <Text style={styles.label}>
           Farm Size (Acres)
         </Text>
 
         <TextInput
-          value={acre}
-          onChangeText={setAcre}
-
+          style={styles.input}
+          value={farmSize}
+          onChangeText={setFarmSize}
           keyboardType="numeric"
-
-          placeholder="Enter acreage"
-
-          style={{
-            backgroundColor: '#f4fff7',
-
-            height: 66,
-
-            borderRadius: 22,
-
-            paddingHorizontal: 20,
-
-            fontSize: 18,
-
-            marginBottom: 24,
-          }}
+          placeholder="10"
+          placeholderTextColor="#94a3b8"
         />
 
-        {/* CROPS */}
+        {/* SOIL */}
 
-        <Text
-          style={{
-            color: '#4b5563',
-
-            fontSize: 16,
-
-            fontWeight: '700',
-
-            marginBottom: 12,
-          }}
-        >
-          Select Crop
+        <Text style={styles.label}>
+          Soil Health Score
         </Text>
 
-        <View
-          style={{
-            flexDirection: 'row',
-
-            flexWrap: 'wrap',
-
-            marginBottom: 24,
-          }}
-        >
-
-          {[
-            'Rice',
-            'Millets',
-            'Wheat',
-            'Agroforestry',
-          ].map((item) => (
-
-            <TouchableOpacity
-
-              key={item}
-
-              onPress={() =>
-                setCrop(item)
-              }
-
-              style={{
-                backgroundColor:
-                  crop === item
-                    ? '#16a34a'
-                    : '#f4fff7',
-
-                paddingHorizontal: 18,
-
-                paddingVertical: 14,
-
-                borderRadius: 18,
-
-                marginRight: 12,
-
-                marginBottom: 12,
-              }}
-            >
-
-              <Text
-                style={{
-                  color:
-                    crop === item
-                      ? '#ffffff'
-                      : '#063b3b',
-
-                  fontWeight: '800',
-                }}
-              >
-                {item}
-              </Text>
-
-            </TouchableOpacity>
-          ))}
-
-        </View>
-
-        {/* FARMING TYPE */}
-
-        <Text
-          style={{
-            color: '#4b5563',
-
-            fontSize: 16,
-
-            fontWeight: '700',
-
-            marginBottom: 12,
-          }}
-        >
-          Farming Practice
-        </Text>
-
-        <View
-          style={{
-            flexDirection: 'row',
-
-            marginBottom: 30,
-          }}
-        >
-
-          {[
-            'Organic',
-            'Regenerative',
-          ].map((item) => (
-
-            <TouchableOpacity
-
-              key={item}
-
-              onPress={() =>
-                setFarmingType(item)
-              }
-
-              style={{
-                backgroundColor:
-                  farmingType === item
-                    ? '#16a34a'
-                    : '#f4fff7',
-
-                paddingHorizontal: 22,
-
-                paddingVertical: 14,
-
-                borderRadius: 18,
-
-                marginRight: 14,
-              }}
-            >
-
-              <Text
-                style={{
-                  color:
-                    farmingType === item
-                      ? '#ffffff'
-                      : '#063b3b',
-
-                  fontWeight: '800',
-                }}
-              >
-                {item}
-              </Text>
-
-            </TouchableOpacity>
-          ))}
-
-        </View>
+        <TextInput
+          style={styles.input}
+          value={soilScore}
+          onChangeText={setSoilScore}
+          keyboardType="numeric"
+          placeholder="78"
+          placeholderTextColor="#94a3b8"
+        />
 
         {/* BUTTON */}
 
         <TouchableOpacity
-
-          onPress={calculate}
-
-          style={{
-            backgroundColor: '#16a34a',
-
-            height: 72,
-
-            borderRadius: 24,
-
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
+          style={styles.button}
+          onPress={calculateImpact}
         >
 
-          <Text
-            style={{
-              color: '#ffffff',
+          <Ionicons
+            name="calculator"
+            size={22}
+            color="#fff"
+          />
 
-              fontSize: 22,
-
-              fontWeight: '900',
-            }}
-          >
-            Calculate Earnings
+          <Text style={styles.buttonText}>
+            Calculate Sustainability
           </Text>
 
         </TouchableOpacity>
@@ -424,112 +157,296 @@ export default function CarbonCalculator() {
 
       {/* RESULTS */}
 
-      {result && (
+      {
 
-        <View
-          style={{
-            marginHorizontal: 20,
+        result && (
 
-            backgroundColor: '#063b3b',
+          <View style={styles.resultCard}>
 
-            borderRadius: 34,
+            <Text style={styles.resultTitle}>
+              Sustainability Results
+            </Text>
 
-            padding: 28,
+            <View style={styles.resultRow}>
 
-            marginBottom: 60,
-          }}
-        >
-
-          <Text
-            style={{
-              color: '#9acd32',
-
-              fontSize: 18,
-
-              marginBottom: 12,
-            }}
-          >
-            AI ESTIMATION REPORT
-          </Text>
-
-          <Text
-            style={{
-              color: '#ffffff',
-
-              fontSize: 34,
-
-              fontWeight: '900',
-
-              marginBottom: 28,
-            }}
-          >
-            Estimated Earnings 🌱
-          </Text>
-
-          {[
-            [
-              'Carbon Credits',
-              result.credits,
-            ],
-
-            [
-              'Estimated Income',
-              `₹${result.income}`,
-            ],
-
-            [
-              'Sustainability Score',
-              `${result.sustainability}%`,
-            ],
-
-            [
-              'Water Savings',
-              `${result.waterSaving}%`,
-            ],
-          ].map((item, index) => (
-
-            <View
-
-              key={index}
-
-              style={{
-                flexDirection: 'row',
-
-                justifyContent:
-                  'space-between',
-
-                marginBottom: 20,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#dcfce7',
-
-                  fontSize: 18,
-                }}
-              >
-                {item[0]}
+              <Text style={styles.resultLabel}>
+                Carbon Credits
               </Text>
 
-              <Text
-                style={{
-                  color: '#ffffff',
-
-                  fontSize: 20,
-
-                  fontWeight: '900',
-                }}
-              >
-                {item[1]}
+              <Text style={styles.resultValue}>
+                {result.credits}
               </Text>
 
             </View>
-          ))}
 
-        </View>
-      )}
+            <View style={styles.resultRow}>
+
+              <Text style={styles.resultLabel}>
+                CO₂ Offset
+              </Text>
+
+              <Text style={styles.resultValue}>
+                {result.co2} Tons
+              </Text>
+
+            </View>
+
+            <View style={styles.resultRow}>
+
+              <Text style={styles.resultLabel}>
+                ESG Score
+              </Text>
+
+              <Text style={styles.resultValue}>
+                {result.esg}/100
+              </Text>
+
+            </View>
+
+            <View style={styles.resultRow}>
+
+              <Text style={styles.resultLabel}>
+                Estimated Income
+              </Text>
+
+              <Text style={styles.resultValue}>
+                ₹{result.income}
+              </Text>
+
+            </View>
+
+          </View>
+        )
+      }
+
+      {/* FINAL */}
+
+      <View style={styles.infoCard}>
+
+        <Ionicons
+          name="sparkles"
+          size={28}
+          color="#22c55e"
+        />
+
+        <Text style={styles.infoTitle}>
+          AI Sustainability Intelligence
+        </Text>
+
+        <Text style={styles.infoText}>
+          ARKASHINE evaluates regenerative agriculture performance,
+          ESG sustainability and carbon sequestration opportunities.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 120,
+      }} />
 
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
+
+    paddingTop: 80,
+
+    paddingBottom: 40,
+
+    paddingHorizontal: 22,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
+
+    fontSize: 34,
+
+    fontWeight: "900",
+
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+
+  card: {
+
+    backgroundColor: "#fff",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    elevation: 4,
+  },
+
+  label: {
+
+    marginBottom: 10,
+
+    marginTop: 18,
+
+    fontWeight: "800",
+
+    color: "#052e2e",
+  },
+
+  input: {
+
+    backgroundColor: "#f8fafc",
+
+    borderRadius: 18,
+
+    padding: 16,
+
+    color: "#052e2e",
+  },
+
+  button: {
+
+    marginTop: 28,
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 20,
+
+    paddingVertical: 18,
+
+    flexDirection: "row",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  buttonText: {
+
+    color: "#fff",
+
+    fontWeight: "900",
+
+    marginLeft: 10,
+  },
+
+  resultCard: {
+
+    backgroundColor: "#fff",
+
+    marginHorizontal: 20,
+
+    marginTop: 28,
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    elevation: 4,
+  },
+
+  resultTitle: {
+
+    fontSize: 24,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 24,
+  },
+
+  resultRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    marginBottom: 18,
+  },
+
+  resultLabel: {
+
+    color: "#64748b",
+
+    fontSize: 15,
+  },
+
+  resultValue: {
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    fontSize: 16,
+  },
+
+  infoCard: {
+
+    backgroundColor: "#065f46",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  infoTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    marginTop: 16,
+  },
+
+  infoText: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+});

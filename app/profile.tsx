@@ -1,418 +1,587 @@
+import React from "react";
+
 import {
   Image,
   ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
-export default function ProfileScreen() {
+import {
+  Ionicons,
+} from "@expo/vector-icons";
+
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
+
+export default function Profile() {
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
-
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
-      {/* HERO */}
+      {/* HEADER */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-
-          paddingBottom: 50,
-
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-
-          borderBottomRightRadius: 40,
-
-          alignItems: 'center',
-        }}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.header}
       >
 
         <Image
           source={{
             uri:
-              'https://images.unsplash.com/photo-1500648767791-00dcc994a43e',
+              "https://randomuser.me/api/portraits/men/32.jpg",
           }}
-
-          style={{
-            width: 120,
-            height: 120,
-
-            borderRadius: 60,
-
-            marginBottom: 20,
-
-            borderWidth: 4,
-
-            borderColor: '#16a34a',
-          }}
+          style={styles.avatar}
         />
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            marginBottom: 10,
-          }}
-        >
-          Ramesh Gowda
+        <Text style={styles.name}>
+          Rajesh Kumar
         </Text>
 
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '700',
-
-            marginBottom: 12,
-          }}
-        >
-          Regenerative Farmer 🌱
+        <Text style={styles.role}>
+          Regenerative Farmer
         </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
+      </LinearGradient>
 
-            textAlign: 'center',
+      {/* FARM SUMMARY */}
 
-            fontSize: 16,
+      <View style={styles.summaryCard}>
 
-            lineHeight: 28,
-          }}
-        >
-          AI-powered sustainable agriculture
-          and verified carbon farming ecosystem member.
+        <Text style={styles.sectionTitle}>
+          Farm Sustainability Summary
         </Text>
 
-      </View>
+        <View style={styles.statsRow}>
 
-      {/* PROFILE STATS */}
+          {/* CARBON */}
 
-      <View
-        style={{
-          flexDirection: 'row',
+          <View style={styles.statBox}>
 
-          justifyContent:
-            'space-between',
+            <Ionicons
+              name="leaf"
+              size={24}
+              color="#22c55e"
+            />
 
-          paddingHorizontal: 20,
-
-          marginTop: -24,
-
-          marginBottom: 30,
-        }}
-      >
-
-        {[
-          ['42 Acres', 'Farm Area'],
-
-          ['18.4T', 'CO₂ Saved'],
-
-          ['94%', 'AI Score'],
-        ].map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              width: '31%',
-
-              backgroundColor: '#ffffff',
-
-              borderRadius: 26,
-
-              paddingVertical: 24,
-
-              alignItems: 'center',
-
-              elevation: 4,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#16a34a',
-
-                fontSize: 22,
-
-                fontWeight: '900',
-
-                marginBottom: 8,
-              }}
-            >
-              {item[0]}
+            <Text style={styles.statValue}>
+              72
             </Text>
 
-            <Text
-              style={{
-                color: '#6b7280',
-
-                fontSize: 12,
-
-                textAlign: 'center',
-
-                fontWeight: '700',
-              }}
-            >
-              {item[1]}
+            <Text style={styles.statLabel}>
+              Carbon Credits
             </Text>
 
           </View>
-        ))}
+
+          {/* ESG */}
+
+          <View style={styles.statBox}>
+
+            <Ionicons
+              name="earth"
+              size={24}
+              color="#0ea5e9"
+            />
+
+            <Text style={styles.statValue}>
+              91
+            </Text>
+
+            <Text style={styles.statLabel}>
+              ESG Score
+            </Text>
+
+          </View>
+
+        </View>
 
       </View>
 
       {/* FARM DETAILS */}
 
-      <View
-        style={{
-          marginHorizontal: 20,
+      <View style={styles.card}>
 
-          backgroundColor: '#ffffff',
-
-          borderRadius: 36,
-
-          padding: 26,
-
-          marginBottom: 30,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#063b3b',
-
-            fontSize: 32,
-
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          Farm Details 🚜
+        <Text style={styles.cardTitle}>
+          Farm Details
         </Text>
 
-        {[
-          ['Location', 'Mandya, Karnataka'],
+        <View style={styles.detailRow}>
 
-          ['Crop Type', 'Rice & Millets'],
+          <Text style={styles.label}>
+            Farm Size
+          </Text>
 
-          ['Farming Style', 'Organic Regenerative'],
+          <Text style={styles.value}>
+            12 Acres
+          </Text>
 
-          ['Water Efficiency', '82%'],
+        </View>
 
-          ['Carbon Credits', '2,480'],
-        ].map((item, index) => (
+        <View style={styles.detailRow}>
 
-          <View
+          <Text style={styles.label}>
+            Crop Type
+          </Text>
 
-            key={index}
+          <Text style={styles.value}>
+            Rice
+          </Text>
 
-            style={{
-              flexDirection: 'row',
+        </View>
 
-              justifyContent:
-                'space-between',
+        <View style={styles.detailRow}>
 
-              marginBottom: 20,
-            }}
-          >
+          <Text style={styles.label}>
+            Irrigation
+          </Text>
 
-            <Text
-              style={{
-                color: '#6b7280',
+          <Text style={styles.value}>
+            Drip Irrigation
+          </Text>
 
-                fontSize: 16,
-              }}
-            >
-              {item[0]}
-            </Text>
+        </View>
 
-            <Text
-              style={{
-                color: '#063b3b',
+        <View style={styles.detailRow}>
 
-                fontSize: 16,
+          <Text style={styles.label}>
+            Organic Farming
+          </Text>
 
-                fontWeight: '800',
-              }}
-            >
-              {item[1]}
-            </Text>
+          <Text style={styles.value}>
+            Enabled
+          </Text>
 
-          </View>
-        ))}
+        </View>
 
       </View>
 
-      {/* ACHIEVEMENTS */}
+      {/* AI STATUS */}
 
-      <View
-        style={{
-          marginHorizontal: 20,
+      <View style={styles.aiCard}>
 
-          backgroundColor: '#ffffff',
+        <View style={styles.aiTop}>
 
-          borderRadius: 36,
+          <Ionicons
+            name="sparkles"
+            size={24}
+            color="#fff"
+          />
 
-          padding: 26,
+          <Text style={styles.aiTitle}>
+            AI Sustainability Status
+          </Text>
 
-          marginBottom: 30,
-        }}
-      >
+        </View>
 
-        <Text
-          style={{
-            color: '#063b3b',
-
-            fontSize: 32,
-
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          Achievements 🏆
+        <Text style={styles.aiText}>
+          Your farm demonstrates healthy NDVI vegetation,
+          strong regenerative farming practices and improved
+          carbon sequestration performance.
         </Text>
-
-        {[
-          'Top 5% Sustainability Performer',
-
-          'Verified Carbon Reduction Farm',
-
-          'AI Recommended Regenerative Model',
-
-          'Water Conservation Excellence',
-        ].map((item, index) => (
-
-          <View
-            key={index}
-
-            style={{
-              flexDirection: 'row',
-
-              marginBottom: 18,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#16a34a',
-
-                fontSize: 20,
-
-                marginRight: 12,
-              }}
-            >
-              ✓
-            </Text>
-
-            <Text
-              style={{
-                color: '#4b5563',
-
-                flex: 1,
-
-                fontSize: 16,
-
-                lineHeight: 28,
-              }}
-            >
-              {item}
-            </Text>
-
-          </View>
-        ))}
 
       </View>
 
       {/* ACTIONS */}
 
-      <View
-        style={{
-          paddingHorizontal: 20,
+      <View style={styles.card}>
 
-          marginBottom: 50,
-        }}
-      >
+        <Text style={styles.cardTitle}>
+          Quick Actions
+        </Text>
 
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#16a34a',
+        {/* REPORTS */}
 
-            height: 72,
+        <TouchableOpacity style={styles.actionBtn}>
 
-            borderRadius: 24,
+          <Ionicons
+            name="document-text"
+            size={22}
+            color="#16a34a"
+          />
 
-            justifyContent: 'center',
-            alignItems: 'center',
-
-            marginBottom: 16,
-          }}
-        >
-
-          <Text
-            style={{
-              color: '#ffffff',
-
-              fontSize: 22,
-
-              fontWeight: '900',
-            }}
-          >
-            Export Sustainability Report
+          <Text style={styles.actionText}>
+            Download Sustainability Reports
           </Text>
 
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#063b3b',
+        {/* MARKETPLACE */}
 
-            height: 72,
+        <TouchableOpacity style={styles.actionBtn}>
 
-            borderRadius: 24,
+          <Ionicons
+            name="cart"
+            size={22}
+            color="#0ea5e9"
+          />
 
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
+          <Text style={styles.actionText}>
+            Open Carbon Marketplace
+          </Text>
 
-          <Text
-            style={{
-              color: '#ffffff',
+        </TouchableOpacity>
 
-              fontSize: 22,
+        {/* SATELLITE */}
 
-              fontWeight: '900',
-            }}
-          >
-            View Carbon History
+        <TouchableOpacity style={styles.actionBtn}>
+
+          <Ionicons
+            name="earth"
+            size={22}
+            color="#f59e0b"
+          />
+
+          <Text style={styles.actionText}>
+            Satellite Intelligence
           </Text>
 
         </TouchableOpacity>
 
       </View>
 
+      {/* SETTINGS */}
+
+      <View style={styles.card}>
+
+        <Text style={styles.cardTitle}>
+          Platform Settings
+        </Text>
+
+        <TouchableOpacity style={styles.settingRow}>
+
+          <Ionicons
+            name="notifications"
+            size={22}
+            color="#64748b"
+          />
+
+          <Text style={styles.settingText}>
+            Notifications
+          </Text>
+
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.settingRow}>
+
+          <Ionicons
+            name="shield-checkmark"
+            size={22}
+            color="#64748b"
+          />
+
+          <Text style={styles.settingText}>
+            Privacy & Security
+          </Text>
+
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.settingRow}>
+
+          <Ionicons
+            name="log-out"
+            size={22}
+            color="#ef4444"
+          />
+
+          <Text style={[
+            styles.settingText,
+            {
+              color: "#ef4444",
+            },
+          ]}>
+            Logout
+          </Text>
+
+        </TouchableOpacity>
+
+      </View>
+
+      <View style={{
+        height: 140,
+      }} />
+
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  header: {
+
+    paddingTop: 70,
+
+    paddingBottom: 40,
+
+    alignItems: "center",
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
+  },
+
+  avatar: {
+
+    width: 110,
+
+    height: 110,
+
+    borderRadius: 55,
+
+    borderWidth: 4,
+
+    borderColor: "#fff",
+  },
+
+  name: {
+
+    marginTop: 18,
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#fff",
+  },
+
+  role: {
+
+    marginTop: 8,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    fontSize: 15,
+  },
+
+  summaryCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: -30,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  sectionTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 20,
+  },
+
+  statsRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+  },
+
+  statBox: {
+
+    width: "48%",
+
+    backgroundColor: "#f8fafc",
+
+    borderRadius: 22,
+
+    padding: 22,
+
+    alignItems: "center",
+  },
+
+  statValue: {
+
+    marginTop: 12,
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  statLabel: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  card: {
+
+    marginHorizontal: 20,
+
+    marginTop: 26,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  cardTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 22,
+  },
+
+  detailRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    marginBottom: 18,
+  },
+
+  label: {
+
+    color: "#64748b",
+
+    fontSize: 15,
+  },
+
+  value: {
+
+    color: "#052e2e",
+
+    fontWeight: "800",
+
+    fontSize: 15,
+  },
+
+  aiCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 26,
+
+    backgroundColor: "#065f46",
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 20,
+
+    fontWeight: "900",
+
+    marginLeft: 12,
+  },
+
+  aiText: {
+
+    marginTop: 18,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  actionBtn: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    paddingVertical: 18,
+
+    borderBottomWidth: 1,
+
+    borderBottomColor: "#f1f5f9",
+  },
+
+  actionText: {
+
+    marginLeft: 14,
+
+    fontSize: 15,
+
+    color: "#052e2e",
+
+    fontWeight: "700",
+  },
+
+  settingRow: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    paddingVertical: 18,
+  },
+
+  settingText: {
+
+    marginLeft: 14,
+
+    fontSize: 15,
+
+    color: "#052e2e",
+
+    fontWeight: "700",
+  },
+});

@@ -1,444 +1,697 @@
+import React from "react";
+
 import {
-    Image,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-const insights = [
+import {
+  Ionicons,
+} from "@expo/vector-icons";
 
-  {
-    title:
-      'NDVI Vegetation Score',
-
-    value:
-      '0.84',
-
-    status:
-      'Healthy Vegetation',
-  },
-
-  {
-    title:
-      'Soil Moisture',
-
-    value:
-      '76%',
-
-    status:
-      'Optimal Water Retention',
-  },
-
-  {
-    title:
-      'Carbon Density',
-
-    value:
-      '18.4T',
-
-    status:
-      'High Sequestration Potential',
-  },
-
-  {
-    title:
-      'Drought Risk',
-
-    value:
-      'Low',
-
-    status:
-      'Climate Stable Zone',
-  },
-];
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
 
 export default function SatelliteIntelligence() {
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
       {/* HERO */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
+      <ImageBackground
+        source={{
+          uri:
+            "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=1200&q=80",
         }}
+        style={styles.hero}
       >
 
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '800',
-
-            marginBottom: 18,
-          }}
+        <LinearGradient
+          colors={[
+            "rgba(0,0,0,0.3)",
+            "rgba(0,0,0,0.88)",
+          ]}
+          style={styles.overlay}
         >
-          SATELLITE AI SYSTEM
+
+          <Text style={styles.brand}>
+            SATELLITE INTELLIGENCE
+          </Text>
+
+          <Text style={styles.title}>
+            NDVI Climate Monitoring
+          </Text>
+
+          <Text style={styles.subtitle}>
+            AI-powered vegetation analysis and sustainability intelligence.
+          </Text>
+
+        </LinearGradient>
+
+      </ImageBackground>
+
+      {/* LIVE STATUS */}
+
+      <View style={styles.statusCard}>
+
+        <View style={styles.statusTop}>
+
+          <View style={styles.liveDot} />
+
+          <Text style={styles.liveText}>
+            LIVE SATELLITE ANALYSIS ACTIVE
+          </Text>
+
+        </View>
+
+        <Text style={styles.mainValue}>
+          Healthy Vegetation
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 46,
-
-            fontWeight: '900',
-
-            lineHeight: 56,
-
-            marginBottom: 20,
-          }}
-        >
-          Satellite Intelligence 🛰️
-        </Text>
-
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 18,
-
-            lineHeight: 30,
-          }}
-        >
-          Advanced NDVI analysis,
-          vegetation monitoring,
-          and AI-powered climate intelligence.
+        <Text style={styles.mainSub}>
+          NDVI score indicates strong crop health and carbon sequestration potential.
         </Text>
 
       </View>
 
-      {/* SATELLITE IMAGE */}
+      {/* STATS */}
 
-      <View
-        style={{
-          margin: 20,
+      <View style={styles.grid}>
 
-          backgroundColor: '#ffffff',
+        {/* NDVI */}
 
-          borderRadius: 36,
+        <View style={styles.smallCard}>
 
-          overflow: 'hidden',
-        }}
-      >
+          <Ionicons
+            name="leaf"
+            size={28}
+            color="#22c55e"
+          />
 
-        <Image
-          source={{
-            uri:
-              'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa',
-          }}
-
-          style={{
-            width: '100%',
-            height: 280,
-          }}
-        />
-
-        <View
-          style={{
-            padding: 24,
-          }}
-        >
-
-          <Text
-            style={{
-              color: '#063b3b',
-
-              fontSize: 30,
-
-              fontWeight: '900',
-
-              marginBottom: 16,
-            }}
-          >
-            Live Satellite Monitoring 🌍
+          <Text style={styles.smallValue}>
+            0.82
           </Text>
 
-          <Text
-            style={{
-              color: '#4b5563',
+          <Text style={styles.smallLabel}>
+            NDVI Score
+          </Text>
 
-              fontSize: 16,
+        </View>
 
-              lineHeight: 28,
-            }}
-          >
-            Real-time remote sensing helps monitor
-            crop health, vegetation density,
-            soil moisture, and sustainability indicators.
+        {/* RISK */}
+
+        <View style={styles.smallCard}>
+
+          <Ionicons
+            name="shield-checkmark"
+            size={28}
+            color="#0ea5e9"
+          />
+
+          <Text style={styles.smallValue}>
+            Low
+          </Text>
+
+          <Text style={styles.smallLabel}>
+            Climate Risk
           </Text>
 
         </View>
 
       </View>
 
+      {/* SATELLITE IMAGE */}
+
+      <View style={styles.section}>
+
+        <Text style={styles.sectionTitle}>
+          Live Vegetation Intelligence
+        </Text>
+
+        <ImageBackground
+          source={{
+            uri:
+              "https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=1200&q=80",
+          }}
+          style={styles.image}
+          imageStyle={{
+            borderRadius: 28,
+          }}
+        >
+
+          <LinearGradient
+            colors={[
+              "transparent",
+              "rgba(0,0,0,0.82)",
+            ]}
+            style={styles.imageOverlay}
+          >
+
+            <Text style={styles.imageTitle}>
+              AI NDVI Analysis Running
+            </Text>
+
+            <Text style={styles.imageSub}>
+              Monitoring vegetation health and sustainability trends
+            </Text>
+
+          </LinearGradient>
+
+        </ImageBackground>
+
+      </View>
+
       {/* AI INSIGHTS */}
 
-      <View
-        style={{
-          paddingHorizontal: 20,
-        }}
-      >
+      <View style={styles.aiCard}>
 
-        <Text
-          style={{
-            color: '#063b3b',
+        <View style={styles.aiTop}>
 
-            fontSize: 34,
+          <Ionicons
+            name="sparkles"
+            size={24}
+            color="#fff"
+          />
 
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          AI Climate Insights ⚡
-        </Text>
-
-        {insights.map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              backgroundColor: '#ffffff',
-
-              borderRadius: 34,
-
-              padding: 24,
-
-              marginBottom: 22,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#6b7280',
-
-                fontSize: 16,
-
-                marginBottom: 12,
-              }}
-            >
-              {item.title}
-            </Text>
-
-            <Text
-              style={{
-                color: '#16a34a',
-
-                fontSize: 42,
-
-                fontWeight: '900',
-
-                marginBottom: 12,
-              }}
-            >
-              {item.value}
-            </Text>
-
-            <Text
-              style={{
-                color: '#063b3b',
-
-                fontSize: 18,
-
-                fontWeight: '700',
-              }}
-            >
-              {item.status}
-            </Text>
-
-          </View>
-        ))}
-
-      </View>
-
-      {/* BENEFITS */}
-
-      <View
-        style={{
-          margin: 20,
-
-          backgroundColor: '#063b3b',
-
-          borderRadius: 34,
-
-          padding: 28,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            marginBottom: 12,
-          }}
-        >
-          SATELLITE BENEFITS
-        </Text>
-
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            lineHeight: 44,
-
-            marginBottom: 24,
-          }}
-        >
-          Smart Monitoring System 🌱
-        </Text>
-
-        {[
-          'Detect crop stress early',
-
-          'Improve irrigation efficiency',
-
-          'Track sustainability improvements',
-
-          'Support carbon verification process',
-
-          'Enable AI-driven farming decisions',
-
-          'Reduce climate and drought risks',
-        ].map((item, index) => (
-
-          <View
-            key={index}
-
-            style={{
-              flexDirection: 'row',
-
-              marginBottom: 16,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#9acd32',
-
-                fontSize: 20,
-
-                marginRight: 10,
-              }}
-            >
-              ✓
-            </Text>
-
-            <Text
-              style={{
-                color: '#dcfce7',
-
-                flex: 1,
-
-                fontSize: 16,
-
-                lineHeight: 28,
-              }}
-            >
-              {item}
-            </Text>
-
-          </View>
-        ))}
-
-      </View>
-
-      {/* ACTIONS */}
-
-      <View
-        style={{
-          paddingHorizontal: 20,
-
-          marginTop: 30,
-
-          marginBottom: 60,
-        }}
-      >
-
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#16a34a',
-
-            height: 72,
-
-            borderRadius: 24,
-
-            justifyContent: 'center',
-            alignItems: 'center',
-
-            marginBottom: 18,
-          }}
-        >
-
-          <Text
-            style={{
-              color: '#ffffff',
-
-              fontSize: 22,
-
-              fontWeight: '900',
-            }}
-          >
-            Generate NDVI Report
+          <Text style={styles.aiTitle}>
+            AI Satellite Insights
           </Text>
 
-        </TouchableOpacity>
+        </View>
 
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#ffffff',
-
-            height: 72,
-
-            borderRadius: 24,
-
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-
-          <Text
-            style={{
-              color: '#063b3b',
-
-              fontSize: 22,
-
-              fontWeight: '900',
-            }}
-          >
-            Export Satellite Analysis
-          </Text>
-
-        </TouchableOpacity>
+        <Text style={styles.aiText}>
+          Satellite intelligence indicates improved vegetation density,
+          healthy regenerative farming conditions and strong carbon
+          retention opportunities across the monitored region.
+        </Text>
 
       </View>
+
+      {/* MONITORING */}
+
+      <View style={styles.section}>
+
+        <Text style={styles.sectionTitle}>
+          Sustainability Monitoring
+        </Text>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="water"
+              size={24}
+              color="#0ea5e9"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Water Retention
+              </Text>
+
+              <Text style={styles.monitorSub}>
+                Stable irrigation efficiency detected
+              </Text>
+
+            </View>
+
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            GOOD
+          </Text>
+
+        </View>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="leaf"
+              size={24}
+              color="#22c55e"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Crop Health
+              </Text>
+
+              <Text style={styles.monitorSub}>
+                Strong vegetation growth observed
+              </Text>
+
+            </View>
+
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            HIGH
+          </Text>
+
+        </View>
+
+        {/* ITEM */}
+
+        <View style={styles.monitorCard}>
+
+          <View style={styles.monitorLeft}>
+
+            <Ionicons
+              name="earth"
+              size={24}
+              color="#f59e0b"
+            />
+
+            <View style={{
+              marginLeft: 14,
+            }}>
+
+              <Text style={styles.monitorTitle}>
+                Carbon Potential
+              </Text>
+
+              <Text style={styles.monitorSub}>
+                Positive sequestration trends detected
+              </Text>
+
+            </View>
+
+          </View>
+
+          <Text style={styles.monitorStatus}>
+            ACTIVE
+          </Text>
+
+        </View>
+
+      </View>
+
+      {/* BUTTON */}
+
+      <TouchableOpacity
+        style={styles.button}
+      >
+
+        <Text style={styles.buttonText}>
+          Generate Satellite Report
+        </Text>
+
+      </TouchableOpacity>
+
+      <View style={{
+        height: 140,
+      }} />
 
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
+
+    height: 300,
+  },
+
+  overlay: {
+
+    flex: 1,
+
+    justifyContent: "flex-end",
+
+    paddingHorizontal: 22,
+
+    paddingBottom: 34,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
+
+    fontSize: 34,
+
+    fontWeight: "900",
+
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  statusCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: -36,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 28,
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  statusTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  liveDot: {
+
+    width: 12,
+
+    height: 12,
+
+    borderRadius: 6,
+
+    backgroundColor: "#22c55e",
+
+    marginRight: 10,
+  },
+
+  liveText: {
+
+    color: "#16a34a",
+
+    fontWeight: "800",
+
+    fontSize: 12,
+  },
+
+  mainValue: {
+
+    marginTop: 18,
+
+    fontSize: 32,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  mainSub: {
+
+    marginTop: 14,
+
+    color: "#64748b",
+
+    lineHeight: 24,
+  },
+
+  grid: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    paddingHorizontal: 20,
+
+    marginTop: 26,
+  },
+
+  smallCard: {
+
+    width: "48%",
+
+    backgroundColor: "#fff",
+
+    borderRadius: 26,
+
+    padding: 24,
+
+    alignItems: "center",
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  smallValue: {
+
+    marginTop: 12,
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  smallLabel: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  section: {
+
+    marginTop: 34,
+
+    paddingHorizontal: 20,
+  },
+
+  sectionTitle: {
+
+    fontSize: 26,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 22,
+  },
+
+  image: {
+
+    height: 240,
+
+    justifyContent: "flex-end",
+  },
+
+  imageOverlay: {
+
+    padding: 24,
+
+    borderRadius: 28,
+  },
+
+  imageTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+  },
+
+  imageSub: {
+
+    marginTop: 10,
+
+    color:
+      "rgba(255,255,255,0.8)",
+
+    lineHeight: 22,
+  },
+
+  aiCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    backgroundColor: "#065f46",
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 20,
+
+    fontWeight: "900",
+
+    marginLeft: 12,
+  },
+
+  aiText: {
+
+    marginTop: 18,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  monitorCard: {
+
+    backgroundColor: "#fff",
+
+    borderRadius: 26,
+
+    padding: 22,
+
+    marginBottom: 18,
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    alignItems: "center",
+
+    shadowColor: "#000",
+
+    shadowOpacity: 0.05,
+
+    shadowRadius: 12,
+
+    elevation: 4,
+  },
+
+  monitorLeft: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    flex: 1,
+  },
+
+  monitorTitle: {
+
+    color: "#052e2e",
+
+    fontSize: 16,
+
+    fontWeight: "800",
+  },
+
+  monitorSub: {
+
+    marginTop: 6,
+
+    color: "#64748b",
+
+    fontSize: 13,
+  },
+
+  monitorStatus: {
+
+    color: "#16a34a",
+
+    fontWeight: "900",
+
+    fontSize: 13,
+  },
+
+  button: {
+
+    marginTop: 20,
+
+    marginHorizontal: 20,
+
+    backgroundColor: "#16a34a",
+
+    paddingVertical: 20,
+
+    borderRadius: 24,
+
+    alignItems: "center",
+
+    shadowColor: "#16a34a",
+
+    shadowOpacity: 0.3,
+
+    shadowRadius: 10,
+
+    elevation: 6,
+  },
+
+  buttonText: {
+
+    color: "#fff",
+
+    fontSize: 16,
+
+    fontWeight: "900",
+  },
+});

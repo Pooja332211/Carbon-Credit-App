@@ -1,478 +1,453 @@
+import React from "react";
+
 import {
+  Linking,
   ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
-const schemes = [
+import {
+  Ionicons,
+} from "@expo/vector-icons";
 
-  {
-    name:
-      'Carbon Credit Trading Scheme (CCTS)',
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
 
-    benefit:
-      'Earn income from verified carbon credits.',
+export default function Schemes() {
 
-    subsidy:
-      '₹700–₹1000 per carbon credit',
+  const openNABARD = () => {
 
-    eligibility:
-      'Sustainable farming practices',
-  },
+    Linking.openURL(
+      "https://www.nabard.org"
+    );
+  };
 
-  {
-    name:
-      'National Mission on Natural Farming',
+  const openPMKisan = () => {
 
-    benefit:
-      'Promotes chemical-free regenerative farming.',
+    Linking.openURL(
+      "https://pmkisan.gov.in"
+    );
+  };
 
-    subsidy:
-      '₹15,000 per hectare support',
+  const openAgriculture = () => {
 
-    eligibility:
-      'Organic / natural farmers',
-  },
-
-  {
-    name:
-      'PM-KUSUM Solar Scheme',
-
-    benefit:
-      'Solar pumps and renewable energy support.',
-
-    subsidy:
-      'Up to 60% subsidy',
-
-    eligibility:
-      'Farmers with irrigation needs',
-  },
-
-  {
-    name:
-      'Soil Health Card Scheme',
-
-    benefit:
-      'Free soil testing and nutrient recommendations.',
-
-    subsidy:
-      'Government supported',
-
-    eligibility:
-      'All farmers',
-  },
-
-  {
-    name:
-      'Paramparagat Krishi Vikas Yojana',
-
-    benefit:
-      'Supports organic and sustainable agriculture.',
-
-    subsidy:
-      '₹50,000 per hectare',
-
-    eligibility:
-      'Organic farming groups',
-  },
-];
-
-export default function SchemesScreen() {
+    Linking.openURL(
+      "https://agricoop.nic.in"
+    );
+  };
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
-
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
       {/* HERO */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
-        }}
+      <LinearGradient
+        colors={[
+          "#052e2e",
+          "#065f46",
+        ]}
+        style={styles.hero}
       >
 
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '800',
-
-            marginBottom: 18,
-          }}
-        >
-          GOVERNMENT SUPPORT
+        <Text style={styles.brand}>
+          GOVT SUPPORT
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 46,
-
-            fontWeight: '900',
-
-            lineHeight: 56,
-
-            marginBottom: 20,
-          }}
-        >
-          Farmer Schemes 🇮🇳
+        <Text style={styles.title}>
+          Sustainability Schemes
         </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 18,
-
-            lineHeight: 30,
-          }}
-        >
-          Explore government schemes,
-          sustainability incentives,
-          and carbon farming support programs.
+        <Text style={styles.subtitle}>
+          Government climate, agriculture and sustainability support ecosystem.
         </Text>
 
-      </View>
+      </LinearGradient>
 
-      {/* INTRO */}
+      {/* SCHEME 1 */}
 
-      <View
-        style={{
-          margin: 20,
+      <View style={styles.schemeCard}>
 
-          backgroundColor: '#ffffff',
+        <View style={styles.topRow}>
 
-          borderRadius: 30,
+          <View style={styles.iconBox}>
 
-          padding: 24,
-        }}
-      >
+            <Ionicons
+              name="leaf"
+              size={32}
+              color="#22c55e"
+            />
 
-        <Text
-          style={{
-            color: '#063b3b',
+          </View>
 
-            fontSize: 30,
+          <View style={{
+            flex: 1,
+            marginLeft: 16,
+          }}>
 
-            fontWeight: '900',
-
-            marginBottom: 20,
-          }}
-        >
-          Why These Schemes Matter 🌱
-        </Text>
-
-        {[
-          'Increase farmer income',
-
-          'Promote sustainable agriculture',
-
-          'Support carbon credit generation',
-
-          'Reduce farming costs',
-
-          'Improve soil and water health',
-
-          'Enable climate-resilient farming',
-        ].map((item, index) => (
-
-          <View
-            key={index}
-
-            style={{
-              flexDirection: 'row',
-
-              marginBottom: 14,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#16a34a',
-
-                fontSize: 20,
-
-                marginRight: 10,
-              }}
-            >
-              ✓
+            <Text style={styles.schemeTitle}>
+              NABARD Green Financing
             </Text>
 
-            <Text
-              style={{
-                color: '#4b5563',
-
-                fontSize: 17,
-
-                flex: 1,
-
-                lineHeight: 28,
-              }}
-            >
-              {item}
+            <Text style={styles.schemeSubtitle}>
+              Sustainable agriculture and regenerative farming support.
             </Text>
 
           </View>
-        ))}
+
+        </View>
+
+        <Text style={styles.schemeText}>
+          Climate-focused agricultural financing programs supporting
+          regenerative farming, sustainability infrastructure and
+          carbon ecosystem initiatives.
+        </Text>
+
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={openNABARD}
+        >
+
+          <Ionicons
+            name="open"
+            size={20}
+            color="#fff"
+          />
+
+          <Text style={styles.primaryText}>
+            Apply Loan
+          </Text>
+
+        </TouchableOpacity>
 
       </View>
 
-      {/* SCHEMES */}
+      {/* SCHEME 2 */}
 
-      <View
-        style={{
-          paddingHorizontal: 20,
-        }}
-      >
+      <View style={styles.schemeCard}>
 
-        <Text
-          style={{
-            color: '#063b3b',
+        <View style={styles.topRow}>
 
-            fontSize: 34,
+          <View style={styles.iconBox}>
 
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          Available Schemes ⚡
-        </Text>
-
-        {schemes.map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              backgroundColor: '#ffffff',
-
-              borderRadius: 34,
-
-              padding: 24,
-
-              marginBottom: 22,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#063b3b',
-
-                fontSize: 24,
-
-                fontWeight: '900',
-
-                marginBottom: 18,
-              }}
-            >
-              {item.name}
-            </Text>
-
-            <Text
-              style={{
-                color: '#4b5563',
-
-                fontSize: 16,
-
-                lineHeight: 28,
-
-                marginBottom: 18,
-              }}
-            >
-              {item.benefit}
-            </Text>
-
-            <View
-              style={{
-                backgroundColor: '#f4fff7',
-
-                borderRadius: 22,
-
-                padding: 18,
-
-                marginBottom: 16,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#16a34a',
-
-                  fontWeight: '800',
-
-                  marginBottom: 8,
-                }}
-              >
-                Financial Benefit
-              </Text>
-
-              <Text
-                style={{
-                  color: '#063b3b',
-
-                  fontSize: 18,
-
-                  fontWeight: '900',
-                }}
-              >
-                {item.subsidy}
-              </Text>
-
-            </View>
-
-            <View
-              style={{
-                backgroundColor: '#f4fff7',
-
-                borderRadius: 22,
-
-                padding: 18,
-
-                marginBottom: 22,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#16a34a',
-
-                  fontWeight: '800',
-
-                  marginBottom: 8,
-                }}
-              >
-                Eligibility
-              </Text>
-
-              <Text
-                style={{
-                  color: '#063b3b',
-
-                  fontSize: 16,
-
-                  lineHeight: 26,
-                }}
-              >
-                {item.eligibility}
-              </Text>
-
-            </View>
-
-            <TouchableOpacity
-              style={{
-                backgroundColor: '#16a34a',
-
-                height: 62,
-
-                borderRadius: 22,
-
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#ffffff',
-
-                  fontSize: 18,
-
-                  fontWeight: '900',
-                }}
-              >
-                Apply / Learn More
-              </Text>
-
-            </TouchableOpacity>
+            <Ionicons
+              name="earth"
+              size={32}
+              color="#0ea5e9"
+            />
 
           </View>
-        ))}
+
+          <View style={{
+            flex: 1,
+            marginLeft: 16,
+          }}>
+
+            <Text style={styles.schemeTitle}>
+              PM-KISAN Support
+            </Text>
+
+            <Text style={styles.schemeSubtitle}>
+              Farmer financial support and sustainability assistance.
+            </Text>
+
+          </View>
+
+        </View>
+
+        <Text style={styles.schemeText}>
+          Government agricultural support system helping farmers
+          improve productivity, climate resilience and sustainability adoption.
+        </Text>
+
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={openPMKisan}
+        >
+
+          <Ionicons
+            name="open"
+            size={20}
+            color="#fff"
+          />
+
+          <Text style={styles.primaryText}>
+            Open Scheme
+          </Text>
+
+        </TouchableOpacity>
 
       </View>
 
-      {/* FINAL */}
+      {/* SCHEME 3 */}
 
-      <View
-        style={{
-          margin: 20,
+      <View style={styles.schemeCard}>
 
-          backgroundColor: '#063b3b',
+        <View style={styles.topRow}>
 
-          borderRadius: 34,
+          <View style={styles.iconBox}>
 
-          padding: 28,
+            <Ionicons
+              name="globe"
+              size={32}
+              color="#f59e0b"
+            />
 
-          marginBottom: 60,
-        }}
-      >
+          </View>
 
-        <Text
-          style={{
-            color: '#9acd32',
+          <View style={{
+            flex: 1,
+            marginLeft: 16,
+          }}>
 
-            fontSize: 18,
+            <Text style={styles.schemeTitle}>
+              Agriculture Ministry Programs
+            </Text>
 
-            marginBottom: 12,
-          }}
-        >
-          2026–2027 VISION
+            <Text style={styles.schemeSubtitle}>
+              Climate and sustainability development ecosystem.
+            </Text>
+
+          </View>
+
+        </View>
+
+        <Text style={styles.schemeText}>
+          Explore national climate resilience programs,
+          regenerative agriculture initiatives and sustainability support systems.
         </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            lineHeight: 44,
-
-            marginBottom: 20,
-          }}
+        <TouchableOpacity
+          style={styles.primaryButton}
+          onPress={openAgriculture}
         >
-          Sustainable Farming Economy 🌍
+
+          <Ionicons
+            name="open"
+            size={20}
+            color="#fff"
+          />
+
+          <Text style={styles.primaryText}>
+            Explore Programs
+          </Text>
+
+        </TouchableOpacity>
+
+      </View>
+
+      {/* AI */}
+
+      <View style={styles.aiCard}>
+
+        <Ionicons
+          name="sparkles"
+          size={30}
+          color="#22c55e"
+        />
+
+        <Text style={styles.aiTitle}>
+          AI Sustainability Guidance
         </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 17,
-
-            lineHeight: 30,
-          }}
-        >
-          India’s carbon credit ecosystem
-          is expected to create new income
-          opportunities for farmers through
-          regenerative agriculture,
-          carbon markets,
-          and climate-smart farming systems.
+        <Text style={styles.aiText}>
+          ARKASHINE recommends climate-support schemes,
+          sustainability financing and regenerative agriculture
+          opportunities based on AI intelligence.
         </Text>
 
       </View>
+
+      <View style={{
+        height: 120,
+      }} />
 
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
+
+    paddingTop: 80,
+
+    paddingBottom: 40,
+
+    paddingHorizontal: 22,
+
+    borderBottomLeftRadius: 36,
+
+    borderBottomRightRadius: 36,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
+
+    fontSize: 34,
+
+    fontWeight: "900",
+
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+
+  schemeCard: {
+
+    backgroundColor: "#fff",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    elevation: 5,
+  },
+
+  topRow: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  iconBox: {
+
+    width: 70,
+
+    height: 70,
+
+    borderRadius: 22,
+
+    backgroundColor: "#dcfce7",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  schemeTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  schemeSubtitle: {
+
+    marginTop: 6,
+
+    color: "#64748b",
+  },
+
+  schemeText: {
+
+    marginTop: 24,
+
+    color: "#475569",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  primaryButton: {
+
+    marginTop: 28,
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 22,
+
+    paddingVertical: 18,
+
+    flexDirection: "row",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  primaryText: {
+
+    color: "#fff",
+
+    fontWeight: "900",
+
+    marginLeft: 10,
+  },
+
+  aiCard: {
+
+    backgroundColor: "#065f46",
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    marginTop: 18,
+  },
+
+  aiText: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+  },
+});

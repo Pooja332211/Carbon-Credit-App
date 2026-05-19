@@ -1,416 +1,702 @@
+import React from "react";
+
 import {
-  Image,
+  ImageBackground,
   ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
 import {
-  useRouter,
-} from 'expo-router';
+  Ionicons,
+} from "@expo/vector-icons";
 
-export default function MarketplaceScreen() {
+import {
+  LinearGradient,
+} from "expo-linear-gradient";
 
-  const router = useRouter();
-
-  const projects = [
-
-    {
-      title:
-        'Rice Carbon Exchange',
-
-      location:
-        'Mandya, Karnataka',
-
-      image:
-        'https://images.unsplash.com/photo-1500937386664-56d1dfef3854',
-
-      credits:
-        '2,400 Credits',
-
-      price:
-        '₹820/Credit',
-
-      co2:
-        '18.4T CO₂',
-    },
-
-    {
-      title:
-        'Organic Soil Program',
-
-      location:
-        'Tamil Nadu',
-
-      image:
-        'https://images.unsplash.com/photo-1464226184884-fa280b87c399',
-
-      credits:
-        '1,820 Credits',
-
-      price:
-        '₹910/Credit',
-
-      co2:
-        '14.2T CO₂',
-    },
-
-    {
-      title:
-        'Millet Regeneration Project',
-
-      location:
-        'Maharashtra',
-
-      image:
-        'https://images.unsplash.com/photo-1501004318641-b39e6451bec6',
-
-      credits:
-        '980 Credits',
-
-      price:
-        '₹760/Credit',
-
-      co2:
-        '9.8T CO₂',
-    },
-  ];
+export default function Marketplace() {
 
   return (
 
     <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
-
+      style={styles.container}
       showsVerticalScrollIndicator={false}
     >
 
       {/* HERO */}
 
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
+      <ImageBackground
+        source={{
+          uri:
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
         }}
+        style={styles.hero}
       >
 
-        <Text
-          style={{
-            color: '#9acd32',
-            fontSize: 18,
-            fontWeight: '800',
-            marginBottom: 16,
-          }}
+        <LinearGradient
+          colors={[
+            "rgba(0,0,0,0.3)",
+            "rgba(0,0,0,0.82)",
+          ]}
+          style={styles.overlay}
         >
-          VERIFIED MARKETPLACE
-        </Text>
 
-        <Text
-          style={{
-            color: '#ffffff',
-            fontSize: 48,
-            fontWeight: '900',
-            lineHeight: 58,
-            marginBottom: 20,
-          }}
-        >
-          Carbon Credit Market 💰
-        </Text>
+          <Text style={styles.brand}>
+            ESG MARKETPLACE
+          </Text>
 
-        <Text
-          style={{
-            color: '#dcfce7',
-            fontSize: 18,
-            lineHeight: 30,
-          }}
-        >
-          Invest in regenerative agriculture,
-          verified carbon projects,
-          and sustainable farming ecosystems.
-        </Text>
+          <Text style={styles.title}>
+            Verified Carbon Credit Exchange
+          </Text>
+
+          <Text style={styles.subtitle}>
+            Buy sustainability-backed regenerative agriculture carbon credits.
+          </Text>
+
+        </LinearGradient>
+
+      </ImageBackground>
+
+      {/* OVERVIEW */}
+
+      <View style={styles.overview}>
+
+        <View style={styles.overviewCard}>
+
+          <Ionicons
+            name="leaf"
+            size={28}
+            color="#22c55e"
+          />
+
+          <Text style={styles.overviewValue}>
+            420+
+          </Text>
+
+          <Text style={styles.overviewLabel}>
+            Credits Available
+          </Text>
+
+        </View>
+
+        <View style={styles.overviewCard}>
+
+          <Ionicons
+            name="earth"
+            size={28}
+            color="#0ea5e9"
+          />
+
+          <Text style={styles.overviewValue}>
+            ESG
+          </Text>
+
+          <Text style={styles.overviewLabel}>
+            Verified Projects
+          </Text>
+
+        </View>
 
       </View>
 
-      {/* MARKET STATS */}
+      {/* SECTION */}
 
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
+      <View style={styles.section}>
 
-          paddingHorizontal: 22,
-
-          marginTop: -24,
-          marginBottom: 30,
-        }}
-      >
-
-        {[
-          ['₹8.4Cr', 'Market Volume'],
-
-          ['4,820', 'Credits'],
-
-          ['94%', 'Verified'],
-        ].map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              width: '31%',
-
-              backgroundColor: '#ffffff',
-
-              borderRadius: 28,
-
-              paddingVertical: 24,
-
-              alignItems: 'center',
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#16a34a',
-                fontSize: 24,
-                fontWeight: '900',
-                marginBottom: 8,
-              }}
-            >
-              {item[0]}
-            </Text>
-
-            <Text
-              style={{
-                color: '#6b7280',
-                textAlign: 'center',
-                fontSize: 12,
-                fontWeight: '700',
-              }}
-            >
-              {item[1]}
-            </Text>
-
-          </View>
-        ))}
-
-      </View>
-
-      {/* PROJECTS */}
-
-      <View
-        style={{
-          paddingHorizontal: 22,
-          paddingBottom: 50,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#063b3b',
-            fontSize: 34,
-            fontWeight: '900',
-            marginBottom: 24,
-          }}
-        >
-          Featured Projects 🌱
+        <Text style={styles.sectionTitle}>
+          Carbon Credit Listings
         </Text>
 
-        {projects.map((item, index) => (
+        {/* CARD 1 */}
 
-          <TouchableOpacity
+        <View style={styles.marketCard}>
 
-            key={index}
+          {/* TOP */}
 
-            activeOpacity={0.9}
+          <View style={styles.topRow}>
 
-            onPress={() =>
-              router.push(
-                '/project-details'
-              )
-            }
+            <View>
 
-            style={{
-              backgroundColor: '#ffffff',
-
-              borderRadius: 34,
-
-              overflow: 'hidden',
-
-              marginBottom: 28,
-            }}
-          >
-
-            {/* IMAGE */}
-
-            <Image
-              source={{
-                uri: item.image,
-              }}
-
-              style={{
-                width: '100%',
-                height: 240,
-              }}
-            />
-
-            {/* CONTENT */}
-
-            <View
-              style={{
-                padding: 24,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#063b3b',
-                  fontSize: 30,
-                  fontWeight: '900',
-                  marginBottom: 10,
-                }}
-              >
-                {item.title}
+              <Text style={styles.marketTitle}>
+                Regenerative Rice Credits
               </Text>
 
-              <Text
-                style={{
-                  color: '#6b7280',
-                  fontSize: 16,
-                  marginBottom: 22,
-                }}
-              >
-                📍 {item.location}
+              <Text style={styles.marketLocation}>
+                Karnataka, India
               </Text>
-
-              {/* GRID */}
-
-              <View
-                style={{
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  justifyContent:
-                    'space-between',
-
-                  marginBottom: 24,
-                }}
-              >
-
-                {[
-                  [
-                    'Credits',
-                    item.credits,
-                  ],
-
-                  [
-                    'Price',
-                    item.price,
-                  ],
-
-                  [
-                    'Impact',
-                    item.co2,
-                  ],
-
-                  [
-                    'Status',
-                    'Verified',
-                  ],
-                ].map((card, i) => (
-
-                  <View
-
-                    key={i}
-
-                    style={{
-                      width: '48%',
-
-                      backgroundColor:
-                        '#f4fff7',
-
-                      borderRadius: 22,
-
-                      padding: 18,
-
-                      marginBottom: 14,
-                    }}
-                  >
-
-                    <Text
-                      style={{
-                        color: '#6b7280',
-                        marginBottom: 8,
-                      }}
-                    >
-                      {card[0]}
-                    </Text>
-
-                    <Text
-                      style={{
-                        color: '#063b3b',
-                        fontWeight: '900',
-                        fontSize: 18,
-                      }}
-                    >
-                      {card[1]}
-                    </Text>
-
-                  </View>
-                ))}
-
-              </View>
-
-              {/* BUTTON */}
-
-              <TouchableOpacity
-
-                onPress={() =>
-                  router.push(
-                    '/buy-credits'
-                  )
-                }
-
-                style={{
-                  backgroundColor: '#16a34a',
-
-                  height: 64,
-
-                  borderRadius: 22,
-
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-
-                <Text
-                  style={{
-                    color: '#ffffff',
-                    fontSize: 20,
-                    fontWeight: '900',
-                  }}
-                >
-                  Buy Carbon Credits
-                </Text>
-
-              </TouchableOpacity>
 
             </View>
 
+            <View style={styles.badge}>
+
+              <Text style={styles.badgeText}>
+                VERIFIED ESG
+              </Text>
+
+            </View>
+
+          </View>
+
+          {/* STATS */}
+
+          <View style={styles.statsGrid}>
+
+            <View style={styles.statBox}>
+
+              <Text style={styles.statValue}>
+                72
+              </Text>
+
+              <Text style={styles.statLabel}>
+                Credits
+              </Text>
+
+            </View>
+
+            <View style={styles.statBox}>
+
+              <Text style={styles.statValue}>
+                ₹5,400
+              </Text>
+
+              <Text style={styles.statLabel}>
+                Market Value
+              </Text>
+
+            </View>
+
+          </View>
+
+          {/* EXTRA */}
+
+          <View style={styles.extraBox}>
+
+            <Text style={styles.extraText}>
+              CO₂ Offset:
+              {" "}
+              2.5 Tons
+            </Text>
+
+            <Text style={styles.extraText}>
+              Sustainability:
+              {" "}
+              5 Years
+            </Text>
+
+            <Text style={styles.extraText}>
+              Trust Score:
+              {" "}
+              91/100
+            </Text>
+
+          </View>
+
+          {/* BUTTON */}
+
+          <TouchableOpacity
+            style={styles.buyButton}
+          >
+
+            <Ionicons
+              name="cart"
+              size={20}
+              color="#fff"
+            />
+
+            <Text style={styles.buyText}>
+              Buy Carbon Credits
+            </Text>
+
           </TouchableOpacity>
-        ))}
+
+        </View>
+
+        {/* CARD 2 */}
+
+        <View style={styles.marketCard}>
+
+          <View style={styles.topRow}>
+
+            <View>
+
+              <Text style={styles.marketTitle}>
+                Organic Millet Credits
+              </Text>
+
+              <Text style={styles.marketLocation}>
+                Maharashtra, India
+              </Text>
+
+            </View>
+
+            <View style={styles.badge}>
+
+              <Text style={styles.badgeText}>
+                VERIFIED ESG
+              </Text>
+
+            </View>
+
+          </View>
+
+          <View style={styles.statsGrid}>
+
+            <View style={styles.statBox}>
+
+              <Text style={styles.statValue}>
+                48
+              </Text>
+
+              <Text style={styles.statLabel}>
+                Credits
+              </Text>
+
+            </View>
+
+            <View style={styles.statBox}>
+
+              <Text style={styles.statValue}>
+                ₹3,900
+              </Text>
+
+              <Text style={styles.statLabel}>
+                Market Value
+              </Text>
+
+            </View>
+
+          </View>
+
+          <View style={styles.extraBox}>
+
+            <Text style={styles.extraText}>
+              CO₂ Offset:
+              {" "}
+              1.8 Tons
+            </Text>
+
+            <Text style={styles.extraText}>
+              Sustainability:
+              {" "}
+              4 Years
+            </Text>
+
+            <Text style={styles.extraText}>
+              Trust Score:
+              {" "}
+              88/100
+            </Text>
+
+          </View>
+
+          <TouchableOpacity
+            style={styles.buyButton}
+          >
+
+            <Ionicons
+              name="cart"
+              size={20}
+              color="#fff"
+            />
+
+            <Text style={styles.buyText}>
+              Buy Carbon Credits
+            </Text>
+
+          </TouchableOpacity>
+
+        </View>
 
       </View>
+
+      {/* AI INSIGHTS */}
+
+      <View style={styles.aiCard}>
+
+        <View style={styles.aiTop}>
+
+          <Ionicons
+            name="sparkles"
+            size={24}
+            color="#fff"
+          />
+
+          <Text style={styles.aiTitle}>
+            AI Marketplace Intelligence
+          </Text>
+
+        </View>
+
+        <Text style={styles.aiText}>
+          AI evaluates sustainability trust score,
+          NDVI vegetation validation, regenerative farming quality
+          and ESG compliance before marketplace listing approval.
+        </Text>
+
+      </View>
+
+      {/* FINAL */}
+
+      <View style={styles.finalCard}>
+
+        <Text style={styles.finalTitle}>
+          Climate-Tech Ecosystem
+        </Text>
+
+        <Text style={styles.finalText}>
+          ARKASHINE enables farmers, organizations and sustainability buyers
+          to participate in a transparent regenerative agriculture carbon economy.
+        </Text>
+
+      </View>
+
+      <View style={{
+        height: 140,
+      }} />
 
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+
+    flex: 1,
+
+    backgroundColor: "#f0fdf4",
+  },
+
+  hero: {
+
+    height: 300,
+  },
+
+  overlay: {
+
+    flex: 1,
+
+    justifyContent: "flex-end",
+
+    paddingHorizontal: 22,
+
+    paddingBottom: 34,
+  },
+
+  brand: {
+
+    color: "#bbf7d0",
+
+    fontWeight: "800",
+
+    letterSpacing: 3,
+
+    marginBottom: 12,
+  },
+
+  title: {
+
+    color: "#fff",
+
+    fontSize: 34,
+
+    fontWeight: "900",
+
+    lineHeight: 42,
+  },
+
+  subtitle: {
+
+    marginTop: 14,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  overview: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    paddingHorizontal: 20,
+
+    marginTop: -34,
+  },
+
+  overviewCard: {
+
+    width: "48%",
+
+    backgroundColor: "#fff",
+
+    borderRadius: 28,
+
+    padding: 24,
+
+    alignItems: "center",
+
+    elevation: 4,
+  },
+
+  overviewValue: {
+
+    marginTop: 12,
+
+    fontSize: 28,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  overviewLabel: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+
+    textAlign: "center",
+  },
+
+  section: {
+
+    marginTop: 34,
+
+    paddingHorizontal: 20,
+  },
+
+  sectionTitle: {
+
+    fontSize: 26,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+
+    marginBottom: 24,
+  },
+
+  marketCard: {
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 24,
+
+    marginBottom: 24,
+
+    elevation: 4,
+  },
+
+  topRow: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    alignItems: "flex-start",
+  },
+
+  marketTitle: {
+
+    fontSize: 22,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  marketLocation: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  badge: {
+
+    backgroundColor: "#dcfce7",
+
+    paddingHorizontal: 12,
+
+    paddingVertical: 8,
+
+    borderRadius: 999,
+  },
+
+  badgeText: {
+
+    color: "#166534",
+
+    fontWeight: "800",
+
+    fontSize: 11,
+  },
+
+  statsGrid: {
+
+    flexDirection: "row",
+
+    justifyContent: "space-between",
+
+    marginTop: 26,
+  },
+
+  statBox: {
+
+    width: "48%",
+
+    backgroundColor: "#f8fafc",
+
+    borderRadius: 20,
+
+    padding: 18,
+
+    alignItems: "center",
+  },
+
+  statValue: {
+
+    fontSize: 24,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  statLabel: {
+
+    marginTop: 8,
+
+    color: "#64748b",
+  },
+
+  extraBox: {
+
+    marginTop: 22,
+  },
+
+  extraText: {
+
+    color: "#64748b",
+
+    marginBottom: 10,
+
+    fontSize: 14,
+  },
+
+  buyButton: {
+
+    marginTop: 26,
+
+    backgroundColor: "#16a34a",
+
+    borderRadius: 20,
+
+    paddingVertical: 18,
+
+    flexDirection: "row",
+
+    justifyContent: "center",
+
+    alignItems: "center",
+  },
+
+  buyText: {
+
+    color: "#fff",
+
+    fontWeight: "900",
+
+    marginLeft: 10,
+
+    fontSize: 15,
+  },
+
+  aiCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 10,
+
+    backgroundColor: "#065f46",
+
+    borderRadius: 30,
+
+    padding: 26,
+  },
+
+  aiTop: {
+
+    flexDirection: "row",
+
+    alignItems: "center",
+  },
+
+  aiTitle: {
+
+    color: "#fff",
+
+    fontSize: 20,
+
+    fontWeight: "900",
+
+    marginLeft: 12,
+  },
+
+  aiText: {
+
+    marginTop: 18,
+
+    color:
+      "rgba(255,255,255,0.82)",
+
+    lineHeight: 24,
+
+    fontSize: 15,
+  },
+
+  finalCard: {
+
+    marginHorizontal: 20,
+
+    marginTop: 30,
+
+    backgroundColor: "#fff",
+
+    borderRadius: 30,
+
+    padding: 26,
+
+    elevation: 4,
+  },
+
+  finalTitle: {
+
+    fontSize: 24,
+
+    fontWeight: "900",
+
+    color: "#052e2e",
+  },
+
+  finalText: {
+
+    marginTop: 16,
+
+    lineHeight: 24,
+
+    color: "#475569",
+
+    fontSize: 15,
+  },
+});
