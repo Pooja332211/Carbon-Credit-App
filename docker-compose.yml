@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./smart_agri.db
+      - SECRET_KEY=arkashine_secret_key
+      - ALGORITHM=HS256
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "19006:19006"
+    depends_on:
+      - backend
+    environment:
+      - API_URL=http://backend:8000
+    volumes:
+      - ./frontend:/app
