@@ -79,19 +79,25 @@ export default function AssessmentScreen() {
     }
 
     setLoading(true);
+    const payload = {
+      crop_type: cropType,
+      farm_size: size,
+      soil_score: soil,
+      organic: organic,
+      state: state,
+      irrigation: irrigation.toLowerCase(),
+      fertilizer_usage: fertilizerUsage.toLowerCase(),
+    };
+
+    // Logging request details
+    console.log("API URL called: POST /carbon/calculate");
+    console.log("Request payload:", JSON.stringify(payload, null, 2));
+
     try {
       // 1. Calculate Carbon
-      const payload = {
-        crop_type: cropType,
-        farm_size: size,
-        soil_score: soil,
-        organic: organic,
-        state: state,
-        irrigation: irrigation.toLowerCase(),
-        fertilizer_usage: fertilizerUsage.toLowerCase(),
-      };
-      
       const response = await calculateCarbon(payload);
+      console.log("Calculation response received:", JSON.stringify(response, null, 2));
+
       if (response && response.data) {
         setCalcResults({
           ...response.data,
@@ -113,7 +119,9 @@ export default function AssessmentScreen() {
           rainfall: rain,
           state: state,
         };
+        console.log("Pre-fetching AI Recommendations payload:", JSON.stringify(recsPayload, null, 2));
         const recsResponse = await analyzeFarm(recsPayload);
+        console.log("AI Recommendations response:", JSON.stringify(recsResponse, null, 2));
         if (recsResponse) {
           setAiRecs(recsResponse);
         }
@@ -121,11 +129,14 @@ export default function AssessmentScreen() {
         // Advance to results step
         setCurrentStep("results");
       } else {
-        Alert.alert("Calculation failed", response?.error || "Invalid response from server.");
+        console.log("Calculation failed response details:", response);
+        const details = response?.error || JSON.stringify(response) || "Invalid server response structure";
+        Alert.alert("Calculation Failed", `Details: ${details}`);
       }
     } catch (error) {
-      console.log("Error during assessment submission:", error);
-      Alert.alert("API Error", "Could not connect to the carbon calculation server.");
+      console.log("Error during assessment submission (logged error):", error);
+      const errMsg = error instanceof Error ? error.message : String(error);
+      Alert.alert("API Error", `Could not connect to the carbon calculation server.\n\nDetails: ${errMsg}`);
     } finally {
       setLoading(false);
     }
