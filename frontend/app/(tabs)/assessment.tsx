@@ -87,6 +87,8 @@ export default function AssessmentScreen() {
       state: state,
       irrigation: irrigation.toLowerCase(),
       fertilizer_usage: fertilizerUsage.toLowerCase(),
+      temperature: temp,
+      rainfall: rain,
     };
 
     // Logging request details
@@ -105,7 +107,6 @@ export default function AssessmentScreen() {
           crop_type: cropType,
           state: state,
           soil_score: soil,
-          sustainability_score: response.data.esg_score,
           carbon_credit_potential: response.data.carbon_credits > 50 ? "High" : (response.data.carbon_credits > 25 ? "Medium" : "Low"),
         });
 
@@ -413,7 +414,19 @@ export default function AssessmentScreen() {
                 </View>
 
                 <View style={styles.metricItem}>
-                  <Text style={[styles.metricValue, { color: "#0ea5e9" }]}>{calcResults.climate_risk}</Text>
+                  <Text style={[styles.metricValue, { color: "#0ea5e9" }]}>{calcResults.trust_score}%</Text>
+                  <Text style={styles.metricLabel}>Trust Score</Text>
+                </View>
+              </View>
+
+              <View style={styles.metricsGrid}>
+                <View style={styles.metricItem}>
+                  <Text style={[styles.metricValue, { color: "#ea580c" }]}>{calcResults.co2_offset} Tons</Text>
+                  <Text style={styles.metricLabel}>CO₂ Offset</Text>
+                </View>
+
+                <View style={styles.metricItem}>
+                  <Text style={[styles.metricValue, { color: "#0d9488" }]}>{calcResults.climate_risk}</Text>
                   <Text style={styles.metricLabel}>Climate Risk</Text>
                 </View>
               </View>
@@ -425,9 +438,43 @@ export default function AssessmentScreen() {
                 </View>
 
                 <View style={styles.metricItem}>
-                  <Text style={[styles.metricValue, { color: "#8b5cf6" }]}>{calcResults.carbon_credit_potential}</Text>
-                  <Text style={styles.metricLabel}>Credit Potential</Text>
+                  <Text style={[styles.metricValue, { color: "#2563eb" }]}>{calcResults.weather_source}</Text>
+                  <Text style={styles.metricLabel}>Weather Source</Text>
                 </View>
+              </View>
+
+              {/* TRANSPARENCY CARD */}
+              <View style={styles.transparencyCard}>
+                <View style={styles.transparencyHeader}>
+                  <Ionicons name="shield-checkmark" size={18} color="#15803d" />
+                  <Text style={styles.transparencyTitle}>Transparency & Calculations Audit</Text>
+                </View>
+
+                <Text style={styles.transparencyLabel}>1. Inputs Traced:</Text>
+                <View style={styles.inputsList}>
+                  <Text style={styles.inputText}>• Farm Size: {calcResults.inputs?.farm_size} Acres</Text>
+                  <Text style={styles.inputText}>• Crop Type: {calcResults.inputs?.crop_type}</Text>
+                  <Text style={styles.inputText}>• Soil Health Score: {calcResults.inputs?.soil_score}/100</Text>
+                  <Text style={styles.inputText}>• Organic Practices: {calcResults.inputs?.organic ? "Yes (Factor 1.3)" : "No (Factor 1.0)"}</Text>
+                  <Text style={styles.inputText}>• Irrigation: {calcResults.inputs?.irrigation} (Factor {calcResults.inputs?.irrigation.toLowerCase() === "drip" ? "1.4" : calcResults.inputs?.irrigation.toLowerCase() === "sprinkler" ? "1.2" : "1.0"})</Text>
+                  <Text style={styles.inputText}>• Fertilizer: {calcResults.inputs?.fertilizer_usage} (Factor {calcResults.inputs?.fertilizer_usage.toLowerCase() === "low" ? "1.3" : calcResults.inputs?.fertilizer_usage.toLowerCase() === "medium" ? "1.0" : "0.7"})</Text>
+                  <Text style={styles.inputText}>• Temperature: {calcResults.inputs?.temperature}°C</Text>
+                  <Text style={styles.inputText}>• Rainfall: {calcResults.inputs?.rainfall} mm</Text>
+                  <Text style={styles.inputText}>• Humidity: {calcResults.inputs?.humidity}%</Text>
+                </View>
+
+                <Text style={styles.transparencyLabel}>2. Core Formula Applied:</Text>
+                <Text style={styles.formulaText}>
+                  Credits = Size × CropFactor × (SoilScore / 100) × OrganicFactor × IrrigationFactor × FertilizerFactor × ClimateFactor
+                </Text>
+
+                <Text style={styles.transparencyLabel}>3. Calculation Breakdown:</Text>
+                <Text style={styles.breakdownText}>{calcResults.formula_breakdown}</Text>
+
+                <Text style={styles.transparencyLabel}>4. Verified Financial Yield:</Text>
+                <Text style={styles.resultText}>
+                  {calcResults.carbon_credits} Credits × Configurable Market Rate (₹{calcResults.market_rate}) = ₹{calcResults.yearly_projection.toLocaleString("en-IN")}
+                </Text>
               </View>
 
               {/* Action buttons */}
@@ -1086,6 +1133,69 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#0f172a",
     fontWeight: "800",
+    marginTop: 4,
+  },
+  transparencyCard: {
+    backgroundColor: "#f8fafc",
+    borderRadius: 20,
+    padding: 16,
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  transparencyHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  transparencyTitle: {
+    fontSize: 14,
+    fontWeight: "800",
+    color: "#0f172a",
+    marginLeft: 6,
+  },
+  transparencyLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#475569",
+    marginTop: 8,
+    textTransform: "uppercase",
+  },
+  inputsList: {
+    marginLeft: 8,
+    marginTop: 4,
+  },
+  inputText: {
+    fontSize: 12,
+    color: "#64748b",
+    lineHeight: 18,
+  },
+  formulaText: {
+    fontSize: 11,
+    color: "#0284c7",
+    fontFamily: "System",
+    backgroundColor: "#f0f9ff",
+    padding: 8,
+    borderRadius: 8,
+    marginTop: 4,
+    borderWidth: 1,
+    borderColor: "#bae6fd",
+  },
+  breakdownText: {
+    fontSize: 11,
+    color: "#0f766e",
+    fontFamily: "System",
+    backgroundColor: "#f0fdf4",
+    padding: 8,
+    borderRadius: 8,
+    marginTop: 4,
+    borderWidth: 1,
+    borderColor: "#bbf7d0",
+  },
+  resultText: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#16a34a",
     marginTop: 4,
   },
 });

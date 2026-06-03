@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     # Database
     db_path: str = "smart_agri.db"
 
+    # Carbon config
+    carbon_market_rate: float = 1400.0
+
     # Weather API
     openweather_api_key: str = "demo"
     openweather_base_url: str = "https://api.openweathermap.org/data/2.5"

@@ -77,6 +77,16 @@ class CarbonReport(Base):
         nullable=True
     )
 
+    trust_score = Column(
+        Float,
+        nullable=True
+    )
+
+    co2_offset = Column(
+        Float,
+        nullable=True
+    )
+
     yearly_projection = Column(
         Float,
         nullable=False

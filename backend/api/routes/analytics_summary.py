@@ -58,7 +58,7 @@ def analytics_summary():
         ).scalar()
 
         co2_offset_value = round(
-            total_carbon_credits * 0.0347,
+            total_carbon_credits * 0.35,
             2
         )
 

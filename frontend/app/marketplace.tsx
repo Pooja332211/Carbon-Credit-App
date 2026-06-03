@@ -160,12 +160,19 @@ export default function Marketplace() {
                 </View>
                 <View style={styles.statBox}>
                   <Text style={styles.statValue}>
-                    ₹{(item.estimated_income || 154000).toLocaleString("en-IN")}
+                    ₹{Number(item.estimated_income || (item.carbon_credits * 1400)).toLocaleString("en-IN")}
                   </Text>
                   <Text style={styles.statLabel}>
                     Market Value
                   </Text>
                 </View>
+              </View>
+
+              <View style={styles.marketCalcBox}>
+                <Text style={styles.marketCalcLabel}>Market Value Calculation Audit:</Text>
+                <Text style={styles.marketCalcText}>• Formula: Carbon Credits × Configurable Market Rate (₹{item.market_rate || 1400})</Text>
+                <Text style={styles.marketCalcText}>• Inputs: Credits = {item.carbon_credits}, Rate = ₹{item.market_rate || 1400}</Text>
+                <Text style={styles.marketCalcText}>• Final Result: {item.carbon_credits} × ₹{item.market_rate || 1400} = ₹{Number(item.estimated_income || (item.carbon_credits * 1400)).toLocaleString("en-IN")}</Text>
               </View>
 
               <TouchableOpacity
@@ -517,5 +524,25 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: "#475569",
     fontSize: 14,
+  },
+  marketCalcBox: {
+    backgroundColor: "#f8fafc",
+    borderRadius: 14,
+    padding: 12,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  marketCalcLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#475569",
+    textTransform: "uppercase",
+    marginBottom: 4,
+  },
+  marketCalcText: {
+    fontSize: 11,
+    color: "#64748b",
+    lineHeight: 16,
   },
 });
