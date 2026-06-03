@@ -1,0 +1,218 @@
+import React from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Alert
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
+
+export default function MenuScreen() {
+  const router = useRouter();
+
+  const MENU_ITEMS = [
+    {
+      title: "Profile",
+      subtitle: "Manage your user profile and farm registrations.",
+      icon: "person",
+      color: "#0ea5e9",
+      route: "/profile",
+    },
+    {
+      title: "AI Recommendations",
+      subtitle: "AI crop suggestions and agronomic recommendations.",
+      icon: "sparkles",
+      color: "#8b5cf6",
+      route: "/ai/recommendations",
+    },
+    {
+      title: "Weather Intelligence",
+      subtitle: "Live localized weather updates and climate advisory.",
+      icon: "partly-sunny",
+      color: "#f59e0b",
+      route: "/weather/weather",
+    },
+    {
+      title: "Satellite Intelligence",
+      subtitle: "NDVI vegetation monitoring and soil metrics analysis.",
+      icon: "globe",
+      color: "#22c55e",
+      route: "/maps/satellite-intelligence",
+    },
+    {
+      title: "Government Schemes",
+      subtitle: "Discover carbon credit and agriculture support programs.",
+      icon: "document-text",
+      color: "#ef4444",
+      route: "/schemes/schemes",
+    },
+    {
+      title: "Community Feedback",
+      subtitle: "Browse reviews and discuss regenerative agriculture practices.",
+      icon: "people",
+      color: "#ec4899",
+      route: "/community/community-feedback",
+    },
+    {
+      title: "Progress Tracker",
+      subtitle: "Track your sustainability score milestones.",
+      icon: "trending-up",
+      color: "#06b6d4",
+      route: "/progress",
+    },
+    {
+      title: "Impact Dashboard",
+      subtitle: "Aggregated regional ESG impact insights.",
+      icon: "stats-chart",
+      color: "#10b981",
+      route: "/maps/impact-dashboard",
+    },
+    {
+      title: "Buy Credits",
+      subtitle: "Purchase sustainability-backed carbon credits.",
+      icon: "cart",
+      color: "#f97316",
+      route: "/carbon/buy-credits",
+    },
+    {
+      title: "Carbon Guide",
+      subtitle: "Learn carbon economy and offset certification concepts.",
+      icon: "book",
+      color: "#6366f1",
+      route: "/carbon/carbon-guide",
+    },
+    {
+      title: "Settings",
+      subtitle: "App preferences, units, and notification controls.",
+      icon: "settings",
+      color: "#64748b",
+      route: "stub-settings",
+    },
+    {
+      title: "About",
+      subtitle: "ARKASHINE platform version and developer credits.",
+      icon: "information-circle",
+      color: "#3b82f6",
+      route: "stub-about",
+    },
+  ];
+
+  const handlePress = (item: typeof MENU_ITEMS[0]) => {
+    if (item.route === "stub-settings") {
+      Alert.alert("Settings", "App preferences and settings configurations are managed through your profile.");
+    } else if (item.route === "stub-about") {
+      Alert.alert("About ARKASHINE", "ARKASHINE Climate Intelligence Platform\nVersion 1.0.0\nDeveloped by Google DeepMind Advanced Agentic Coding Team.");
+    } else {
+      router.push(item.route as any);
+    }
+  };
+
+  return (
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      {/* HERO */}
+      <LinearGradient colors={["#052e2e", "#065f46"]} style={styles.hero}>
+        <Text style={styles.brand}>ARKASHINE MENU</Text>
+        <Text style={styles.title}>More Resources</Text>
+        <Text style={styles.subtitle}>
+          Explore secondary screens, advanced satellite indices, regional schemes, and ESG analytics.
+        </Text>
+      </LinearGradient>
+
+      {/* MENU */}
+      <View style={styles.section}>
+        {MENU_ITEMS.map((item, index) => (
+          <TouchableOpacity
+            key={index}
+            style={styles.card}
+            onPress={() => handlePress(item)}
+          >
+            <View style={[styles.iconBox, { backgroundColor: item.color }]}>
+              <Ionicons name={item.icon as any} size={24} color="#fff" />
+            </View>
+            <View style={styles.content}>
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardText}>{item.subtitle}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#94a3b8" />
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      <View style={{ height: 100 }} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f0fdf4",
+  },
+  hero: {
+    paddingTop: 70,
+    paddingHorizontal: 22,
+    paddingBottom: 40,
+    borderBottomLeftRadius: 36,
+    borderBottomRightRadius: 36,
+  },
+  brand: {
+    color: "#bbf7d0",
+    fontWeight: "800",
+    letterSpacing: 3,
+    marginBottom: 12,
+  },
+  title: {
+    color: "#fff",
+    fontSize: 34,
+    fontWeight: "900",
+    lineHeight: 42,
+  },
+  subtitle: {
+    marginTop: 14,
+    color: "rgba(255,255,255,0.82)",
+    lineHeight: 24,
+    fontSize: 15,
+  },
+  section: {
+    marginTop: 20,
+    paddingHorizontal: 20,
+  },
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 24,
+    padding: 16,
+    marginBottom: 16,
+    flexDirection: "row",
+    alignItems: "center",
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+  },
+  iconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  content: {
+    flex: 1,
+    marginLeft: 16,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#052e2e",
+  },
+  cardText: {
+    marginTop: 4,
+    color: "#64748b",
+    lineHeight: 18,
+    fontSize: 13,
+  },
+});

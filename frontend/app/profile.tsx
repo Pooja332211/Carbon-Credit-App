@@ -1,4 +1,5 @@
 import React from "react";
+import { useRouter } from "expo-router";
 
 import {
   Image,
@@ -18,6 +19,7 @@ import {
 } from "expo-linear-gradient";
 
 export default function Profile() {
+  const router = useRouter();
 
   return (
 
@@ -202,7 +204,7 @@ export default function Profile() {
 
         {/* REPORTS */}
 
-        <TouchableOpacity style={styles.actionBtn}>
+        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/carbon/impact")}>
 
           <Ionicons
             name="document-text"
@@ -218,7 +220,7 @@ export default function Profile() {
 
         {/* MARKETPLACE */}
 
-        <TouchableOpacity style={styles.actionBtn}>
+        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/(tabs)/marketplace")}>
 
           <Ionicons
             name="cart"
@@ -234,7 +236,7 @@ export default function Profile() {
 
         {/* SATELLITE */}
 
-        <TouchableOpacity style={styles.actionBtn}>
+        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/maps/satellite-intelligence")}>
 
           <Ionicons
             name="earth"
@@ -286,7 +288,7 @@ export default function Profile() {
 
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.settingRow}>
+        <TouchableOpacity style={styles.settingRow} onPress={() => router.replace("/auth/login")}>
 
           <Ionicons
             name="log-out"

@@ -383,7 +383,7 @@ export default function ProjectDetailsScreen() {
         <TouchableOpacity
 
           onPress={() =>
-            router.push('/buy-credits')
+            router.push('/carbon/buy-credits')
           }
 
           style={{

@@ -468,9 +468,8 @@ export default function CarbonImpact() {
 
         <TouchableOpacity
           style={styles.secondaryButton}
-
           onPress={() =>
-            router.push("/marketplace")
+            router.push("/(tabs)/marketplace")
           }
         >
 
