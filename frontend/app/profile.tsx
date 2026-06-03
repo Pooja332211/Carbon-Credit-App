@@ -288,24 +288,7 @@ export default function Profile() {
 
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.settingRow} onPress={() => router.replace("/auth/login")}>
-
-          <Ionicons
-            name="log-out"
-            size={22}
-            color="#ef4444"
-          />
-
-          <Text style={[
-            styles.settingText,
-            {
-              color: "#ef4444",
-            },
-          ]}>
-            Logout
-          </Text>
-
-        </TouchableOpacity>
+        
 
       </View>
 

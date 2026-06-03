@@ -14,27 +14,20 @@ import { useRouter } from "expo-router";
 export default function MenuScreen() {
   const router = useRouter();
 
-  const MENU_ITEMS = [
+    const MENU_ITEMS = [
+    {
+      title: "Recommendations",
+      subtitle: "AI crop suggestions and agronomic recommendations.",
+      icon: "sparkles",
+      color: "#8b5cf6",
+      route: "/ai/recommendations",
+    },
     {
       title: "Marketplace",
       subtitle: "Explore carbon exchanges and active buyers.",
       icon: "cart",
       color: "#f97316",
       route: "/marketplace",
-    },
-    {
-      title: "Weather Intelligence",
-      subtitle: "Live localized weather updates and climate advisory.",
-      icon: "partly-sunny",
-      color: "#f59e0b",
-      route: "/weather/weather",
-    },
-    {
-      title: "Satellite Intelligence",
-      subtitle: "NDVI vegetation monitoring and soil metrics analysis.",
-      icon: "globe",
-      color: "#22c55e",
-      route: "/maps/satellite-intelligence",
     },
     {
       title: "Reports",
@@ -51,18 +44,46 @@ export default function MenuScreen() {
       route: "/carbon/history",
     },
     {
+      title: "Weather Intelligence",
+      subtitle: "Live localized weather updates and climate advisory.",
+      icon: "partly-sunny",
+      color: "#f59e0b",
+      route: "/weather/weather",
+    },
+    {
+      title: "Satellite Intelligence",
+      subtitle: "NDVI vegetation monitoring and soil metrics analysis.",
+      icon: "globe",
+      color: "#22c55e",
+      route: "/maps/satellite-intelligence",
+    },
+    {
+      title: "Carbon Guide",
+      subtitle: "Learn carbon economy and offset certification concepts.",
+      icon: "book",
+      color: "#6366f1",
+      route: "/carbon/carbon-guide",
+    },
+    {
+      title: "Community",
+      subtitle: "Browse reviews and discuss regenerative agriculture practices.",
+      icon: "people",
+      color: "#ec4899",
+      route: "/community/community-feedback",
+    },
+    {
+      title: "Schemes",
+      subtitle: "Discover carbon credit and agriculture support programs.",
+      icon: "journal",
+      color: "#a21caf",
+      route: "/schemes/schemes",
+    },
+    {
       title: "Profile",
       subtitle: "Manage your user profile and farm registrations.",
       icon: "person",
       color: "#0ea5e9",
       route: "/profile",
-    },
-    {
-      title: "Settings",
-      subtitle: "App preferences, units, and notification controls.",
-      icon: "settings",
-      color: "#64748b",
-      route: "stub-settings",
     },
     {
       title: "About",
