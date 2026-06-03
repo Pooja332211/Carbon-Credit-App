@@ -54,7 +54,7 @@ export default function Analytics() {
           <Text style={styles.quickLinkText}>History</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/carbon/impact')}>
+        <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/reports/reports')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#f3e8ff' }]}>
             <Ionicons name="document-text" size={20} color="#7c3aed" />
           </View>

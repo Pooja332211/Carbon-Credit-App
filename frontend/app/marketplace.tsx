@@ -13,7 +13,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { getMarketplace } from "../../services/api";
+import { getMarketplace } from "../services/api";
 
 export default function Marketplace() {
   const router = useRouter();

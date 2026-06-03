@@ -153,3 +153,23 @@ export async function getWeather(
 
   return response.json();
 }
+
+
+// ==============================
+// CARBON ESTIMATOR & ASSESSMENT
+// ==============================
+
+export async function calculateCarbon(data: any) {
+  const response = await fetch(
+    `${BASE_URL}/carbon/calculate`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type":
+          "application/json",
+      },
+      body: JSON.stringify(data),
+    }
+  );
+  return response.json();
+}

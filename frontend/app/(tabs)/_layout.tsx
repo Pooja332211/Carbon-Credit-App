@@ -35,10 +35,10 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="marketplace"
+        name="assessment"
         options={{
-          title: 'Marketplace',
-          tabBarIcon: ({ color }) => <Ionicons name="cart" size={22} color={color} />,
+          title: 'Assessment',
+          tabBarIcon: ({ color }) => <Ionicons name="calculator" size={22} color={color} />,
         }}
       />
       <Tabs.Screen
