@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 import {
+  ActivityIndicator,
   ImageBackground,
   ScrollView,
   StyleSheet,
@@ -17,7 +18,115 @@ import {
   LinearGradient,
 } from "expo-linear-gradient";
 
+import {
+  getCarbonHistory,
+  getWeather,
+} from "../../services/api";
+
 export default function SatelliteIntelligence() {
+  const [latestAssessment, setLatestAssessment] = useState<any>(null);
+  const [weather, setWeather] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    setLoading(true);
+    try {
+      const history = await getCarbonHistory();
+      const latest = history && history.length > 0 ? history[0] : null;
+      setLatestAssessment(latest);
+
+      const city = latest?.state ? stateToCity(latest.state) : "Bangalore";
+      const weatherJson = await getWeather(city);
+      setWeather(weatherJson);
+    } catch (e) {
+      console.log("Error loading satellite intelligence data:", e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const stateToCity = (stateName: string) => {
+    const st = String(stateName).trim().lower();
+    if (st.includes("karnataka")) return "Bangalore";
+    if (st.includes("maharashtra")) return "Mumbai";
+    if (st.includes("punjab")) return "Ludhiana";
+    return "Bangalore";
+  };
+
+  // Dynamic values
+  const crop = latestAssessment?.crop_type || "Rice";
+  const sustainabilityScore = latestAssessment?.sustainability_score ?? 78;
+  const climateRisk = latestAssessment?.climate_risk || weather?.climate_risk || "Low";
+
+  // Clean weather numbers
+  const parseNumber = (val: any, def: number) => {
+    if (val === undefined || val === null) return def;
+    if (typeof val === "number") return val;
+    const cleaned = String(val).replace(/[^0-9.-]/g, "");
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? def : parsed;
+  };
+
+  const rainNum = weather ? parseNumber(weather.rainfall, 80) : 80;
+
+  // Simple rule-based calculation
+  const calculateNdvi = () => {
+    const cropLower = crop.toLowerCase();
+    let baseNdvi = 0.70;
+    if (cropLower.includes("rice")) baseNdvi = 0.75;
+    else if (cropLower.includes("sugarcane")) baseNdvi = 0.80;
+    else if (cropLower.includes("millet")) baseNdvi = 0.65;
+    else if (cropLower.includes("cotton")) baseNdvi = 0.70;
+
+    const sustainabilityFactor = (sustainabilityScore - 50) / 150;
+
+    let rainfallFactor = 0.0;
+    if (rainNum < 30) rainfallFactor = -0.12;
+    else if (rainNum < 60) rainfallFactor = -0.04;
+    else if (rainNum <= 120) rainfallFactor = 0.05;
+    else rainfallFactor = -0.02;
+
+    const score = baseNdvi + sustainabilityFactor + rainfallFactor;
+    return Math.min(0.95, Math.max(0.10, parseFloat(score.toFixed(2))));
+  };
+
+  const ndviScore = calculateNdvi();
+
+  // Determine health levels
+  let healthCategory = "Healthy";
+  let vegetationHealth = "Good Vegetation Health";
+  let recommendation = "Vegetation is thriving. Maintain soil organic carbon levels using biochar or composting.";
+
+  if (ndviScore >= 0.8) {
+    healthCategory = "Excellent";
+    vegetationHealth = "Dense Canopy / Very Healthy";
+    recommendation = "Crop vegetation index is optimal. Continue current organic farming practices and drip irrigation scheduling.";
+  } else if (ndviScore >= 0.6) {
+    healthCategory = "Healthy";
+    vegetationHealth = "Good Vegetation Health";
+    recommendation = "Good vegetation profile. Maintain soil nutrients and crop protection practices.";
+  } else if (ndviScore >= 0.4) {
+    healthCategory = "Moderate";
+    vegetationHealth = "Sparse / Stressed Vegetation";
+    recommendation = "Crop index indicates moderate water or nitrogen stress. Optimize irrigation and nutrient management.";
+  } else {
+    healthCategory = "Weak";
+    vegetationHealth = "Poor Vegetation / Bare Soil";
+    recommendation = "Action required: Severe crop stress detected. Enhance fertilizer applications and check for soil degradation.";
+  }
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#16a34a" />
+        <Text style={styles.loadingText}>Fetching satellite metrics...</Text>
+      </View>
+    );
+  }
 
   return (
 
@@ -75,11 +184,11 @@ export default function SatelliteIntelligence() {
         </View>
 
         <Text style={styles.mainValue}>
-          Healthy Vegetation
+          {vegetationHealth}
         </Text>
 
         <Text style={styles.mainSub}>
-          NDVI score indicates strong crop health and carbon sequestration potential.
+          NDVI score is {ndviScore} ({healthCategory}). {recommendation}
         </Text>
 
       </View>
@@ -99,7 +208,7 @@ export default function SatelliteIntelligence() {
           />
 
           <Text style={styles.smallValue}>
-            0.82
+            {ndviScore.toFixed(2)}
           </Text>
 
           <Text style={styles.smallLabel}>
@@ -119,7 +228,7 @@ export default function SatelliteIntelligence() {
           />
 
           <Text style={styles.smallValue}>
-            Low
+            {climateRisk}
           </Text>
 
           <Text style={styles.smallLabel}>
@@ -162,7 +271,7 @@ export default function SatelliteIntelligence() {
             </Text>
 
             <Text style={styles.imageSub}>
-              Monitoring vegetation health and sustainability trends
+              Monitoring {crop} crops in {latestAssessment?.state || "Karnataka"}
             </Text>
 
           </LinearGradient>
@@ -190,9 +299,7 @@ export default function SatelliteIntelligence() {
         </View>
 
         <Text style={styles.aiText}>
-          Satellite intelligence indicates improved vegetation density,
-          healthy regenerative farming conditions and strong carbon
-          retention opportunities across the monitored region.
+          Based on your sustainability score of {sustainabilityScore}% and local rainfall of {rainNum} mm, the rule-based AI estimates an NDVI score of {ndviScore}. {recommendation}
         </Text>
 
       </View>
@@ -693,5 +800,20 @@ const styles = StyleSheet.create({
     fontSize: 16,
 
     fontWeight: "900",
+  },
+
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f0fdf4",
+    paddingTop: 100,
+  },
+
+  loadingText: {
+    marginTop: 14,
+    fontSize: 16,
+    color: "#052e2e",
+    fontWeight: "600",
   },
 });

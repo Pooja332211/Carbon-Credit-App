@@ -48,7 +48,16 @@ def get_history():
                 report.climate_risk,
 
                 "yearly_projection":
-                report.yearly_projection
+                report.yearly_projection,
+
+                "sustainability_score":
+                report.sustainability_score,
+
+                "ndvi_health":
+                report.ndvi_health,
+
+                "soil_score":
+                report.soil_score
             })
 
         return result
