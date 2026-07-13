@@ -50,7 +50,7 @@ export default function SatelliteIntelligence() {
   };
 
   const stateToCity = (stateName: string) => {
-    const st = String(stateName).trim().lower();
+    const st = String(stateName).trim().toLowerCase();
     if (st.includes("karnataka")) return "Bangalore";
     if (st.includes("maharashtra")) return "Mumbai";
     if (st.includes("punjab")) return "Ludhiana";

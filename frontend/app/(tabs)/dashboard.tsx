@@ -32,17 +32,44 @@ export default function Dashboard() {
     loadData();
   }, []);
 
+  // User profile definition (Rajesh Kumar is the authenticated user)
+  const LOGGED_IN_USER = {
+    name: "Rajesh Kumar",
+    email: "rajesh@gmail.com",
+    state: "Punjab",
+    crop_type: "Rice",
+    farm_size: 12
+  };
+
   const loadData = async () => {
     setIsLoading(true);
     try {
-      const [summaryData, historyData, weatherJson] = await Promise.all([
-        getAnalyticsSummary().catch(() => null),
-        getCarbonHistory().catch(() => []),
-        getWeather("Bangalore").catch(() => null),
-      ]);
+      const historyData = await getCarbonHistory().catch(() => []);
+      if (historyData && Array.isArray(historyData)) {
+        setHistory(historyData);
+      }
+
+      // Filter reports by logged-in user's state & crop type to prevent data leakage
+      const userHistoryData = historyData.filter((item: any) => 
+        item &&
+        item.crop_type &&
+        item.state &&
+        item.crop_type.toLowerCase() === LOGGED_IN_USER.crop_type.toLowerCase() &&
+        item.state.toLowerCase() === LOGGED_IN_USER.state.toLowerCase()
+      );
+
+      const latest = userHistoryData && userHistoryData.length > 0 ? userHistoryData[0] : null;
+
+      let weatherJson = null;
+      if (latest) {
+        // Priority weather resolution: Assessment state/city -> API
+        const city = latest.state ? stateToCity(latest.state) : "Bangalore";
+        weatherJson = await getWeather(city).catch(() => null);
+      }
+
+      const summaryData = await getAnalyticsSummary().catch(() => null);
 
       if (summaryData) setSummary(summaryData);
-      if (historyData && Array.isArray(historyData)) setHistory(historyData);
       if (weatherJson) setWeatherData(weatherJson);
     } catch (error) {
       console.log("Error loading dashboard data:", error);
@@ -51,11 +78,27 @@ export default function Dashboard() {
     }
   };
 
-  const hasAssessments = history.length > 0;
-  const latestAssessment = hasAssessments ? history[0] : null;
+  const stateToCity = (stateName: string) => {
+    const st = String(stateName).trim().toLowerCase();
+    if (st.includes("karnataka")) return "Bangalore";
+    if (st.includes("maharashtra")) return "Mumbai";
+    if (st.includes("punjab")) return "Ludhiana";
+    return "Bangalore";
+  };
 
-  // Chart Setup
-  const chartRecords = history
+  const userHistory = history.filter((item: any) => 
+    item &&
+    item.crop_type &&
+    item.state &&
+    item.crop_type.toLowerCase() === LOGGED_IN_USER.crop_type.toLowerCase() &&
+    item.state.toLowerCase() === LOGGED_IN_USER.state.toLowerCase()
+  );
+
+  const hasAssessments = userHistory.length > 0;
+  const latestAssessment = hasAssessments ? userHistory[0] : null;
+
+  // Chart Setup - use userHistory
+  const chartRecords = userHistory
     .filter((item) => item && typeof item === "object")
     .slice()
     .reverse();
@@ -103,11 +146,22 @@ export default function Dashboard() {
     );
   }
 
-  // KPIs dynamically loaded
-  const carbonCredits = summary?.total_carbon_credits ?? 0;
-  const sustainabilityScore = summary?.average_esg_score ?? 0;
-  const estimatedIncome = summary?.total_yearly_projection ?? 0;
-  const esgScore = summary?.average_esg_score ?? 0;
+  // KPIs derived dynamically from userHistory to prevent global data mixing
+  const carbonCredits = hasAssessments
+    ? userHistory.reduce((sum, item) => sum + (item.carbon_credits || 0), 0)
+    : 0;
+
+  const sustainabilityScore = hasAssessments
+    ? userHistory.reduce((sum, item) => sum + (item.sustainability_score || 0), 0) / userHistory.length
+    : 0;
+
+  const estimatedIncome = hasAssessments
+    ? userHistory.reduce((sum, item) => sum + (item.yearly_projection || 0), 0)
+    : 0;
+
+  const esgScore = hasAssessments
+    ? userHistory.reduce((sum, item) => sum + (item.esg_score || 0), 0) / userHistory.length
+    : 0;
 
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -116,7 +170,7 @@ export default function Dashboard() {
       <LinearGradient colors={["#052e2e", "#065f46"]} style={styles.hero}>
         <View style={styles.headerTop}>
           <View>
-            <Text style={styles.brand}>ARKASHINE</Text>
+            <Text style={styles.brand}>ARKASHINE • {LOGGED_IN_USER.name}</Text>
             <Text style={styles.title}>Climate Hub</Text>
           </View>
           <TouchableOpacity style={styles.profileBtn} onPress={() => router.push("/profile")}>
@@ -232,21 +286,93 @@ export default function Dashboard() {
 
       {/* DYNAMIC CONTENT SWITCH: HAS ASSESSMENTS OR EMPTY STATE */}
       {!hasAssessments ? (
-        <View style={styles.emptyCard}>
-          <View style={styles.emptyIconBg}>
-            <Ionicons name="leaf-outline" size={42} color="#16a34a" />
+        <View style={styles.emptyCardContainer}>
+          {/* Main Empty Notice */}
+          <View style={styles.emptyCard}>
+            <View style={styles.emptyIconBg}>
+              <Ionicons name="leaf-outline" size={42} color="#16a34a" />
+            </View>
+            <Text style={styles.emptyTitle}>No Assessments Found</Text>
+            <Text style={styles.emptyDesc}>
+              Complete your first assessment to calculate carbon offsets, verify sustainability rankings, and unlock eco-marketplace listings.
+            </Text>
+            <TouchableOpacity
+              style={styles.emptyCtaBtn}
+              onPress={() => router.push("/(tabs)/assessment")}
+            >
+              <Text style={styles.emptyCtaText}>Run Guided Assessment</Text>
+              <Ionicons name="arrow-forward" size={16} color="#fff" style={{ marginLeft: 6 }} />
+            </TouchableOpacity>
           </View>
-          <Text style={styles.emptyTitle}>No Assessments Found</Text>
-          <Text style={styles.emptyDesc}>
-            You haven't registered any farm carbon assessments. Complete your first assessment to calculate carbon offsets, verify sustainability rankings, and unlock eco-marketplace listings.
-          </Text>
-          <TouchableOpacity
-            style={styles.emptyCtaBtn}
-            onPress={() => router.push("/(tabs)/assessment")}
-          >
-            <Text style={styles.emptyCtaText}>Run Guided Assessment</Text>
-            <Ionicons name="arrow-forward" size={16} color="#fff" style={{ marginLeft: 6 }} />
-          </TouchableOpacity>
+
+          {/* Placeholders for Other Cards */}
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>Localized Climate</Text>
+                <Text style={styles.cardSub}>Weather Status</Text>
+              </View>
+              <Ionicons name="sunny-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>Not Available</Text>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>NDVI Vegetation Health</Text>
+                <Text style={styles.cardSub}>Satellite Intelligence</Text>
+              </View>
+              <Ionicons name="globe-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>Not Available</Text>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>Recent Reports</Text>
+                <Text style={styles.cardSub}>Sustainability Certificate Files</Text>
+              </View>
+              <Ionicons name="document-text-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>No reports available</Text>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>Marketplace Exchange</Text>
+                <Text style={styles.cardSub}>Buy & Sell Credits</Text>
+              </View>
+              <Ionicons name="cart-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>
+              Complete a carbon assessment before accessing the marketplace
+            </Text>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>Sequestration Growth</Text>
+                <Text style={styles.cardSub}>Credit History Chart</Text>
+              </View>
+              <Ionicons name="analytics-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>Complete an assessment to view trends</Text>
+          </View>
+
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View>
+                <Text style={styles.cardTitle}>Assessment History</Text>
+                <Text style={styles.cardSub}>Calculation Logs</Text>
+              </View>
+              <Ionicons name="time-outline" size={22} color="#94a3b8" />
+            </View>
+            <Text style={styles.placeholderValue}>No records found</Text>
+          </View>
         </View>
       ) : (
         <>
@@ -300,14 +426,23 @@ export default function Dashboard() {
               <Ionicons name="analytics" size={22} color="#16a34a" />
             </View>
 
-            <LineChart
-              data={chartData}
-              width={chartWidth - 52}
-              height={180}
-              chartConfig={chartConfig}
-              bezier
-              style={styles.chart}
-            />
+            {userHistory.length >= 2 ? (
+              <LineChart
+                data={chartData}
+                width={chartWidth - 52}
+                height={180}
+                chartConfig={chartConfig}
+                bezier
+                style={styles.chart}
+              />
+            ) : (
+              <View style={styles.emptyChartPlaceholder}>
+                <Ionicons name="stats-chart-outline" size={32} color="#94a3b8" />
+                <Text style={styles.emptyChartText}>
+                  Complete at least 2 assessments to view trend chart.
+                </Text>
+              </View>
+            )}
           </View>
         </>
       )}
@@ -337,7 +472,7 @@ export default function Dashboard() {
             </View>
           </View>
           <Text style={styles.weatherAdvisoryText}>
-            Advisory: Present parameters suggest favorable soil moisture. Carbon retention practices remain stable.
+            Advisory: {weatherData.sustainability_advice && weatherData.sustainability_advice.length > 0 ? weatherData.sustainability_advice[0] : "Present parameters suggest favorable soil moisture. Carbon retention practices remain stable."}
           </Text>
         </View>
       )}
@@ -719,5 +854,33 @@ const styles = StyleSheet.create({
   },
   trackerTextDone: {
     color: "#0f172a",
+  },
+  emptyChartPlaceholder: {
+    height: 180,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f8fafc",
+    borderRadius: 16,
+    marginTop: 8,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    borderStyle: "dashed",
+    padding: 20,
+  },
+  emptyChartText: {
+    color: "#64748b",
+    fontSize: 13,
+    fontWeight: "600",
+    marginTop: 8,
+    textAlign: "center",
+  },
+  placeholderValue: {
+    color: "#64748b",
+    fontSize: 14,
+    fontWeight: "600",
+    marginTop: 8,
+  },
+  emptyCardContainer: {
+    paddingBottom: 40,
   },
 });
