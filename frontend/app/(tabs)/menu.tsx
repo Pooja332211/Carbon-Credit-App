@@ -1,17 +1,19 @@
 import React from "react";
-import {
-  ScrollView,
+import {ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  Alert
-} from "react-native";
+  Alert, useWindowDimensions} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 
 export default function MenuScreen() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const router = useRouter();
 
     const MENU_ITEMS = [
@@ -124,13 +126,13 @@ export default function MenuScreen() {
             onPress={() => handlePress(item)}
           >
             <View style={[styles.iconBox, { backgroundColor: item.color }]}>
-              <Ionicons name={item.icon as any} size={24} color="#fff" />
+              <Ionicons name={item.icon as any} size={isLarge ? 28 : 24} color="#fff" />
             </View>
             <View style={styles.content}>
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardText}>{item.subtitle}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color="#94a3b8" />
+            <Ionicons name="chevron-forward" size={isLarge ? 24 : 20} color="#94a3b8" />
           </TouchableOpacity>
         ))}
       </View>
@@ -140,7 +142,7 @@ export default function MenuScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f0fdf4",
@@ -160,7 +162,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#fff",
-    fontSize: 34,
+    fontSize: isLarge ? 37 : 34,
     fontWeight: "900",
     lineHeight: 42,
   },
@@ -168,7 +170,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     color: "rgba(255,255,255,0.82)",
     lineHeight: 24,
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   section: {
     marginTop: 20,
@@ -177,7 +179,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     marginBottom: 16,
     flexDirection: "row",
     alignItems: "center",
@@ -188,7 +190,7 @@ const styles = StyleSheet.create({
   },
   iconBox: {
     width: 48,
-    height: 48,
+    height: isLarge ? 56 : 48,
     borderRadius: 14,
     justifyContent: "center",
     alignItems: "center",
@@ -198,7 +200,7 @@ const styles = StyleSheet.create({
     marginLeft: 16,
   },
   cardTitle: {
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     fontWeight: "800",
     color: "#052e2e",
   },
@@ -206,6 +208,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
     color: "#64748b",
     lineHeight: 18,
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
 });

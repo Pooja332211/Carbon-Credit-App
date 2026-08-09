@@ -3,14 +3,12 @@ import React, {
     useState,
 } from "react";
 
-import {
-    Alert,
+import {Alert,
     ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
-    View,
-} from "react-native";
+    View, useWindowDimensions} from "react-native";
 
 import {
     Ionicons,
@@ -36,6 +34,10 @@ import {
 } from "../../services/api";
 
 export default function Reports() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
 
   const [reports, setReports] =
     useState<any[]>([]);
@@ -172,7 +174,7 @@ export default function Reports() {
 
           <Ionicons
             name="leaf"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#22c55e"
           />
 
@@ -190,7 +192,7 @@ export default function Reports() {
 
           <Ionicons
             name="earth"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#0ea5e9"
           />
 
@@ -324,7 +326,7 @@ export default function Reports() {
 
                   <Ionicons
                     name="download"
-                    size={22}
+                    size={isLarge ? 26 : 22}
                     color="#fff"
                   />
 
@@ -369,7 +371,7 @@ export default function Reports() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
 
   container: {
 
@@ -406,7 +408,7 @@ const styles = StyleSheet.create({
 
     color: "#fff",
 
-    fontSize: 34,
+    fontSize: isLarge ? 37 : 34,
 
     fontWeight: "900",
 
@@ -442,7 +444,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 28,
 
-    padding: 24,
+    padding: isLarge ? 30 : 24,
 
     alignItems: "center",
 
@@ -453,7 +455,7 @@ const styles = StyleSheet.create({
 
     marginTop: 12,
 
-    fontSize: 30,
+    fontSize: isLarge ? 33 : 30,
 
     fontWeight: "900",
 
@@ -476,7 +478,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
 
-    fontSize: 28,
+    fontSize: isLarge ? 31 : 28,
 
     fontWeight: "900",
 
@@ -491,7 +493,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 30,
 
-    padding: 24,
+    padding: isLarge ? 30 : 24,
 
     marginBottom: 24,
 
@@ -509,7 +511,7 @@ const styles = StyleSheet.create({
 
   reportTitle: {
 
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
 
     fontWeight: "900",
 
@@ -540,7 +542,7 @@ const styles = StyleSheet.create({
 
     fontWeight: "800",
 
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
   },
 
   grid: {
@@ -560,14 +562,14 @@ const styles = StyleSheet.create({
 
     borderRadius: 20,
 
-    padding: 20,
+    padding: isLarge ? 26 : 20,
 
     alignItems: "center",
   },
 
   gridValue: {
 
-    fontSize: 28,
+    fontSize: isLarge ? 31 : 28,
 
     fontWeight: "900",
 
@@ -643,14 +645,14 @@ const styles = StyleSheet.create({
 
     borderRadius: 30,
 
-    padding: 26,
+    padding: isLarge ? 32 : 26,
   },
 
   aiTitle: {
 
     color: "#fff",
 
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
 
     fontWeight: "900",
 

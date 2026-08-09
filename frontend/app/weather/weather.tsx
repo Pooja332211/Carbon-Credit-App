@@ -4,14 +4,12 @@ import React, {
   useState,
 } from "react";
 
-import {
-  ActivityIndicator,
+import {ActivityIndicator,
 
   ScrollView,
   StyleSheet,
   Text,
-  View,
-} from "react-native";
+  View, useWindowDimensions} from "react-native";
 
 import * as Location from "expo-location";
 
@@ -20,6 +18,10 @@ import {
 } from "../../services/api";
 
 export default function WeatherScreen() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
 
   const [
 
@@ -229,7 +231,7 @@ export default function WeatherScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
 
   container: {
 
@@ -253,7 +255,7 @@ const styles = StyleSheet.create({
 
   heading: {
 
-    fontSize: 34,
+    fontSize: isLarge ? 37 : 34,
 
     fontWeight: "900",
 
@@ -279,7 +281,7 @@ const styles = StyleSheet.create({
 
     color: "#D1FAE5",
 
-    fontSize: 24,
+    fontSize: isLarge ? 27 : 24,
 
     fontWeight: "700",
   },
@@ -288,7 +290,7 @@ const styles = StyleSheet.create({
 
     color: "#ffffff",
 
-    fontSize: 68,
+    fontSize: isLarge ? 71 : 68,
 
     fontWeight: "900",
 
@@ -299,7 +301,7 @@ const styles = StyleSheet.create({
 
     color: "#A3E635",
 
-    fontSize: 28,
+    fontSize: isLarge ? 31 : 28,
 
     fontWeight: "800",
   },
@@ -310,7 +312,7 @@ const styles = StyleSheet.create({
 
     marginTop: 12,
 
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
   },
 
   infoCard: {
@@ -319,7 +321,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 24,
 
-    padding: 22,
+    padding: isLarge ? 28 : 22,
 
     marginBottom: 18,
 
@@ -330,7 +332,7 @@ const styles = StyleSheet.create({
 
   label: {
 
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
 
     fontWeight: "700",
 
@@ -339,7 +341,7 @@ const styles = StyleSheet.create({
 
   value: {
 
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
 
     fontWeight: "900",
 
@@ -352,14 +354,14 @@ const styles = StyleSheet.create({
 
     borderRadius: 28,
 
-    padding: 28,
+    padding: isLarge ? 34 : 28,
 
     marginTop: 12,
   },
 
   aiTitle: {
 
-    fontSize: 24,
+    fontSize: isLarge ? 27 : 24,
 
     fontWeight: "800",
 
@@ -370,7 +372,7 @@ const styles = StyleSheet.create({
 
   aiText: {
 
-    fontSize: 17,
+    fontSize: isLarge ? 20 : 17,
 
     lineHeight: 30,
 

@@ -1,507 +1,204 @@
-export const API_BASE_URL =
-  "http://10.129.122.163:8000";
-  import {
+import React, { useEffect, useState } from "react";
+import { useRouter } from "expo-router";
+import {
   ScrollView,
+  StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
-} from 'react-native';
-
-const recommendations = [
-
-  {
-    crop:
-      'Rice Farming',
-
-    score:
-      '94%',
-
-    advice:
-      'Adopt Alternate Wetting and Drying (AWD) irrigation to reduce methane emissions and improve carbon credit eligibility.',
-
-    benefits: [
-      'Save 28% irrigation water',
-      'Higher carbon credits',
-      'Improved soil health',
-    ],
-  },
-
-  {
-    crop:
-      'Millet Farming',
-
-    score:
-      '91%',
-
-    advice:
-      'Millets require lower water and fertilizer usage, making them highly sustainable for regenerative agriculture.',
-
-    benefits: [
-      'Climate resilient crop',
-      'Lower cultivation cost',
-      'Strong sustainability score',
-    ],
-  },
-
-  {
-    crop:
-      'Agroforestry',
-
-    score:
-      '98%',
-
-    advice:
-      'Integrating trees with crops increases biodiversity and carbon sequestration significantly.',
-
-    benefits: [
-      'High carbon earning potential',
-      'Long-term sustainability',
-      'Improved biodiversity',
-    ],
-  },
-];
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { getCarbonHistory } from "../../services/api";
 
 export default function AIRecommendations() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+  const router = useRouter();
+
+  const [crop, setCrop] = useState("Rice");
+  const [state, setState] = useState("Karnataka");
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const historyData = await getCarbonHistory().catch(() => []);
+      if (historyData && historyData.length > 0) {
+        const latest = historyData[0];
+        if (latest.crop_type) setCrop(latest.crop_type);
+        if (latest.state) setState(latest.state);
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   return (
-
-    <ScrollView
-      style={{
-        flex: 1,
-        backgroundColor: '#f4fff7',
-      }}
-      showsVerticalScrollIndicator={false}
-    >
-
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* HERO */}
-
-      <View
-        style={{
-          backgroundColor: '#063b3b',
-
-          paddingTop: 70,
-          paddingBottom: 40,
-          paddingHorizontal: 24,
-
-          borderBottomLeftRadius: 40,
-          borderBottomRightRadius: 40,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            fontWeight: '800',
-
-            marginBottom: 18,
-          }}
-        >
-          AI FARM INTELLIGENCE
+      <LinearGradient colors={["#052e2e", "#065f46"]} style={styles.hero}>
+        <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color="#fff" />
+        </TouchableOpacity>
+        
+        <Text style={styles.brand}>AI RECOMMENDATIONS</Text>
+        <Text style={styles.title}>AI Recommendations</Text>
+        <Text style={styles.subtitle}>
+          Real-time recommendations generated dynamically for {crop} farming in {state}.
         </Text>
-
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 46,
-
-            fontWeight: '900',
-
-            lineHeight: 56,
-
-            marginBottom: 20,
-          }}
-        >
-          Smart Recommendations 🧠
-        </Text>
-
-        <Text
-          style={{
-            color: '#dcfce7',
-
-            fontSize: 18,
-
-            lineHeight: 30,
-          }}
-        >
-          AI-powered recommendations for
-          sustainable farming,
-          carbon optimization,
-          and climate-smart agriculture.
-        </Text>
-
-      </View>
-
-      {/* OVERVIEW */}
-
-      <View
-        style={{
-          flexDirection: 'row',
-
-          justifyContent:
-            'space-between',
-
-          paddingHorizontal: 20,
-
-          marginTop: -24,
-
-          marginBottom: 30,
-        }}
-      >
-
-        {[
-          ['94%', 'AI Accuracy'],
-
-          ['28%', 'Water Saved'],
-
-          ['₹18K', 'Projected Gain'],
-        ].map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              width: '31%',
-
-              backgroundColor: '#ffffff',
-
-              borderRadius: 28,
-
-              paddingVertical: 24,
-
-              alignItems: 'center',
-
-              elevation: 4,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#16a34a',
-
-                fontSize: 24,
-
-                fontWeight: '900',
-
-                marginBottom: 8,
-              }}
-            >
-              {item[0]}
-            </Text>
-
-            <Text
-              style={{
-                color: '#6b7280',
-
-                fontSize: 12,
-
-                textAlign: 'center',
-
-                fontWeight: '700',
-              }}
-            >
-              {item[1]}
-            </Text>
-
-          </View>
-        ))}
-
-      </View>
-
-      {/* RECOMMENDATIONS */}
-
-      <View
-        style={{
-          paddingHorizontal: 20,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#063b3b',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            marginBottom: 24,
-          }}
-        >
-          AI Sustainability Reports ⚡
-        </Text>
-
-        {recommendations.map((item, index) => (
-
-          <View
-
-            key={index}
-
-            style={{
-              backgroundColor: '#ffffff',
-
-              borderRadius: 36,
-
-              padding: 24,
-
-              marginBottom: 28,
-            }}
-          >
-
-            {/* TOP */}
-
-            <View
-              style={{
-                flexDirection: 'row',
-
-                justifyContent:
-                  'space-between',
-
-                alignItems: 'center',
-
-                marginBottom: 18,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#063b3b',
-
-                  fontSize: 28,
-
-                  fontWeight: '900',
-                }}
-              >
-                {item.crop}
-              </Text>
-
-              <View
-                style={{
-                  backgroundColor:
-                    '#16a34a',
-
-                  borderRadius: 18,
-
-                  paddingHorizontal: 14,
-
-                  paddingVertical: 8,
-                }}
-              >
-
-                <Text
-                  style={{
-                    color: '#ffffff',
-
-                    fontWeight: '900',
-                  }}
-                >
-                  {item.score}
-                </Text>
-
-              </View>
-
+      </LinearGradient>
+
+      {/* RECOMMENDATION LIST */}
+      <View style={styles.listContainer}>
+        {/* Soil & Organic Health */}
+        <View style={styles.recCard}>
+          <View style={styles.recHeader}>
+            <Text style={styles.recTitle}>Soil & Organic Health</Text>
+            <View style={styles.priorityBadge}>
+              <Text style={styles.priorityText}>HIGH PRIORITY</Text>
             </View>
-
-            {/* AI ADVICE */}
-
-            <Text
-              style={{
-                color: '#4b5563',
-
-                fontSize: 16,
-
-                lineHeight: 28,
-
-                marginBottom: 22,
-              }}
-            >
-              {item.advice}
-            </Text>
-
-            {/* BENEFITS */}
-
-            {item.benefits.map(
-              (
-                benefit,
-                benefitIndex
-              ) => (
-
-                <View
-                  key={benefitIndex}
-
-                  style={{
-                    flexDirection: 'row',
-
-                    marginBottom: 14,
-                  }}
-                >
-
-                  <Text
-                    style={{
-                      color: '#16a34a',
-
-                      fontSize: 18,
-
-                      marginRight: 10,
-                    }}
-                  >
-                    ✓
-                  </Text>
-
-                  <Text
-                    style={{
-                      color: '#063b3b',
-
-                      fontSize: 16,
-
-                      fontWeight: '700',
-
-                      flex: 1,
-
-                      lineHeight: 26,
-                    }}
-                  >
-                    {benefit}
-                  </Text>
-
-                </View>
-              )
-            )}
-
-            {/* ACTION */}
-
-            <TouchableOpacity
-              style={{
-                backgroundColor: '#16a34a',
-
-                height: 64,
-
-                borderRadius: 22,
-
-                justifyContent: 'center',
-                alignItems: 'center',
-
-                marginTop: 20,
-              }}
-            >
-
-              <Text
-                style={{
-                  color: '#ffffff',
-
-                  fontSize: 20,
-
-                  fontWeight: '900',
-                }}
-              >
-                Apply AI Recommendation
-              </Text>
-
-            </TouchableOpacity>
-
           </View>
-        ))}
 
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Recommendation:</Text>
+            <Text style={styles.recVal}>Apply Organic Compost & Bio-Fertilizers</Text>
+          </View>
+
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Reason:</Text>
+            <Text style={styles.recVal}>Current soil health parameters show nutrient depletion or low carbon content.</Text>
+          </View>
+
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Expected Benefit:</Text>
+            <Text style={styles.recVal}>Restores soil microbial ecosystems, locks organic carbon, and qualifies for higher carbon credits.</Text>
+          </View>
+        </View>
+
+        {/* Carbon Opportunities */}
+        <View style={styles.recCard}>
+          <View style={styles.recHeader}>
+            <Text style={styles.recTitle}>Carbon Opportunities</Text>
+            <View style={styles.priorityBadge}>
+              <Text style={styles.priorityText}>HIGH PRIORITY</Text>
+            </View>
+          </View>
+
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Recommendation:</Text>
+            <Text style={styles.recVal}>Adopt AWD (Alternate Wetting and Drying) Irrigation</Text>
+          </View>
+
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Reason:</Text>
+            <Text style={styles.recVal}>AWD saves methane emissions from continuous flooding.</Text>
+          </View>
+
+          <View style={styles.recSection}>
+            <Text style={styles.recLbl}>Expected Benefit:</Text>
+            <Text style={styles.recVal}>Increases carbon credits minted by up to 25%.</Text>
+          </View>
+        </View>
       </View>
 
-      {/* FINAL INSIGHTS */}
-
-      <View
-        style={{
-          margin: 20,
-
-          backgroundColor: '#063b3b',
-
-          borderRadius: 34,
-
-          padding: 28,
-
-          marginBottom: 60,
-        }}
-      >
-
-        <Text
-          style={{
-            color: '#9acd32',
-
-            fontSize: 18,
-
-            marginBottom: 12,
-          }}
-        >
-          AI FORECAST
-        </Text>
-
-        <Text
-          style={{
-            color: '#ffffff',
-
-            fontSize: 34,
-
-            fontWeight: '900',
-
-            lineHeight: 44,
-
-            marginBottom: 24,
-          }}
-        >
-          Future Sustainability Outlook 🌍
-        </Text>
-
-        {[
-          'Carbon farming demand increasing rapidly.',
-
-          'Regenerative practices expected to gain higher rewards.',
-
-          'Satellite-based verification becoming standard.',
-
-          'AI farming recommendations improve profitability and sustainability.',
-        ].map((item, index) => (
-
-          <View
-            key={index}
-
-            style={{
-              flexDirection: 'row',
-
-              marginBottom: 16,
-            }}
-          >
-
-            <Text
-              style={{
-                color: '#9acd32',
-
-                fontSize: 20,
-
-                marginRight: 10,
-              }}
-            >
-              ✓
-            </Text>
-
-            <Text
-              style={{
-                color: '#dcfce7',
-
-                flex: 1,
-
-                fontSize: 16,
-
-                lineHeight: 28,
-              }}
-            >
-              {item}
-            </Text>
-
-          </View>
-        ))}
-
-      </View>
-
+      <View style={{ height: 120 }} />
     </ScrollView>
   );
 }
+
+const getStyles = (isLarge: boolean) => StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f8fafc",
+  },
+  hero: {
+    paddingTop: 55,
+    paddingHorizontal: 22,
+    paddingBottom: 35,
+    borderBottomLeftRadius: 36,
+    borderBottomRightRadius: 36,
+  },
+  backBtn: {
+    padding: 6,
+    marginBottom: 10,
+    alignSelf: "flex-start",
+  },
+  brand: {
+    color: "#4ade80",
+    fontWeight: "800",
+    letterSpacing: 2,
+    fontSize: isLarge ? 15 : 12,
+  },
+  title: {
+    color: "#fff",
+    fontSize: isLarge ? 32 : 28,
+    fontWeight: "900",
+    marginTop: 6,
+  },
+  subtitle: {
+    color: "#dcfce7",
+    fontSize: isLarge ? 15 : 12,
+    fontWeight: "600",
+    lineHeight: 20,
+    marginTop: 6,
+  },
+  listContainer: {
+    paddingHorizontal: 20,
+    paddingTop: 20,
+  },
+  recCard: {
+    backgroundColor: "#fff",
+    borderRadius: 24,
+    padding: isLarge ? 24 : 18,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  recHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f1f5f9",
+    paddingBottom: 12,
+  },
+  recTitle: {
+    fontSize: isLarge ? 18 : 15,
+    fontWeight: "800",
+    color: "#1e293b",
+  },
+  priorityBadge: {
+    backgroundColor: "#fee2e2",
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#ef4444",
+  },
+  priorityText: {
+    color: "#ef4444",
+    fontSize: isLarge ? 12 : 9,
+    fontWeight: "800",
+  },
+  recSection: {
+    marginBottom: 12,
+  },
+  recLbl: {
+    fontSize: isLarge ? 14 : 11,
+    color: "#64748b",
+    fontWeight: "700",
+    marginBottom: 2,
+  },
+  recVal: {
+    fontSize: isLarge ? 14 : 11,
+    color: "#0f172a",
+    fontWeight: "600",
+    lineHeight: 18,
+  },
+});

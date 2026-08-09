@@ -13,13 +13,16 @@ class RecommendationRequest(BaseModel):
     temperature: float = 32
     rainfall: float = 60
     state: str = "Karnataka"
+    irrigation: str = "flood"
+    fertilizer_usage: str = "medium"
 
 
 @router.post("/")
 def recommendations(data: RecommendationRequest):
     input_data = data.dict()
-    input_data["irrigation"] = "flood"
-    input_data["fertilizer_usage"] = "medium"
+    # Respect the values sent by the frontend instead of hardcoding
+    # input_data["irrigation"] = data.irrigation
+    # input_data["fertilizer_usage"] = data.fertilizer_usage
     
     # central calculations
     calc = calculate_carbon_all(input_data)

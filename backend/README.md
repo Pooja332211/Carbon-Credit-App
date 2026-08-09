@@ -177,3 +177,18 @@ smart_agri_backend/
 - Warm start (cached models): ~1–2 sec  
 - Per-request inference: **< 200 ms**  
 - Target met: < 2 sec total response time ✅
+
+---
+
+## Machine Learning Integration
+
+- **Model**: Random Forest Regression Regressor.
+- **Dataset**: Trained on a synthetic agricultural dataset (`ml/synthetic_dataset.csv`, 800 records) generated from rules-based agronomic engine bounds.
+- **Inference API**: `/api/ml/predict` allows real-time comparison predictions against the core rule-based carbon calculation engine.
+- **Training Pipeline**: Retrained on-demand or via `python ml/train_model.py`.
+- **Future Improvements**:
+  - Training on real agricultural datasets (e.g. state census records).
+  - Integrating government agricultural databases.
+  - Adding satellite SAR radar and optical NDVI imagery inputs.
+  - Connecting physical IoT soil moisture/temperature sensors for automated updates.
+

@@ -1,17 +1,19 @@
 import React from "react";
-import {
-  ScrollView,
+import {ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-} from "react-native";
+  View, useWindowDimensions} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { COLORS } from "../../constants/Theme";
 
 export default function Analytics() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const router = useRouter();
 
   return (
@@ -42,21 +44,21 @@ export default function Analytics() {
       <View style={styles.quickLinksGrid}>
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/carbon/calculator')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#dcfce7' }]}>
-            <Ionicons name="calculator" size={20} color="#16a34a" />
+            <Ionicons name="calculator" size={isLarge ? 24 : 20} color="#16a34a" />
           </View>
           <Text style={styles.quickLinkText}>Calculator</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/carbon/history')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#e0f2fe' }]}>
-            <Ionicons name="time" size={20} color="#0284c7" />
+            <Ionicons name="time" size={isLarge ? 24 : 20} color="#0284c7" />
           </View>
           <Text style={styles.quickLinkText}>History</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/reports/reports')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#f3e8ff' }]}>
-            <Ionicons name="document-text" size={20} color="#7c3aed" />
+            <Ionicons name="document-text" size={isLarge ? 24 : 20} color="#7c3aed" />
           </View>
           <Text style={styles.quickLinkText}>Reports</Text>
         </TouchableOpacity>
@@ -68,7 +70,7 @@ export default function Analytics() {
         <View style={styles.overviewCard}>
           <Ionicons
             name="earth"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#0ea5e9"
           />
           <Text style={styles.overviewValue}>
@@ -83,7 +85,7 @@ export default function Analytics() {
         <View style={styles.overviewCard}>
           <Ionicons
             name="leaf"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#22c55e"
           />
           <Text style={styles.overviewValue}>
@@ -131,7 +133,7 @@ export default function Analytics() {
         <View style={styles.aiTop}>
           <Ionicons
             name="sparkles"
-            size={24}
+            size={isLarge ? 28 : 24}
             color="#fff"
           />
           <Text style={styles.aiTitle}>
@@ -155,7 +157,7 @@ export default function Analytics() {
           <View style={styles.monitorLeft}>
             <Ionicons
               name="water"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#0ea5e9"
             />
             <View style={{
@@ -179,7 +181,7 @@ export default function Analytics() {
           <View style={styles.monitorLeft}>
             <Ionicons
               name="leaf"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#22c55e"
             />
             <View style={{
@@ -203,7 +205,7 @@ export default function Analytics() {
           <View style={styles.monitorLeft}>
             <Ionicons
               name="trending-up"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#f59e0b"
             />
             <View style={{
@@ -242,7 +244,7 @@ export default function Analytics() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f8fafc",
@@ -262,7 +264,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#fff",
-    fontSize: 30,
+    fontSize: isLarge ? 33 : 30,
     fontWeight: "900",
     lineHeight: 38,
   },
@@ -270,7 +272,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     color: "rgba(255,255,255,0.82)",
     lineHeight: 24,
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   quickLinksGrid: {
     flexDirection: "row",
@@ -291,14 +293,14 @@ const styles = StyleSheet.create({
   },
   quickLinkIconBg: {
     width: 40,
-    height: 40,
+    height: isLarge ? 48 : 40,
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 8,
   },
   quickLinkText: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     fontWeight: "700",
     color: "#0f172a",
   },
@@ -312,7 +314,7 @@ const styles = StyleSheet.create({
     width: "48%",
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 20,
+    padding: isLarge ? 26 : 20,
     alignItems: "center",
     elevation: 3,
     shadowColor: "#000",
@@ -321,28 +323,28 @@ const styles = StyleSheet.create({
   },
   overviewValue: {
     marginTop: 8,
-    fontSize: 26,
+    fontSize: isLarge ? 29 : 26,
     fontWeight: "900",
     color: "#0f172a",
   },
   overviewLabel: {
     marginTop: 6,
     color: "#64748b",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
   card: {
     marginHorizontal: 20,
     marginTop: 20,
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 22,
+    padding: isLarge ? 28 : 22,
     elevation: 3,
     shadowColor: "#000",
     shadowOpacity: 0.04,
     shadowRadius: 8,
   },
   cardTitle: {
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
     fontWeight: "800",
     color: "#0f172a",
     marginBottom: 16,
@@ -354,19 +356,19 @@ const styles = StyleSheet.create({
   },
   metricLabel: {
     color: "#64748b",
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   metricValue: {
     color: "#0f172a",
     fontWeight: "800",
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   aiCard: {
     marginHorizontal: 20,
     marginTop: 20,
     backgroundColor: "#065f46",
     borderRadius: 24,
-    padding: 22,
+    padding: isLarge ? 28 : 22,
   },
   aiTop: {
     flexDirection: "row",
@@ -374,7 +376,7 @@ const styles = StyleSheet.create({
   },
   aiTitle: {
     color: "#fff",
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     fontWeight: "800",
     marginLeft: 10,
   },
@@ -382,14 +384,14 @@ const styles = StyleSheet.create({
     marginTop: 12,
     color: "rgba(255,255,255,0.82)",
     lineHeight: 22,
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   section: {
     marginTop: 24,
     paddingHorizontal: 20,
   },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: isLarge ? 23 : 20,
     fontWeight: "800",
     color: "#0f172a",
     marginBottom: 16,
@@ -397,7 +399,7 @@ const styles = StyleSheet.create({
   monitorCard: {
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     marginBottom: 14,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -414,32 +416,32 @@ const styles = StyleSheet.create({
   },
   monitorTitle: {
     color: "#0f172a",
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
     fontWeight: "800",
   },
   monitorSub: {
     marginTop: 4,
     color: "#64748b",
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
   },
   monitorStatus: {
     color: "#16a34a",
     fontWeight: "800",
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
   },
   finalCard: {
     marginHorizontal: 20,
     marginTop: 20,
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 22,
+    padding: isLarge ? 28 : 22,
     elevation: 3,
     shadowColor: "#000",
     shadowOpacity: 0.04,
     shadowRadius: 8,
   },
   finalTitle: {
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
     fontWeight: "800",
     color: "#0f172a",
   },
@@ -447,6 +449,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
     lineHeight: 22,
     color: "#475569",
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
 });

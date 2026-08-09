@@ -110,18 +110,18 @@ from api.analytics_summary import (
     router as analytics_summary_router,
 )
 
+from api.ml_predict import (
+    router as ml_predict_router,
+)
+
 # =========================
 # FASTAPI APP
 # =========================
 
 app = FastAPI(
-
-    title="Arkashine API",
-
+    title="ARKASHINE API",
     version="0.1.0",
-
-    description=
-    "AI Climate Intelligence & Carbon Credit Platform"
+    description="AI Climate Intelligence & Carbon Credit Ecosystem Platform"
 )
 
 # =========================
@@ -405,10 +405,16 @@ app.include_router(
 # =========================
 
 app.include_router(
-
     pdf_router,
-
     prefix="/pdf-report",
-
     tags=["PDF Reports"]
+)
+
+# =========================
+# ML PREDICTIONS
+# =========================
+app.include_router(
+    ml_predict_router,
+    prefix="/api/ml",
+    tags=["ML Predictions"]
 )

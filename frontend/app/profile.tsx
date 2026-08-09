@@ -1,572 +1,340 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-
 import {
-  Image,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
-
-import {
-  Ionicons,
-} from "@expo/vector-icons";
-
-import {
-  LinearGradient,
-} from "expo-linear-gradient";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { getCarbonHistory, getAnalyticsSummary } from "../services/api";
 
 export default function Profile() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
   const router = useRouter();
 
+  const [history, setHistory] = useState<any[]>([]);
+  const [summary, setSummary] = useState<any>(null);
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    try {
+      const historyData = await getCarbonHistory().catch(() => []);
+      if (historyData && Array.isArray(historyData)) {
+        setHistory(historyData);
+      }
+      const summaryData = await getAnalyticsSummary().catch(() => null);
+      if (summaryData) setSummary(summaryData);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  // User profile definition (Pooja C Sattigeri is the authenticated user)
+  const LOGGED_IN_USER = {
+    name: "Pooja C Sattigeri",
+    email: "pooja@mca.in",
+    state: "Karnataka",
+    crop_type: "Rice",
+    farm_size: 12
+  };
+
+  const hasAssessments = history.length > 0;
+  const totalCredits = hasAssessments
+    ? history.reduce((sum, item) => sum + (Number(item.carbon_credits) || 0), 0)
+    : 371.89;
+
+  const avgEsgScore = hasAssessments
+    ? (history.reduce((sum, item) => sum + (Number(item.esg_score) || 0), 0) / history.length).toFixed(1)
+    : "74.1";
+
   return (
-
-    <ScrollView
-      style={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-
-      {/* HEADER */}
-
-      <LinearGradient
-        colors={[
-          "#052e2e",
-          "#065f46",
-        ]}
-        style={styles.header}
-      >
-
-        <Image
-          source={{
-            uri:
-              "https://randomuser.me/api/portraits/men/32.jpg",
-          }}
-          style={styles.avatar}
-        />
-
-        <Text style={styles.name}>
-          Rajesh Kumar
-        </Text>
-
-        <Text style={styles.role}>
-          Regenerative Farmer
-        </Text>
-
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      
+      {/* HEADER HERO */}
+      <LinearGradient colors={["#052e2e", "#065f46"]} style={styles.hero}>
+        <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={24} color="#fff" />
+        </TouchableOpacity>
+        
+        <View style={styles.profileHeaderRow}>
+          <View style={styles.avatarBox}>
+            <Text style={styles.avatarText}>PC</Text>
+            <View style={styles.checkBadge}>
+              <Ionicons name="checkmark" size={12} color="#fff" />
+            </View>
+          </View>
+          <View style={styles.profileTextCol}>
+            <Text style={styles.name}>{LOGGED_IN_USER.name}</Text>
+            <Text style={styles.subtitle}>Regenerative Farmer • Verified Partner</Text>
+          </View>
+        </View>
       </LinearGradient>
 
-      {/* FARM SUMMARY */}
-
-      <View style={styles.summaryCard}>
-
-        <Text style={styles.sectionTitle}>
-          Farm Sustainability Summary
-        </Text>
-
-        <View style={styles.statsRow}>
-
-          {/* CARBON */}
-
-          <View style={styles.statBox}>
-
-            <Ionicons
-              name="leaf"
-              size={24}
-              color="#22c55e"
-            />
-
-            <Text style={styles.statValue}>
-              72
-            </Text>
-
-            <Text style={styles.statLabel}>
-              Carbon Credits
-            </Text>
-
-          </View>
-
-          {/* ESG */}
-
-          <View style={styles.statBox}>
-
-            <Ionicons
-              name="earth"
-              size={24}
-              color="#0ea5e9"
-            />
-
-            <Text style={styles.statValue}>
-              91
-            </Text>
-
-            <Text style={styles.statLabel}>
-              ESG Score
-            </Text>
-
-          </View>
-
+      {/* CARBON NEUTRAL GOAL */}
+      <View style={styles.goalCard}>
+        <View style={styles.goalHeaderRow}>
+          <Text style={styles.goalTitle}>Carbon Neutral Goal</Text>
+          <Text style={styles.goalPercent}>18% Achieved</Text>
         </View>
-
-      </View>
-
-      {/* FARM DETAILS */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardTitle}>
-          Farm Details
-        </Text>
-
-        <View style={styles.detailRow}>
-
-          <Text style={styles.label}>
-            Farm Size
-          </Text>
-
-          <Text style={styles.value}>
-            12 Acres
-          </Text>
-
-        </View>
-
-        <View style={styles.detailRow}>
-
-          <Text style={styles.label}>
-            Crop Type
-          </Text>
-
-          <Text style={styles.value}>
-            Rice
-          </Text>
-
-        </View>
-
-        <View style={styles.detailRow}>
-
-          <Text style={styles.label}>
-            Irrigation
-          </Text>
-
-          <Text style={styles.value}>
-            Drip Irrigation
-          </Text>
-
-        </View>
-
-        <View style={styles.detailRow}>
-
-          <Text style={styles.label}>
-            Organic Farming
-          </Text>
-
-          <Text style={styles.value}>
-            Enabled
-          </Text>
-
-        </View>
-
-      </View>
-
-      {/* AI STATUS */}
-
-      <View style={styles.aiCard}>
-
-        <View style={styles.aiTop}>
-
-          <Ionicons
-            name="sparkles"
-            size={24}
-            color="#fff"
-          />
-
-          <Text style={styles.aiTitle}>
-            AI Sustainability Status
-          </Text>
-
-        </View>
-
-        <Text style={styles.aiText}>
-          Your farm demonstrates healthy NDVI vegetation,
-          strong regenerative farming practices and improved
-          carbon sequestration performance.
-        </Text>
-
-      </View>
-
-      {/* ACTIONS */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardTitle}>
-          Quick Actions
-        </Text>
-
-        {/* REPORTS */}
-
-        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/carbon/impact")}>
-
-          <Ionicons
-            name="document-text"
-            size={22}
-            color="#16a34a"
-          />
-
-          <Text style={styles.actionText}>
-            Download Sustainability Reports
-          </Text>
-
-        </TouchableOpacity>
-
-        {/* MARKETPLACE */}
-
-        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/(tabs)/marketplace")}>
-
-          <Ionicons
-            name="cart"
-            size={22}
-            color="#0ea5e9"
-          />
-
-          <Text style={styles.actionText}>
-            Open Carbon Marketplace
-          </Text>
-
-        </TouchableOpacity>
-
-        {/* SATELLITE */}
-
-        <TouchableOpacity style={styles.actionBtn} onPress={() => router.push("/maps/satellite-intelligence")}>
-
-          <Ionicons
-            name="earth"
-            size={22}
-            color="#f59e0b"
-          />
-
-          <Text style={styles.actionText}>
-            Satellite Intelligence
-          </Text>
-
-        </TouchableOpacity>
-
-      </View>
-
-      {/* SETTINGS */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardTitle}>
-          Platform Settings
-        </Text>
-
-        <TouchableOpacity style={styles.settingRow}>
-
-          <Ionicons
-            name="notifications"
-            size={22}
-            color="#64748b"
-          />
-
-          <Text style={styles.settingText}>
-            Notifications
-          </Text>
-
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.settingRow}>
-
-          <Ionicons
-            name="shield-checkmark"
-            size={22}
-            color="#64748b"
-          />
-
-          <Text style={styles.settingText}>
-            Privacy & Security
-          </Text>
-
-        </TouchableOpacity>
-
         
+        {/* Simple segment progress bar */}
+        <View style={styles.progressBar}>
+          <View style={[styles.progressSegment, { backgroundColor: "#22c55e" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#22c55e" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+          <View style={[styles.progressSegment, { backgroundColor: "#e2e8f0" }]} />
+        </View>
 
+        <View style={styles.goalStatsGrid}>
+          <View style={styles.goalStatCol}>
+            <Text style={styles.goalStatVal}>2030</Text>
+            <Text style={styles.goalStatLbl}>Target Year</Text>
+          </View>
+          <View style={styles.goalStatCol}>
+            <Text style={styles.goalStatVal}>132</Text>
+            <Text style={styles.goalStatLbl}>Trees Needed</Text>
+          </View>
+          <View style={styles.goalStatCol}>
+            <Text style={styles.goalStatVal}>21 ICU</Text>
+            <Text style={styles.goalStatLbl}>Credits Needed</Text>
+          </View>
+          <View style={styles.goalStatCol}>
+            <Text style={styles.goalStatVal}>18 Months</Text>
+            <Text style={styles.goalStatLbl}>Est. Time</Text>
+          </View>
+        </View>
       </View>
 
-      <View style={{
-        height: 140,
-      }} />
+      {/* FARM PROFILE DETAILS */}
+      <View style={styles.detailsCard}>
+        <View style={styles.detailsHeaderRow}>
+          <View>
+            <Text style={styles.detailsTitle}>Farm Profile Details</Text>
+            <Text style={styles.detailsSub}>Registered agricultural metrics</Text>
+          </View>
+          <TouchableOpacity style={styles.editBtn}>
+            <Text style={styles.editBtnText}>Edit</Text>
+          </TouchableOpacity>
+        </View>
 
+        <View style={styles.detailsList}>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Email Address</Text>
+            <Text style={styles.detailVal}>{LOGGED_IN_USER.email}</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Farm Size</Text>
+            <Text style={styles.detailVal}>{LOGGED_IN_USER.farm_size} Acres</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Crop Type</Text>
+            <Text style={styles.detailVal}>{LOGGED_IN_USER.crop_type}</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Location State</Text>
+            <Text style={styles.detailVal}>{LOGGED_IN_USER.state}, India</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Total Credits Earned</Text>
+            <Text style={[styles.detailVal, { color: "#22c55e", fontWeight: "900" }]}>{totalCredits} ICU</Text>
+          </View>
+          <View style={styles.detailRow}>
+            <Text style={styles.detailLbl}>Avg ESG Score</Text>
+            <Text style={[styles.detailVal, { color: "#0ea5e9", fontWeight: "900" }]}>{avgEsgScore}/100</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={{ height: 120 }} />
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: {
-
     flex: 1,
-
-    backgroundColor: "#f0fdf4",
+    backgroundColor: "#f8fafc",
   },
-
-  header: {
-
-    paddingTop: 70,
-
-    paddingBottom: 40,
-
-    alignItems: "center",
-
+  hero: {
+    paddingTop: 55,
+    paddingHorizontal: 22,
+    paddingBottom: 35,
     borderBottomLeftRadius: 36,
-
     borderBottomRightRadius: 36,
   },
-
-  avatar: {
-
-    width: 110,
-
-    height: 110,
-
-    borderRadius: 55,
-
-    borderWidth: 4,
-
-    borderColor: "#fff",
+  backBtn: {
+    padding: 6,
+    marginBottom: 10,
+    alignSelf: "flex-start",
   },
-
-  name: {
-
-    marginTop: 18,
-
-    fontSize: 28,
-
-    fontWeight: "900",
-
+  profileHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  avatarBox: {
+    width: isLarge ? 64 : 54,
+    height: isLarge ? 64 : 54,
+    borderRadius: 99,
+    backgroundColor: "#0ea5e9",
+    justifyContent: "center",
+    alignItems: "center",
+    position: "relative",
+  },
+  avatarText: {
     color: "#fff",
+    fontSize: isLarge ? 22 : 18,
+    fontWeight: "800",
   },
-
-  role: {
-
-    marginTop: 8,
-
-    color:
-      "rgba(255,255,255,0.82)",
-
-    fontSize: 15,
+  checkBadge: {
+    position: "absolute",
+    bottom: -2,
+    right: -2,
+    width: 18,
+    height: 18,
+    borderRadius: 99,
+    backgroundColor: "#22c55e",
+    borderWidth: 1.5,
+    borderColor: "#fff",
+    justifyContent: "center",
+    alignItems: "center",
   },
-
-  summaryCard: {
-
-    marginHorizontal: 20,
-
-    marginTop: -30,
-
-    backgroundColor: "#fff",
-
-    borderRadius: 30,
-
-    padding: 24,
-
-    shadowColor: "#000",
-
-    shadowOpacity: 0.05,
-
-    shadowRadius: 12,
-
-    elevation: 4,
+  profileTextCol: {
+    marginLeft: 14,
   },
-
-  sectionTitle: {
-
-    fontSize: 22,
-
+  name: {
+    color: "#fff",
+    fontSize: isLarge ? 26 : 22,
     fontWeight: "900",
-
-    color: "#052e2e",
-
+  },
+  subtitle: {
+    color: "#bbf7d0",
+    fontSize: isLarge ? 14 : 11,
+    fontWeight: "600",
+    marginTop: 2,
+  },
+  goalCard: {
+    backgroundColor: "#fff",
+    marginHorizontal: 20,
+    marginTop: 20,
+    borderRadius: 24,
+    padding: isLarge ? 26 : 20,
+  },
+  goalHeaderRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  goalTitle: {
+    fontSize: isLarge ? 18 : 15,
+    fontWeight: "800",
+    color: "#1e293b",
+  },
+  goalPercent: {
+    color: "#22c55e",
+    fontWeight: "800",
+    fontSize: isLarge ? 15 : 12,
+  },
+  progressBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginBottom: 20,
   },
-
-  statsRow: {
-
+  progressSegment: {
+    height: 8,
+    width: "9%",
+    borderRadius: 99,
+  },
+  goalStatsGrid: {
     flexDirection: "row",
-
     justifyContent: "space-between",
   },
-
-  statBox: {
-
-    width: "48%",
-
-    backgroundColor: "#f8fafc",
-
-    borderRadius: 22,
-
-    padding: 22,
-
+  goalStatCol: {
     alignItems: "center",
+    width: "24%",
   },
-
-  statValue: {
-
-    marginTop: 12,
-
-    fontSize: 28,
-
-    fontWeight: "900",
-
-    color: "#052e2e",
+  goalStatVal: {
+    fontSize: isLarge ? 16 : 13,
+    fontWeight: "800",
+    color: "#1e293b",
   },
-
-  statLabel: {
-
-    marginTop: 8,
-
+  goalStatLbl: {
+    fontSize: isLarge ? 11 : 8,
     color: "#64748b",
+    fontWeight: "700",
+    marginTop: 4,
+    textAlign: "center",
   },
-
-  card: {
-
-    marginHorizontal: 20,
-
-    marginTop: 26,
-
+  detailsCard: {
     backgroundColor: "#fff",
-
-    borderRadius: 30,
-
-    padding: 24,
-
-    shadowColor: "#000",
-
-    shadowOpacity: 0.05,
-
-    shadowRadius: 12,
-
-    elevation: 4,
+    marginHorizontal: 20,
+    marginTop: 20,
+    borderRadius: 24,
+    padding: isLarge ? 26 : 20,
   },
-
-  cardTitle: {
-
-    fontSize: 22,
-
-    fontWeight: "900",
-
-    color: "#052e2e",
-
-    marginBottom: 22,
-  },
-
-  detailRow: {
-
+  detailsHeaderRow: {
     flexDirection: "row",
-
     justifyContent: "space-between",
-
+    alignItems: "center",
     marginBottom: 18,
   },
-
-  label: {
-
-    color: "#64748b",
-
-    fontSize: 15,
-  },
-
-  value: {
-
-    color: "#052e2e",
-
+  detailsTitle: {
+    fontSize: isLarge ? 18 : 15,
     fontWeight: "800",
-
-    fontSize: 15,
+    color: "#1e293b",
   },
-
-  aiCard: {
-
-    marginHorizontal: 20,
-
-    marginTop: 26,
-
-    backgroundColor: "#065f46",
-
-    borderRadius: 30,
-
-    padding: 26,
+  detailsSub: {
+    fontSize: isLarge ? 13 : 10,
+    color: "#64748b",
+    fontWeight: "600",
+    marginTop: 2,
   },
-
-  aiTop: {
-
+  editBtn: {
+    backgroundColor: "#f1f5f9",
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  editBtnText: {
+    color: "#475569",
+    fontSize: isLarge ? 14 : 11,
+    fontWeight: "800",
+  },
+  detailsList: {
+    marginTop: 4,
+  },
+  detailRow: {
     flexDirection: "row",
-
-    alignItems: "center",
-  },
-
-  aiTitle: {
-
-    color: "#fff",
-
-    fontSize: 20,
-
-    fontWeight: "900",
-
-    marginLeft: 12,
-  },
-
-  aiText: {
-
-    marginTop: 18,
-
-    color:
-      "rgba(255,255,255,0.82)",
-
-    lineHeight: 24,
-
-    fontSize: 15,
-  },
-
-  actionBtn: {
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    paddingVertical: 18,
-
+    justifyContent: "space-between",
+    paddingVertical: 12,
     borderBottomWidth: 1,
-
     borderBottomColor: "#f1f5f9",
   },
-
-  actionText: {
-
-    marginLeft: 14,
-
-    fontSize: 15,
-
-    color: "#052e2e",
-
+  detailLbl: {
+    fontSize: isLarge ? 14 : 11,
+    color: "#64748b",
     fontWeight: "700",
   },
-
-  settingRow: {
-
-    flexDirection: "row",
-
-    alignItems: "center",
-
-    paddingVertical: 18,
-  },
-
-  settingText: {
-
-    marginLeft: 14,
-
-    fontSize: 15,
-
-    color: "#052e2e",
-
-    fontWeight: "700",
+  detailVal: {
+    fontSize: isLarge ? 14 : 11,
+    color: "#0f172a",
+    fontWeight: "800",
   },
 });

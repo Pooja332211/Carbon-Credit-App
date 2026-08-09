@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import {ActivityIndicator, ScrollView, StyleSheet, Text, View, useWindowDimensions} from "react-native";
 import { getCarbonHistory } from "../../services/api";
 
 export default function HistoryScreen() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -46,14 +50,14 @@ export default function HistoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: { flex: 1, backgroundColor: "#f4fff7" },
-  header: { padding: 24, paddingTop: 32 },
-  title: { fontSize: 32, fontWeight: "900", color: "#063b3b", marginBottom: 8 },
-  subtitle: { color: "#475569", fontSize: 16, lineHeight: 24 },
-  loading: { padding: 24, alignItems: "center" },
+  header: { padding: isLarge ? 30 : 24, paddingTop: 32 },
+  title: { fontSize: isLarge ? 35 : 32, fontWeight: "900", color: "#063b3b", marginBottom: 8 },
+  subtitle: { color: "#475569", fontSize: isLarge ? 19 : 16, lineHeight: 24 },
+  loading: { padding: isLarge ? 30 : 24, alignItems: "center" },
   loadingText: { marginTop: 12, color: "#475569" },
-  card: { backgroundColor: "#ffffff", borderRadius: 24, padding: 20, marginHorizontal: 24, marginBottom: 16, shadowColor: "#000", shadowOpacity: 0.05, shadowRadius: 16, elevation: 5 },
-  cardTitle: { fontSize: 20, fontWeight: "800", color: "#0f172a", marginBottom: 6 },
-  cardText: { color: "#475569", fontSize: 15, lineHeight: 22 },
+  card: { backgroundColor: "#ffffff", borderRadius: 24, padding: isLarge ? 26 : 20, marginHorizontal: 24, marginBottom: 16, shadowColor: "#000", shadowOpacity: 0.05, shadowRadius: 16, elevation: 5 },
+  cardTitle: { fontSize: isLarge ? 23 : 20, fontWeight: "800", color: "#0f172a", marginBottom: 6 },
+  cardText: { color: "#475569", fontSize: isLarge ? 18 : 15, lineHeight: 22 },
 });

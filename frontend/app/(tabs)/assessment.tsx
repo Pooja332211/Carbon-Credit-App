@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import {
-  ActivityIndicator,
+import {ActivityIndicator,
   Alert,
   ScrollView,
   StyleSheet,
@@ -8,8 +7,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View,
-} from "react-native";
+  View, useWindowDimensions} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -25,6 +23,10 @@ import { COLORS } from "../../constants/Theme";
 type Step = "input" | "results" | "recommendations" | "marketplace" | "report";
 
 export default function AssessmentScreen() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const router = useRouter();
 
   // Wizard state
@@ -32,7 +34,7 @@ export default function AssessmentScreen() {
   const [loading, setLoading] = useState(false);
 
   // Form Fields
-  const [farmerName, setFarmerName] = useState("Rajesh Kumar");
+  const [farmerName, setFarmerName] = useState("Pooja C Sattigeri");
   const [state, setState] = useState("Karnataka");
   const [cropType, setCropType] = useState("Rice");
   const [farmSize, setFarmSize] = useState("12");
@@ -220,7 +222,7 @@ export default function AssessmentScreen() {
                   ]}
                 >
                   {isPassed && !isActive ? (
-                    <Ionicons name="checkmark" size={12} color="#fff" />
+                    <Ionicons name="checkmark" size={isLarge ? 16 : 12} color="#fff" />
                   ) : (
                     <Text style={[styles.progressNumber, isActive && styles.progressNumberActive]}>
                       {index + 1}
@@ -377,7 +379,7 @@ export default function AssessmentScreen() {
               </View>
 
               <TouchableOpacity style={styles.primaryBtn} onPress={handleCalculate}>
-                <Ionicons name="calculator" size={20} color="#fff" />
+                <Ionicons name="calculator" size={isLarge ? 24 : 20} color="#fff" />
                 <Text style={styles.primaryBtnText}>Calculate Carbon Credits</Text>
               </TouchableOpacity>
             </View>
@@ -387,7 +389,7 @@ export default function AssessmentScreen() {
           {currentStep === "results" && calcResults && (
             <View style={styles.resultsCard}>
               <View style={styles.successBadge}>
-                <Ionicons name="checkmark-circle" size={24} color="#166534" />
+                <Ionicons name="checkmark-circle" size={isLarge ? 28 : 24} color="#166534" />
                 <Text style={styles.successBadgeText}>Assessment Successfully Saved</Text>
               </View>
 
@@ -446,7 +448,7 @@ export default function AssessmentScreen() {
               {/* TRANSPARENCY CARD */}
               <View style={styles.transparencyCard}>
                 <View style={styles.transparencyHeader}>
-                  <Ionicons name="shield-checkmark" size={18} color="#15803d" />
+                  <Ionicons name="shield-checkmark" size={isLarge ? 22 : 18} color="#15803d" />
                   <Text style={styles.transparencyTitle}>Transparency & Calculations Audit</Text>
                 </View>
 
@@ -483,7 +485,7 @@ export default function AssessmentScreen() {
                   style={[styles.primaryBtn, { backgroundColor: "#8b5cf6" }]}
                   onPress={() => setCurrentStep("recommendations")}
                 >
-                  <Ionicons name="sparkles" size={20} color="#fff" />
+                  <Ionicons name="sparkles" size={isLarge ? 24 : 20} color="#fff" />
                   <Text style={styles.primaryBtnText}>View AI Recommendations</Text>
                 </TouchableOpacity>
 
@@ -491,7 +493,7 @@ export default function AssessmentScreen() {
                   style={[styles.primaryBtn, { backgroundColor: "#0284c7" }]}
                   onPress={() => setCurrentStep("report")}
                 >
-                  <Ionicons name="document-text" size={20} color="#fff" />
+                  <Ionicons name="document-text" size={isLarge ? 24 : 20} color="#fff" />
                   <Text style={styles.primaryBtnText}>Generate Final Report</Text>
                 </TouchableOpacity>
 
@@ -515,7 +517,7 @@ export default function AssessmentScreen() {
                   {/* Category 1: Soil Improvements */}
                   <View style={styles.adviceBlock}>
                     <View style={styles.adviceHeader}>
-                      <Ionicons name="leaf" size={18} color="#16a34a" />
+                      <Ionicons name="leaf" size={isLarge ? 22 : 18} color="#16a34a" />
                       <Text style={styles.adviceBlockTitle}>Soil & Organic Health</Text>
                     </View>
                     <Text style={styles.adviceText}>
@@ -526,7 +528,7 @@ export default function AssessmentScreen() {
                   {/* Category 2: Carbon Opportunities */}
                   <View style={styles.adviceBlock}>
                     <View style={styles.adviceHeader}>
-                      <Ionicons name="trending-up" size={18} color="#2563eb" />
+                      <Ionicons name="trending-up" size={isLarge ? 22 : 18} color="#2563eb" />
                       <Text style={styles.adviceBlockTitle}>Carbon Opportunities</Text>
                     </View>
                     <Text style={styles.adviceText}>
@@ -537,7 +539,7 @@ export default function AssessmentScreen() {
                   {/* Category 3: Sustainability Actions */}
                   <View style={styles.adviceBlock}>
                     <View style={styles.adviceHeader}>
-                      <Ionicons name="earth" size={18} color="#8b5cf6" />
+                      <Ionicons name="earth" size={isLarge ? 22 : 18} color="#8b5cf6" />
                       <Text style={styles.adviceBlockTitle}>Sustainability Actions</Text>
                     </View>
                     <Text style={styles.adviceText}>
@@ -548,7 +550,7 @@ export default function AssessmentScreen() {
                   {/* Category 4: Government Schemes */}
                   <View style={styles.adviceBlock}>
                     <View style={styles.adviceHeader}>
-                      <Ionicons name="ribbon" size={18} color="#f59e0b" />
+                      <Ionicons name="ribbon" size={isLarge ? 22 : 18} color="#f59e0b" />
                       <Text style={styles.adviceBlockTitle}>Government Subsidies & Schemes</Text>
                     </View>
                     <Text style={styles.adviceText}>
@@ -564,7 +566,7 @@ export default function AssessmentScreen() {
                 style={styles.primaryBtn}
                 onPress={() => setCurrentStep("marketplace")}
               >
-                <Ionicons name="cart" size={20} color="#fff" />
+                <Ionicons name="cart" size={isLarge ? 24 : 20} color="#fff" />
                 <Text style={styles.primaryBtnText}>View Marketplace Opportunities</Text>
               </TouchableOpacity>
 
@@ -607,7 +609,7 @@ export default function AssessmentScreen() {
                 style={[styles.primaryBtn, { backgroundColor: "#10b981" }]}
                 onPress={() => setCurrentStep("report")}
               >
-                <Ionicons name="document-text" size={20} color="#fff" />
+                <Ionicons name="document-text" size={isLarge ? 24 : 20} color="#fff" />
                 <Text style={styles.primaryBtnText}>Proceed to Final Report</Text>
               </TouchableOpacity>
 
@@ -660,7 +662,7 @@ export default function AssessmentScreen() {
                   <ActivityIndicator size="small" color={COLORS.primary} />
                 ) : (
                   <TouchableOpacity style={styles.primaryBtn} onPress={downloadReport}>
-                    <Ionicons name="download" size={20} color="#fff" />
+                    <Ionicons name="download" size={isLarge ? 24 : 20} color="#fff" />
                     <Text style={styles.primaryBtnText}>Download PDF Report</Text>
                   </TouchableOpacity>
                 )}
@@ -679,7 +681,7 @@ export default function AssessmentScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f8fafc",
@@ -695,18 +697,18 @@ const styles = StyleSheet.create({
     color: "#bbf7d0",
     fontWeight: "800",
     letterSpacing: 2,
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     marginBottom: 8,
   },
   title: {
     color: "#fff",
-    fontSize: 32,
+    fontSize: isLarge ? 35 : 32,
     fontWeight: "900",
   },
   subtitle: {
     marginTop: 8,
     color: "rgba(255,255,255,0.85)",
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     lineHeight: 20,
   },
   progressContainer: {
@@ -715,7 +717,7 @@ const styles = StyleSheet.create({
     marginTop: 30,
     backgroundColor: "rgba(255,255,255,0.08)",
     borderRadius: 20,
-    padding: 12,
+    padding: isLarge ? 18 : 12,
   },
   progressStepWrapper: {
     alignItems: "center",
@@ -737,7 +739,7 @@ const styles = StyleSheet.create({
   },
   progressNumber: {
     color: "rgba(255,255,255,0.6)",
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     fontWeight: "800",
   },
   progressNumberActive: {
@@ -745,7 +747,7 @@ const styles = StyleSheet.create({
   },
   progressLabel: {
     color: "rgba(255,255,255,0.5)",
-    fontSize: 10,
+    fontSize: isLarge ? 13 : 10,
     marginTop: 6,
     fontWeight: "700",
     textAlign: "center",
@@ -761,44 +763,44 @@ const styles = StyleSheet.create({
     marginTop: 20,
     color: "#475569",
     fontWeight: "700",
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   formCard: {
     margin: 20,
     backgroundColor: "#fff",
     borderRadius: 28,
-    padding: 24,
+    padding: isLarge ? 30 : 24,
     elevation: 4,
     shadowColor: "#000",
     shadowOpacity: 0.06,
     shadowRadius: 10,
   },
   formTitle: {
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
     fontWeight: "900",
     color: "#0f172a",
   },
   formSub: {
     color: "#64748b",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
     marginTop: 4,
     marginBottom: 20,
   },
   fieldLabel: {
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     fontWeight: "800",
     color: "#334155",
     marginTop: 18,
     marginBottom: 8,
   },
   textInput: {
-    height: 54,
+    height: isLarge ? 62 : 54,
     backgroundColor: "#f8fafc",
     borderColor: "#e2e8f0",
     borderWidth: 1,
     borderRadius: 16,
     paddingHorizontal: 16,
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
     color: "#0f172a",
   },
   selectRow: {
@@ -824,7 +826,7 @@ const styles = StyleSheet.create({
   selectText: {
     color: "#64748b",
     fontWeight: "700",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
   selectTextActive: {
     color: "#166534",
@@ -842,23 +844,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#f8fafc",
     borderRadius: 16,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     marginTop: 20,
   },
   switchLabel: {
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     fontWeight: "800",
     color: "#334155",
   },
   switchSub: {
     color: "#64748b",
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     marginTop: 2,
   },
   primaryBtn: {
     backgroundColor: "#16a34a",
     borderRadius: 16,
-    height: 56,
+    height: isLarge ? 64 : 56,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -866,7 +868,7 @@ const styles = StyleSheet.create({
   },
   primaryBtnText: {
     color: "#fff",
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     fontWeight: "800",
     marginLeft: 8,
   },
@@ -874,14 +876,14 @@ const styles = StyleSheet.create({
     margin: 20,
     backgroundColor: "#fff",
     borderRadius: 28,
-    padding: 24,
+    padding: isLarge ? 30 : 24,
     elevation: 4,
   },
   successBadge: {
     flexDirection: "row",
     backgroundColor: "#dcfce7",
     borderRadius: 16,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     alignItems: "center",
     marginBottom: 24,
   },
@@ -889,16 +891,16 @@ const styles = StyleSheet.create({
     color: "#166534",
     fontWeight: "800",
     marginLeft: 10,
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   sectionHeading: {
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
     fontWeight: "900",
     color: "#0f172a",
   },
   sectionDesc: {
     color: "#64748b",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
     marginTop: 4,
     marginBottom: 20,
   },
@@ -911,16 +913,16 @@ const styles = StyleSheet.create({
     width: "48%",
     backgroundColor: "#f8fafc",
     borderRadius: 18,
-    padding: 18,
+    padding: isLarge ? 24 : 18,
     elevation: 1,
   },
   metricValue: {
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
     fontWeight: "900",
     color: "#16a34a",
   },
   metricLabel: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     fontWeight: "700",
     color: "#64748b",
     marginTop: 6,
@@ -929,7 +931,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   secondaryBtn: {
-    height: 56,
+    height: isLarge ? 64 : 56,
     justifyContent: "center",
     alignItems: "center",
     marginTop: 14,
@@ -937,13 +939,13 @@ const styles = StyleSheet.create({
   secondaryBtnText: {
     color: "#64748b",
     fontWeight: "800",
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   recsCard: {
     margin: 20,
     backgroundColor: "#fff",
     borderRadius: 28,
-    padding: 24,
+    padding: isLarge ? 30 : 24,
     elevation: 4,
   },
   adviceList: {
@@ -952,7 +954,7 @@ const styles = StyleSheet.create({
   adviceBlock: {
     backgroundColor: "#f8fafc",
     borderRadius: 18,
-    padding: 18,
+    padding: isLarge ? 24 : 18,
     marginBottom: 16,
     borderLeftWidth: 4,
     borderLeftColor: "#cbd5e1",
@@ -963,14 +965,14 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   adviceBlockTitle: {
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     fontWeight: "800",
     color: "#0f172a",
     marginLeft: 8,
   },
   adviceText: {
     color: "#475569",
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     lineHeight: 22,
   },
   noRecs: {
@@ -982,42 +984,42 @@ const styles = StyleSheet.create({
     margin: 20,
     backgroundColor: "#fff",
     borderRadius: 28,
-    padding: 24,
+    padding: isLarge ? 30 : 24,
     elevation: 4,
   },
   revenueCard: {
     backgroundColor: "#ecfdf5",
     borderRadius: 20,
-    padding: 20,
+    padding: isLarge ? 26 : 20,
     marginBottom: 24,
     borderWidth: 1,
     borderColor: "#a7f3d0",
   },
   revenueLabel: {
     color: "#065f46",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
     fontWeight: "700",
   },
   revenueVal: {
-    fontSize: 30,
+    fontSize: isLarge ? 33 : 30,
     fontWeight: "900",
     color: "#065f46",
     marginTop: 4,
   },
   revenuePrice: {
-    fontSize: 34,
+    fontSize: isLarge ? 37 : 34,
     fontWeight: "900",
     color: "#16a34a",
     marginTop: 4,
   },
   revenuePriceSub: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#047857",
     marginTop: 4,
     fontWeight: "600",
   },
   subHeading: {
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
     fontWeight: "800",
     color: "#0f172a",
     marginBottom: 14,
@@ -1025,7 +1027,7 @@ const styles = StyleSheet.create({
   demandItem: {
     backgroundColor: "#f8fafc",
     borderRadius: 16,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     marginBottom: 16,
     borderWidth: 1,
     borderColor: "#e2e8f0",
@@ -1033,15 +1035,15 @@ const styles = StyleSheet.create({
   demandTitle: {
     fontWeight: "800",
     color: "#0f172a",
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
   demandSub: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#64748b",
     marginTop: 2,
   },
   demandPrice: {
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     fontWeight: "800",
     color: "#16a34a",
     marginTop: 8,
@@ -1050,7 +1052,7 @@ const styles = StyleSheet.create({
     margin: 20,
     backgroundColor: "#fff",
     borderRadius: 28,
-    padding: 24,
+    padding: isLarge ? 30 : 24,
     elevation: 4,
   },
   certificate: {
@@ -1064,49 +1066,49 @@ const styles = StyleSheet.create({
   certBody: {
     backgroundColor: "#fff",
     borderRadius: 16,
-    padding: 20,
+    padding: isLarge ? 26 : 20,
     alignItems: "center",
     borderWidth: 1,
     borderColor: "#fef3c7",
   },
   certHeader: {
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     fontWeight: "900",
     color: "#b45309",
     letterSpacing: 1,
   },
   certSubtitle: {
-    fontSize: 10,
+    fontSize: isLarge ? 13 : 10,
     fontWeight: "800",
     color: "#64748b",
     marginTop: 4,
     letterSpacing: 2,
   },
   certText: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#64748b",
     marginTop: 20,
   },
   certFarmer: {
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
     fontWeight: "900",
     color: "#0f172a",
     marginTop: 8,
   },
   certState: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#475569",
     fontWeight: "600",
   },
   certOffsetDesc: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#64748b",
     textAlign: "center",
     marginTop: 24,
     paddingHorizontal: 20,
   },
   certCredits: {
-    fontSize: 24,
+    fontSize: isLarge ? 27 : 24,
     fontWeight: "900",
     color: "#16a34a",
     marginTop: 8,
@@ -1125,12 +1127,12 @@ const styles = StyleSheet.create({
     width: "50%",
   },
   certFooterLabel: {
-    fontSize: 10,
+    fontSize: isLarge ? 13 : 10,
     color: "#94a3b8",
     fontWeight: "700",
   },
   certFooterVal: {
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
     color: "#0f172a",
     fontWeight: "800",
     marginTop: 4,
@@ -1138,7 +1140,7 @@ const styles = StyleSheet.create({
   transparencyCard: {
     backgroundColor: "#f8fafc",
     borderRadius: 20,
-    padding: 16,
+    padding: isLarge ? 22 : 16,
     marginTop: 20,
     borderWidth: 1,
     borderColor: "#e2e8f0",
@@ -1149,13 +1151,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   transparencyTitle: {
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
     fontWeight: "800",
     color: "#0f172a",
     marginLeft: 6,
   },
   transparencyLabel: {
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     fontWeight: "700",
     color: "#475569",
     marginTop: 8,
@@ -1166,12 +1168,12 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   inputText: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     color: "#64748b",
     lineHeight: 18,
   },
   formulaText: {
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     color: "#0284c7",
     fontFamily: "System",
     backgroundColor: "#f0f9ff",
@@ -1182,7 +1184,7 @@ const styles = StyleSheet.create({
     borderColor: "#bae6fd",
   },
   breakdownText: {
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     color: "#0f766e",
     fontFamily: "System",
     backgroundColor: "#f0fdf4",
@@ -1193,7 +1195,7 @@ const styles = StyleSheet.create({
     borderColor: "#bbf7d0",
   },
   resultText: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     fontWeight: "700",
     color: "#16a34a",
     marginTop: 4,

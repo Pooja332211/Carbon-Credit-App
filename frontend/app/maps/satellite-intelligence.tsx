@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from "react";
 
-import {
-  ActivityIndicator,
+import {ActivityIndicator,
   ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-} from "react-native";
+  View, useWindowDimensions} from "react-native";
 
 import {
   Ionicons,
@@ -24,6 +22,10 @@ import {
 } from "../../services/api";
 
 export default function SatelliteIntelligence() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const [latestAssessment, setLatestAssessment] = useState<any>(null);
   const [weather, setWeather] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -203,7 +205,7 @@ export default function SatelliteIntelligence() {
 
           <Ionicons
             name="leaf"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#22c55e"
           />
 
@@ -223,7 +225,7 @@ export default function SatelliteIntelligence() {
 
           <Ionicons
             name="shield-checkmark"
-            size={28}
+            size={isLarge ? 32 : 28}
             color="#0ea5e9"
           />
 
@@ -288,7 +290,7 @@ export default function SatelliteIntelligence() {
 
           <Ionicons
             name="sparkles"
-            size={24}
+            size={isLarge ? 28 : 24}
             color="#fff"
           />
 
@@ -320,7 +322,7 @@ export default function SatelliteIntelligence() {
 
             <Ionicons
               name="water"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#0ea5e9"
             />
 
@@ -354,7 +356,7 @@ export default function SatelliteIntelligence() {
 
             <Ionicons
               name="leaf"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#22c55e"
             />
 
@@ -388,7 +390,7 @@ export default function SatelliteIntelligence() {
 
             <Ionicons
               name="earth"
-              size={24}
+              size={isLarge ? 28 : 24}
               color="#f59e0b"
             />
 
@@ -436,7 +438,7 @@ export default function SatelliteIntelligence() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
 
   container: {
 
@@ -476,7 +478,7 @@ const styles = StyleSheet.create({
 
     color: "#fff",
 
-    fontSize: 34,
+    fontSize: isLarge ? 37 : 34,
 
     fontWeight: "900",
 
@@ -492,7 +494,7 @@ const styles = StyleSheet.create({
 
     lineHeight: 24,
 
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
 
   statusCard: {
@@ -505,7 +507,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 30,
 
-    padding: 28,
+    padding: isLarge ? 34 : 28,
 
     shadowColor: "#000",
 
@@ -542,14 +544,14 @@ const styles = StyleSheet.create({
 
     fontWeight: "800",
 
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
   },
 
   mainValue: {
 
     marginTop: 18,
 
-    fontSize: 32,
+    fontSize: isLarge ? 35 : 32,
 
     fontWeight: "900",
 
@@ -584,7 +586,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 26,
 
-    padding: 24,
+    padding: isLarge ? 30 : 24,
 
     alignItems: "center",
 
@@ -601,7 +603,7 @@ const styles = StyleSheet.create({
 
     marginTop: 12,
 
-    fontSize: 28,
+    fontSize: isLarge ? 31 : 28,
 
     fontWeight: "900",
 
@@ -624,7 +626,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
 
-    fontSize: 26,
+    fontSize: isLarge ? 29 : 26,
 
     fontWeight: "900",
 
@@ -642,7 +644,7 @@ const styles = StyleSheet.create({
 
   imageOverlay: {
 
-    padding: 24,
+    padding: isLarge ? 30 : 24,
 
     borderRadius: 28,
   },
@@ -651,7 +653,7 @@ const styles = StyleSheet.create({
 
     color: "#fff",
 
-    fontSize: 22,
+    fontSize: isLarge ? 25 : 22,
 
     fontWeight: "900",
   },
@@ -676,7 +678,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 30,
 
-    padding: 26,
+    padding: isLarge ? 32 : 26,
   },
 
   aiTop: {
@@ -690,7 +692,7 @@ const styles = StyleSheet.create({
 
     color: "#fff",
 
-    fontSize: 20,
+    fontSize: isLarge ? 23 : 20,
 
     fontWeight: "900",
 
@@ -706,7 +708,7 @@ const styles = StyleSheet.create({
 
     lineHeight: 24,
 
-    fontSize: 15,
+    fontSize: isLarge ? 18 : 15,
   },
 
   monitorCard: {
@@ -715,7 +717,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 26,
 
-    padding: 22,
+    padding: isLarge ? 28 : 22,
 
     marginBottom: 18,
 
@@ -747,7 +749,7 @@ const styles = StyleSheet.create({
 
     color: "#052e2e",
 
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
 
     fontWeight: "800",
   },
@@ -758,7 +760,7 @@ const styles = StyleSheet.create({
 
     color: "#64748b",
 
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
 
   monitorStatus: {
@@ -767,7 +769,7 @@ const styles = StyleSheet.create({
 
     fontWeight: "900",
 
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
 
   button: {
@@ -797,7 +799,7 @@ const styles = StyleSheet.create({
 
     color: "#fff",
 
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
 
     fontWeight: "900",
   },
@@ -812,7 +814,7 @@ const styles = StyleSheet.create({
 
   loadingText: {
     marginTop: 14,
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     color: "#052e2e",
     fontWeight: "600",
   },

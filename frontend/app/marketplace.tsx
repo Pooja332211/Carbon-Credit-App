@@ -2,20 +2,22 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import {
-  ImageBackground,
+import {ImageBackground,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
-} from "react-native";
+  View, useWindowDimensions} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { getMarketplace } from "../services/api";
 
 export default function Marketplace() {
+  const { width } = useWindowDimensions();
+  const isLarge = width > 768;
+  const styles = getStyles(isLarge);
+
   const router = useRouter();
   const [marketData, setMarketData] = useState<any[]>([]);
 
@@ -73,21 +75,21 @@ export default function Marketplace() {
       <View style={styles.quickLinksGrid}>
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/esg-marketplace')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#dcfce7' }]}>
-            <Ionicons name="business" size={20} color="#16a34a" />
+            <Ionicons name="business" size={isLarge ? 24 : 20} color="#16a34a" />
           </View>
           <Text style={styles.quickLinkText}>ESG Exchange</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/carbon/buy-credits')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#e0f2fe' }]}>
-            <Ionicons name="cart" size={20} color="#0284c7" />
+            <Ionicons name="cart" size={isLarge ? 24 : 20} color="#0284c7" />
           </View>
           <Text style={styles.quickLinkText}>Buy Credits</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.quickLinkCard} onPress={() => router.push('/carbon/certificate')}>
           <View style={[styles.quickLinkIconBg, { backgroundColor: '#f3e8ff' }]}>
-            <Ionicons name="ribbon" size={20} color="#7c3aed" />
+            <Ionicons name="ribbon" size={isLarge ? 24 : 20} color="#7c3aed" />
           </View>
           <Text style={styles.quickLinkText}>Certificates</Text>
         </TouchableOpacity>
@@ -98,7 +100,7 @@ export default function Marketplace() {
         <View style={styles.overviewCard}>
           <Ionicons
             name="globe"
-            size={24}
+            size={isLarge ? 28 : 24}
             color="#16a34a"
           />
           <Text style={styles.overviewValue}>
@@ -112,7 +114,7 @@ export default function Marketplace() {
         <View style={styles.overviewCard}>
           <Ionicons
             name="checkmark-circle"
-            size={24}
+            size={isLarge ? 28 : 24}
             color="#16a34a"
           />
           <Text style={styles.overviewValue}>
@@ -184,7 +186,7 @@ export default function Marketplace() {
               >
                 <Ionicons
                   name="cart"
-                  size={20}
+                  size={isLarge ? 24 : 20}
                   color="#fff"
                 />
                 <Text style={styles.buyText}>
@@ -226,7 +228,7 @@ export default function Marketplace() {
                 style={styles.buyButton}
                 onPress={() => router.push('/carbon/buy-credits')}
               >
-                <Ionicons name="cart" size={20} color="#fff" />
+                <Ionicons name="cart" size={isLarge ? 24 : 20} color="#fff" />
                 <Text style={styles.buyText}>Buy Carbon Credits</Text>
               </TouchableOpacity>
             </View>
@@ -261,7 +263,7 @@ export default function Marketplace() {
                 style={styles.buyButton}
                 onPress={() => router.push('/carbon/buy-credits')}
               >
-                <Ionicons name="cart" size={20} color="#fff" />
+                <Ionicons name="cart" size={isLarge ? 24 : 20} color="#fff" />
                 <Text style={styles.buyText}>Buy Carbon Credits</Text>
               </TouchableOpacity>
             </View>
@@ -274,7 +276,7 @@ export default function Marketplace() {
         <View style={styles.aiTop}>
           <Ionicons
             name="sparkles"
-            size={24}
+            size={isLarge ? 28 : 24}
             color="#fff"
           />
           <Text style={styles.aiTitle}>
@@ -306,7 +308,7 @@ export default function Marketplace() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (isLarge: boolean) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f8fafc",
@@ -328,7 +330,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#fff",
-    fontSize: 30,
+    fontSize: isLarge ? 33 : 30,
     fontWeight: "900",
     lineHeight: 38,
   },
@@ -336,7 +338,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     color: "rgba(255,255,255,0.82)",
     lineHeight: 22,
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   quickLinksGrid: {
     flexDirection: "row",
@@ -357,14 +359,14 @@ const styles = StyleSheet.create({
   },
   quickLinkIconBg: {
     width: 40,
-    height: 40,
+    height: isLarge ? 48 : 40,
     borderRadius: 12,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 8,
   },
   quickLinkText: {
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
     fontWeight: "700",
     color: "#0f172a",
   },
@@ -378,7 +380,7 @@ const styles = StyleSheet.create({
     width: "48%",
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 20,
+    padding: isLarge ? 26 : 20,
     alignItems: "center",
     elevation: 3,
     shadowColor: "#000",
@@ -387,7 +389,7 @@ const styles = StyleSheet.create({
   },
   overviewValue: {
     marginTop: 12,
-    fontSize: 26,
+    fontSize: isLarge ? 29 : 26,
     fontWeight: "900",
     color: "#0f172a",
   },
@@ -395,14 +397,14 @@ const styles = StyleSheet.create({
     marginTop: 8,
     color: "#64748b",
     textAlign: "center",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
   section: {
     marginTop: 28,
     paddingHorizontal: 20,
   },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: isLarge ? 23 : 20,
     fontWeight: "800",
     color: "#0f172a",
     marginBottom: 20,
@@ -410,7 +412,7 @@ const styles = StyleSheet.create({
   marketCard: {
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 20,
+    padding: isLarge ? 26 : 20,
     marginBottom: 20,
     elevation: 3,
     shadowColor: "#000",
@@ -423,14 +425,14 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
   },
   marketTitle: {
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
     fontWeight: "800",
     color: "#0f172a",
   },
   marketLocation: {
     marginTop: 6,
     color: "#64748b",
-    fontSize: 13,
+    fontSize: isLarge ? 16 : 13,
   },
   badge: {
     backgroundColor: "#dcfce7",
@@ -441,7 +443,7 @@ const styles = StyleSheet.create({
   badgeText: {
     color: "#166534",
     fontWeight: "800",
-    fontSize: 10,
+    fontSize: isLarge ? 13 : 10,
   },
   statsGrid: {
     flexDirection: "row",
@@ -452,18 +454,18 @@ const styles = StyleSheet.create({
     width: "48%",
     backgroundColor: "#f8fafc",
     borderRadius: 16,
-    padding: 14,
+    padding: isLarge ? 20 : 14,
     alignItems: "center",
   },
   statValue: {
-    fontSize: 20,
+    fontSize: isLarge ? 23 : 20,
     fontWeight: "900",
     color: "#0f172a",
   },
   statLabel: {
     marginTop: 6,
     color: "#64748b",
-    fontSize: 12,
+    fontSize: isLarge ? 15 : 12,
   },
   buyButton: {
     marginTop: 20,
@@ -478,14 +480,14 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "800",
     marginLeft: 8,
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   aiCard: {
     marginHorizontal: 20,
     marginTop: 10,
     backgroundColor: "#065f46",
     borderRadius: 24,
-    padding: 22,
+    padding: isLarge ? 28 : 22,
   },
   aiTop: {
     flexDirection: "row",
@@ -493,7 +495,7 @@ const styles = StyleSheet.create({
   },
   aiTitle: {
     color: "#fff",
-    fontSize: 16,
+    fontSize: isLarge ? 19 : 16,
     fontWeight: "800",
     marginLeft: 10,
   },
@@ -501,21 +503,21 @@ const styles = StyleSheet.create({
     marginTop: 12,
     color: "rgba(255,255,255,0.82)",
     lineHeight: 22,
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   finalCard: {
     marginHorizontal: 20,
     marginTop: 20,
     backgroundColor: "#fff",
     borderRadius: 24,
-    padding: 22,
+    padding: isLarge ? 28 : 22,
     elevation: 3,
     shadowColor: "#000",
     shadowOpacity: 0.04,
     shadowRadius: 8,
   },
   finalTitle: {
-    fontSize: 18,
+    fontSize: isLarge ? 21 : 18,
     fontWeight: "800",
     color: "#0f172a",
   },
@@ -523,25 +525,25 @@ const styles = StyleSheet.create({
     marginTop: 12,
     lineHeight: 22,
     color: "#475569",
-    fontSize: 14,
+    fontSize: isLarge ? 17 : 14,
   },
   marketCalcBox: {
     backgroundColor: "#f8fafc",
     borderRadius: 14,
-    padding: 12,
+    padding: isLarge ? 18 : 12,
     marginTop: 12,
     borderWidth: 1,
     borderColor: "#e2e8f0",
   },
   marketCalcLabel: {
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     fontWeight: "700",
     color: "#475569",
     textTransform: "uppercase",
     marginBottom: 4,
   },
   marketCalcText: {
-    fontSize: 11,
+    fontSize: isLarge ? 14 : 11,
     color: "#64748b",
     lineHeight: 16,
   },

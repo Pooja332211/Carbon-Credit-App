@@ -1,35 +1,13 @@
 export const Colors = {
-
-  primary:
-    '#063b3b',
-
-  secondary:
-    '#16a34a',
-
-  accent:
-    '#9acd32',
-
-  background:
-    '#f4fff7',
-
-  white:
-    '#ffffff',
-
-  text:
-    '#063b3b',
-
-  muted:
-    '#6b7280',
-
-  border:
-    '#dcfce7',
-
-  card:
-    '#ffffff',
-
-  success:
-    '#22c55e',
-
-  danger:
-    '#ef4444',
+  primary: '#064e3b', // Forest Green
+  secondary: '#10b981', // Emerald Green
+  accent: '#0ea5e9', // Sky Blue
+  background: '#f8fafc', // Very Light Gray
+  white: '#ffffff',
+  text: '#0f172a', // Dark Gray
+  muted: '#64748b', // Slate Gray
+  border: '#e2e8f0',
+  card: '#ffffff',
+  success: '#16a34a',
+  danger: '#ef4444',
 };
