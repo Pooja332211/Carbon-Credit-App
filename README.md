@@ -1,6 +1,6 @@
-# ARKASHINE — AI Climate Intelligence & Carbon Credit Platform
+#AI Climate Intelligence & Carbon Credit Platform
 
-**ARKASHINE** is a premium, production-ready AI Climate Intelligence and Carbon Credit Ecosystem designed for smallholder and commercial farmers in India. It calculates verified carbon credits (ICU), performs ESG compliance audits, provides coordinate-geolocated climate advisories, and generates professional PDF summaries to support sustainable agriculture.
+AI Climate Intelligence and Carbon Credit Ecosystem designed for smallholder and commercial farmers in India. It calculates verified carbon credits (ICU), performs ESG compliance audits, provides coordinate-geolocated climate advisories, and generates professional PDF summaries to support sustainable agriculture.
 
 ---
 
@@ -8,7 +8,6 @@
 
 * **Version**: `1.0`
 * **Developed By**: Pooja C Sattigeri
-* **University**: KLE Technological University
 * **Core Technology Stack**:
   * **Frontend**: React Native, Expo, TypeScript, React Native Paper
   * **Backend**: FastAPI, Python, FPDF, Uvicorn, Requests
